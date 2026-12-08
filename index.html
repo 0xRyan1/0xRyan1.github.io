@@ -1451,21 +1451,12 @@
   </div>
 
   <script>
-    // --- PDF VIEWER LOGIC (GOOGLE DOCS VIEWER FOR MOBILE) ---
+    // --- PDF VIEWER LOGIC ---
     const cvIframe = document.getElementById('cvIframe');
     const pdfUrl = "Ryan_Almqati_Resume.pdf"; 
     
-    // Check if it's a mobile device
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth <= 768;
-
-    if (isMobile) {
-      // Use Google Docs Viewer for mobile to ensure perfect scaling and scrolling
-      const absolutePdfUrl = new URL(pdfUrl, window.location.href).href;
-      cvIframe.src = `https://docs.google.com/viewer?url=${encodeURIComponent(absolutePdfUrl)}&embedded=true`;
-    } else {
-      // Native iframe is fine for desktop
-      cvIframe.src = pdfUrl;
-    }
+    // Set the desktop iframe source
+    cvIframe.src = pdfUrl;
 
     // --- CUSTOM CURSOR LOGIC ---
     const curDot = document.getElementById('curDot');
@@ -1513,7 +1504,17 @@
     document.querySelectorAll('[data-cv]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        cvModal.classList.add('open');
+        
+        // Check if it's a mobile device
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth <= 768;
+        
+        if (isMobile) {
+          // Instantly open in native mobile PDF viewer (new tab) for a perfect clear view
+          window.open(pdfUrl, '_blank');
+        } else {
+          // Keep the aesthetic modal for desktop
+          cvModal.classList.add('open');
+        }
       });
     });
     
