@@ -455,15 +455,32 @@
 
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.rv,.rv-line > *{opacity:1!important;transform:none!important}.orb{display:none}.global-video-bg video{display:none}.global-video-bg {background:radial-gradient(ellipse 70% 60% at 30% 20%,rgba(255,255,255,.05),transparent 60%),radial-gradient(ellipse 60% 50% at 80% 80%,rgba(255,255,255,.02),transparent 60%),#000000}}@media print{body{background:#fff!important;color:#000!important;cursor:auto!important}body::before,body::after,.bg-canvas,.grid-lines,.grain,.progress,.cur-dot,.cur-ring,.hdr,.mnav,.hero,.marquee,.section,.contact,.foot,.cv-bg,.cv-bar,.phone-modal,.cert-modal,.global-video-bg{display:none!important}.cv{position:static!important;display:block!important;opacity:1!important;visibility:visible!important;padding:0!important}.cv-panel{position:static;max-height:none;border:0;box-shadow:none;background:#fff;transform:none!important;height:auto}.cv-scroll{overflow:visible;padding:0;background:#fff}.cv-iframe{min-height: 100vh;}@page{margin:15mm}}
 
-    /* --- MOBILE VIDEO VISIBILITY FIX --- */
+    /* --- MOBILE TRANSPARENCY & VIDEO ADJUSTMENT --- */
     @media (max-width: 720px) {
+      /* Restore glassmorphism (less dark, more transparent) */
+      .hdr.stuck { 
+        background: rgba(10, 10, 10, 0.6); 
+        backdrop-filter: blur(12px); 
+        -webkit-backdrop-filter: blur(12px); 
+      }
+      .mnav { 
+        background: rgba(10, 10, 10, 0.85); 
+        backdrop-filter: blur(12px); 
+        -webkit-backdrop-filter: blur(12px); 
+      }
+      .fact-card, .cred-card, .toolkit-panel, .cc, .foot { 
+        background: rgba(10, 10, 10, 0.55); 
+        backdrop-filter: blur(10px); 
+        -webkit-backdrop-filter: blur(10px);
+      }
+      
+      /* Lighter video overlay so the flag is visible but text is readable */
       .global-video-bg video {
-        filter: grayscale(0.1) brightness(0.6) contrast(1.1) saturate(1.2);
-        opacity: 1;
+        filter: grayscale(0.2) brightness(0.5) contrast(1.1) saturate(1);
       }
       .global-video-bg::after {
-        background: radial-gradient(ellipse 90% 70% at 50% 30%, transparent 0%, rgba(0,0,0,.4) 100%),
-                    linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.05) 30%, rgba(0,0,0,.3) 70%, rgba(0,0,0,.9) 100%);
+        background: radial-gradient(ellipse 90% 70% at 50% 30%, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.5) 100%),
+                    linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.15) 30%, rgba(0,0,0,0.4) 70%, rgba(0,0,0,0.95) 100%);
       }
     }
 
@@ -480,6 +497,18 @@
     html[dir="rtl"] .cred-card h3 {
       font-family: 'SaudiWeb', 'IBM Plex Sans Arabic', sans-serif;
     }
+    
+    /* --- RTL HERO NAME TYPOGRAPHY FIX (Fixes clipped Arabic letters) --- */
+    html[dir="rtl"] .hero-name {
+      line-height: 1.15; /* Increase line-height for Arabic ascenders/descenders */
+      letter-spacing: 0;
+    }
+    html[dir="rtl"] .hero-name .row {
+      padding-bottom: 0.15em; /* Add padding so overflow:hidden doesn't clip the 'ي' */
+      padding-top: 0.05em;
+      margin-bottom: -0.1em; /* Offset the padding to maintain tight layout */
+    }
+
     html[dir="rtl"] .hero-name .ital,
     html[dir="rtl"] .sec-title em,
     html[dir="rtl"] .contact-title em,
@@ -513,9 +542,6 @@
     html[dir="rtl"] .work:hover .work-cta svg {
       transform: scaleX(-1) translate(-3px, -3px);
     }
-    html[dir="rtl"] .hero-name .ital {
-      letter-spacing: 0;
-    }
     html[dir="rtl"] .exp-idx {
       text-align: left;
     }
@@ -536,28 +562,6 @@
     @media (max-width: 720px) {
       html[dir="rtl"] .cc:nth-child(3n) { border-left: 0; }
       html[dir="rtl"] .cc:last-child { border-left: 0; }
-    }
-
-    /* --- MOBILE TRANSPARENCY REDUCTION (REQUESTED FIX) --- */
-    @media (max-width: 720px) {
-      /* Make UI backgrounds solid */
-      .hdr.stuck, 
-      .mnav, 
-      .fact-card, 
-      .cred-card, 
-      .toolkit-panel, 
-      .cc, 
-      .foot {
-        background: var(--bg-1); 
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-      }
-
-      /* Darken the video overlay for better text readability */
-      .global-video-bg::after {
-        background: radial-gradient(ellipse 90% 70% at 50% 30%, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.9) 100%),
-                    linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 30%, rgba(0,0,0,0.8) 70%, rgba(0,0,0,0.98) 100%);
-      }
     }
   </style>
 </head>
