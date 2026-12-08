@@ -1452,11 +1452,21 @@
 
   <script>
     // --- PDF VIEWER LOGIC ---
+    // Pre-load the PDF immediately on page load so it's ready when clicked
     const cvIframe = document.getElementById('cvIframe');
     const pdfUrl = "Ryan_Almqati_Resume.pdf"; 
     
-    // Set the desktop iframe source
-    cvIframe.src = pdfUrl;
+    // Check if it's a mobile device
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth <= 768;
+
+    if (isMobile) {
+      // Use Mozilla PDF.js for mobile to guarantee smooth inline rendering and scrolling
+      const absolutePdfUrl = new URL(pdfUrl, window.location.href).href;
+      cvIframe.src = `https://mozilla.github.io/pdf.js/web/viewer.html?file=${encodeURIComponent(absolutePdfUrl)}`;
+    } else {
+      // Native iframe is perfect for desktop
+      cvIframe.src = pdfUrl;
+    }
 
     // --- CUSTOM CURSOR LOGIC ---
     const curDot = document.getElementById('curDot');
@@ -1504,17 +1514,8 @@
     document.querySelectorAll('[data-cv]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        
-        // Check if it's a mobile device
-        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth <= 768;
-        
-        if (isMobile) {
-          // Instantly open in native mobile PDF viewer (new tab) for a perfect clear view
-          window.open(pdfUrl, '_blank');
-        } else {
-          // Keep the aesthetic modal for desktop
-          cvModal.classList.add('open');
-        }
+        // Just open the modal, the iframe is already pre-loaded
+        cvModal.classList.add('open');
       });
     });
     
