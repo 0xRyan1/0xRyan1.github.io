@@ -383,9 +383,9 @@
     
     @media (max-width:880px){
       .nav { display: none; }
-      .hdr-actions { display: flex; gap: 0; }
-      .hdr-actions .hdr-cta { display: none; }
-      .hdr-in { gap: 12px; }
+      .hdr-actions { display: flex; gap: 0; } /* Keep container visible for lang switch */
+      .hdr-actions .hdr-cta { display: none; } /* Hide the CV button */
+      .hdr-in { gap: 12px; } /* Reduce gap between brand, lang, and menu */
       .hdr-actions .lang-switch { gap: 6px; }
       .hdr-actions .lang-btn { padding: 8px 14px; font-size: 0.7rem; }
       
@@ -395,6 +395,7 @@
       .work-side { flex-direction: row; flex-wrap: wrap; gap: 24px; }
       .work-side > div { flex: 1; min-width: 140px; }
       
+      /* Mobile Menu Language Switch (keeping for convenience) */
       .mnav .lang-switch {
         display: flex;
         justify-content: center;
@@ -417,12 +418,14 @@
       .cc:last-child{border-right:0}
       .cc:nth-last-child(-n+2){border-bottom:0}
       
+      /* Hero Mobile Layout */
       .hero{padding-top:100px;padding-bottom:40px;min-height:auto}
       .hero-meta{justify-content:flex-start;gap:8px 20px;font-size:.58rem;padding-bottom:16px}
       .hero-name{font-size:clamp(2.8rem,14vw,5rem);margin-top:20px}
       .hero-sub{margin-top:24px;padding-top:24px;gap:24px}
       .hero-lede{font-size:0.95rem;line-height:1.6}
       
+      /* Hero Spec List */
       .hero-spec > div {grid-template-columns:110px 1fr; align-items: baseline; padding: 14px 0;}
       .hero-spec dt {padding-top: 0; font-size: 0.65rem;}
       .hero-spec dd {font-size: 0.9rem; line-height: 1.4;}
@@ -448,6 +451,7 @@
       .marquee-group{gap:20px;padding-right:20px}
       .marquee{padding:16px 0}
       
+      /* Adjust mobile header brand text */
       .brand { gap: 8px; font-size: 0.85rem; }
       .brand-mark { width: 28px; height: 28px; }
       .hdr-actions .lang-btn { padding: 6px 10px; font-size: 0.65rem; }
@@ -455,32 +459,17 @@
 
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.rv,.rv-line > *{opacity:1!important;transform:none!important}.orb{display:none}.global-video-bg video{display:none}.global-video-bg {background:radial-gradient(ellipse 70% 60% at 30% 20%,rgba(255,255,255,.05),transparent 60%),radial-gradient(ellipse 60% 50% at 80% 80%,rgba(255,255,255,.02),transparent 60%),#000000}}@media print{body{background:#fff!important;color:#000!important;cursor:auto!important}body::before,body::after,.bg-canvas,.grid-lines,.grain,.progress,.cur-dot,.cur-ring,.hdr,.mnav,.hero,.marquee,.section,.contact,.foot,.cv-bg,.cv-bar,.phone-modal,.cert-modal,.global-video-bg{display:none!important}.cv{position:static!important;display:block!important;opacity:1!important;visibility:visible!important;padding:0!important}.cv-panel{position:static;max-height:none;border:0;box-shadow:none;background:#fff;transform:none!important;height:auto}.cv-scroll{overflow:visible;padding:0;background:#fff}.cv-iframe{min-height: 100vh;}@page{margin:15mm}}
 
-    /* --- MOBILE TRANSPARENCY & VIDEO ADJUSTMENT --- */
+    /* --- MOBILE VIDEO VISIBILITY FIX --- */
     @media (max-width: 720px) {
-      /* Restore glassmorphism (less dark, more transparent) */
-      .hdr.stuck { 
-        background: rgba(10, 10, 10, 0.6); 
-        backdrop-filter: blur(12px); 
-        -webkit-backdrop-filter: blur(12px); 
-      }
-      .mnav { 
-        background: rgba(10, 10, 10, 0.85); 
-        backdrop-filter: blur(12px); 
-        -webkit-backdrop-filter: blur(12px); 
-      }
-      .fact-card, .cred-card, .toolkit-panel, .cc, .foot { 
-        background: rgba(10, 10, 10, 0.55); 
-        backdrop-filter: blur(10px); 
-        -webkit-backdrop-filter: blur(10px);
-      }
-      
-      /* Lighter video overlay so the flag is visible but text is readable */
       .global-video-bg video {
-        filter: grayscale(0.2) brightness(0.5) contrast(1.1) saturate(1);
+        /* Made significantly brighter and more visible */
+        filter: grayscale(0.1) brightness(0.6) contrast(1.1) saturate(1.2);
+        opacity: 1;
       }
       .global-video-bg::after {
-        background: radial-gradient(ellipse 90% 70% at 50% 30%, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.5) 100%),
-                    linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.15) 30%, rgba(0,0,0,0.4) 70%, rgba(0,0,0,0.95) 100%);
+        /* Lighter overlay, letting the flag show through clearly */
+        background: radial-gradient(ellipse 90% 70% at 50% 30%, transparent 0%, rgba(0,0,0,.4) 100%),
+                    linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.05) 30%, rgba(0,0,0,.3) 70%, rgba(0,0,0,.9) 100%);
       }
     }
 
@@ -497,18 +486,6 @@
     html[dir="rtl"] .cred-card h3 {
       font-family: 'SaudiWeb', 'IBM Plex Sans Arabic', sans-serif;
     }
-    
-    /* --- RTL HERO NAME TYPOGRAPHY FIX (Fixes clipped Arabic letters) --- */
-    html[dir="rtl"] .hero-name {
-      line-height: 1.15; /* Increase line-height for Arabic ascenders/descenders */
-      letter-spacing: 0;
-    }
-    html[dir="rtl"] .hero-name .row {
-      padding-bottom: 0.15em; /* Add padding so overflow:hidden doesn't clip the 'ي' */
-      padding-top: 0.05em;
-      margin-bottom: -0.1em; /* Offset the padding to maintain tight layout */
-    }
-
     html[dir="rtl"] .hero-name .ital,
     html[dir="rtl"] .sec-title em,
     html[dir="rtl"] .contact-title em,
@@ -541,6 +518,9 @@
     }
     html[dir="rtl"] .work:hover .work-cta svg {
       transform: scaleX(-1) translate(-3px, -3px);
+    }
+    html[dir="rtl"] .hero-name .ital {
+      letter-spacing: 0;
     }
     html[dir="rtl"] .exp-idx {
       text-align: left;
@@ -621,7 +601,7 @@
       <a href="#capabilities" data-en="Capabilities" data-ar="القدرات">Capabilities</a>
       <a href="#contact" data-en="Contact" data-ar="اتصل بي">Contact</a>
       
-      <!-- Mobile Menu Language Switch -->
+      <!-- Mobile Menu Language Switch (Duplicate for ease of access) -->
       <div class="lang-switch">
         <button class="lang-btn" data-lang="en">EN</button>
         <button class="lang-btn active" data-lang="ar">AR</button>
@@ -900,549 +880,3 @@
                    data-link="#" data-code="Satr-Intro">
             </div>
           </article>
-
-          <article class="cred-card rv">
-            <div class="top">
-              <span class="badge" data-en="Module" data-ar="وحدة">Module</span>
-              <span class="date" data-en="Mar 30, 2026" data-ar="٣٠ مارس ٢٠٢٦">Mar 30, 2026</span>
-            </div>
-            <h3 data-en="Network Security 101" data-ar="أمن الشبكات 101">Network Security 101</h3>
-            <p class="issuer">Satr Platform (Tuwaiq)</p>
-            <div class="cred-img-wrap">
-              <img src="satr-net101.jpg" alt="Satr Platform Certificate" class="cred-img" loading="lazy"
-                   data-link="#" data-code="Satr-Net101">
-            </div>
-          </article>
-
-          <article class="cred-card rv">
-            <div class="top">
-              <span class="badge" data-en="Module" data-ar="وحدة">Module</span>
-              <span class="date" data-en="Mar 15, 2026" data-ar="١٥ مارس ٢٠٢٦">Mar 15, 2026</span>
-            </div>
-            <h3 data-en="Network Security 102" data-ar="أمن الشبكات 102">Network Security 102</h3>
-            <p class="issuer">Satr Platform (Tuwaiq)</p>
-            <div class="cred-img-wrap">
-              <img src="satr-net102.jpg" alt="Satr Platform Certificate" class="cred-img" loading="lazy"
-                   data-link="#" data-code="Satr-Net102">
-            </div>
-          </article>
-
-          <article class="cred-card rv">
-            <div class="top">
-              <span class="badge" data-en="Module" data-ar="وحدة">Module</span>
-              <span class="date" data-en="Mar 30, 2026" data-ar="٣٠ مارس ٢٠٢٦">Mar 30, 2026</span>
-            </div>
-            <h3 data-en="Command-line 103" data-ar="سطر الأوامر 103">Command-line 103</h3>
-            <p class="issuer">Satr Platform (Tuwaiq)</p>
-            <div class="cred-img-wrap">
-              <img src="satr-cli103.jpg" alt="Satr Platform Certificate" class="cred-img" loading="lazy"
-                   data-link="#" data-code="Satr-CLI103">
-            </div>
-          </article>
-
-          <article class="cred-card rv">
-            <div class="top">
-              <span class="badge" data-en="Module" data-ar="وحدة">Module</span>
-              <span class="date" data-en="Mar 30, 2026" data-ar="٣٠ مارس ٢٠٢٦">Mar 30, 2026</span>
-            </div>
-            <h3 data-en="Command-line 104" data-ar="سطر الأوامر 104">Command-line 104</h3>
-            <p class="issuer">Satr Platform (Tuwaiq)</p>
-            <div class="cred-img-wrap">
-              <img src="satr-cli104.jpg" alt="Satr Platform Certificate" class="cred-img" loading="lazy"
-                   data-link="#" data-code="Satr-CLI104">
-            </div>
-          </article>
-
-          <article class="cred-card rv">
-            <div class="top">
-              <span class="badge" data-en="Module" data-ar="وحدة">Module</span>
-              <span class="date" data-en="Mar 30, 2026" data-ar="٣٠ مارس ٢٠٢٦">Mar 30, 2026</span>
-            </div>
-            <h3 data-en="Command-line 105" data-ar="سطر الأوامر 105">Command-line 105</h3>
-            <p class="issuer">Satr Platform (Tuwaiq)</p>
-            <div class="cred-img-wrap">
-              <img src="satr-cli105.jpg" alt="Satr Platform Certificate" class="cred-img" loading="lazy"
-                   data-link="#" data-code="Satr-CLI105">
-            </div>
-          </article>
-
-          <article class="cred-card rv">
-            <div class="top">
-              <span class="badge" data-en="Module" data-ar="وحدة">Module</span>
-              <span class="date" data-en="Mar 30, 2026" data-ar="٣٠ مارس ٢٠٢٦">Mar 30, 2026</span>
-            </div>
-            <h3 data-en="Secure Shell (SSH) 102" data-ar="سكيور شل (SSH) 102">Secure Shell (SSH) 102</h3>
-            <p class="issuer">Satr Platform (Tuwaiq)</p>
-            <div class="cred-img-wrap">
-              <img src="satr-ssh102.jpg" alt="Satr Platform Certificate" class="cred-img" loading="lazy"
-                   data-link="#" data-code="Satr-SSH102">
-            </div>
-          </article>
-
-          <article class="cred-card rv">
-            <div class="top">
-              <span class="badge on" data-en="Certified" data-ar="معتمد">Certified</span>
-              <span class="date" data-en="2026" data-ar="٢٠٢٦">2026</span>
-            </div>
-            <h3 data-en="eCIR Prep" data-ar="تحضير eCIR">eCIR Prep</h3>
-            <p class="issuer">NetRiders Academy</p>
-            <div class="cred-img-wrap">
-              <img src="netriders-ecir.jpg" alt="NetRiders Certificate" class="cred-img" loading="lazy"
-                   data-link="#" data-code="2b021b3e44014781">
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="experience">
-      <div class="wrap">
-        <p class="label rv"><span class="num">03</span><span class="ln"></span><span data-en="Experience" data-ar="الخبرة">Experience</span></p>
-        <h2 class="sec-title rv" data-en="Where I've worked, <em>and what I did.</em>" data-ar="أين عملت، <em>وماذا فعلت.</em>">Where I've worked, <em>and what I did.</em></h2>
-        <div class="exp-list">
-          <article class="exp rv">
-            <div class="exp-date">
-              <span class="range" data-en="Feb — May 2026" data-ar="فبراير — مايو ٢٠٢٦">Feb — May 2026</span>
-              <span class="dur" data-en="4 months · Riyadh" data-ar="٤ أشهر · الرياض">4 months · Riyadh</span>
-            </div>
-            <div class="exp-main">
-              <h3 data-en="Cybersecurity Trainee" data-ar="متدرب أمن سيبراني">Cybersecurity Trainee</h3>
-              <p class="exp-org" data-en="Saudi Ports Authority (MAWANI) — Executive Department of Information Security <span class='loc'>Riyadh</span>" data-ar="الهيئة العامة للموانئ (موانئ) — الإدارة التنفيذية لأمن المعلومات <span class='loc'>الرياض</span>">Saudi Ports Authority (MAWANI) — Executive Department of Information Security <span class="loc">Riyadh</span></p>
-              <ul class="exp-bullets">
-                <li data-en="Monitored network traffic and analyzed system logs using SIEM tools to identify potential security threats." data-ar="مراقبة حركة مرور الشبكة وتحليل سجلات النظام باستخدام أدوات SIEM لتحديد التهديدات الأمنية المحتملة.">Monitored network traffic and analyzed system logs using SIEM tools to identify potential security threats.</li>
-                <li data-en="Assisted in incident response workflows and verified security policy compliance." data-ar="المساعدة في سير عمل الاستجابة للحوادث والتحقق من الامتثال لسياسات الأمن.">Assisted in incident response workflows and verified security policy compliance.</li>
-              </ul>
-            </div>
-            <div class="exp-idx">01</div>
-          </article>
-          <article class="exp rv">
-            <div class="exp-date">
-              <span class="range" data-en="Jan — May 2026" data-ar="يناير — مايو ٢٠٢٦">Jan — May 2026</span>
-              <span class="dur" data-en="5 months · Riyadh" data-ar="٥ أشهر · الرياض">5 months · Riyadh</span>
-            </div>
-            <div class="exp-main">
-              <h3 data-en="IT / Cybersecurity Trainee" data-ar="متدرب تقنية معلومات / أمن سيبراني">IT / Cybersecurity Trainee</h3>
-              <p class="exp-org" data-en="Riyadh Second Health Cluster — King Fahad Medical City <span class='loc'>Riyadh</span>" data-ar="تجمع الرياض الصحي الثاني — مدينة الملك فهد الطبية <span class='loc'>الرياض</span>">Riyadh Second Health Cluster — King Fahad Medical City <span class="loc">Riyadh</span></p>
-              <ul class="exp-bullets">
-                <li data-en="Monitored network performance and traffic flow to ensure high availability and identify connectivity bottlenecks." data-ar="مراقبة أداء الشبكة وتدفق حركة المرور لضمان توفر عالٍ وتحديد اختناقات الاتصال.">Monitored network performance and traffic flow to ensure high availability and identify connectivity bottlenecks.</li>
-                <li data-en="Participated in configuring and auditing network access controls, VLAN segmentation, and firewall rules." data-ar="المشاركة في تكوين وتدقيق ضوابط الوصول إلى الشبكة، وتقسيم VLAN، وقواعد جدار الحماية.">Participated in configuring and auditing network access controls, VLAN segmentation, and firewall rules.</li>
-              </ul>
-            </div>
-            <div class="exp-idx">02</div>
-          </article>
-          <article class="exp rv">
-            <div class="exp-date">
-              <span class="range" data-en="Jan 2022 — Jul 2026" data-ar="يناير ٢٠٢٢ — يوليو ٢٠٢٦">Jan 2022 — Jul 2026</span>
-              <span class="dur" data-en="B.IT · Networks &amp; Security" data-ar="بكالوريوس تقنية المعلومات · الشبكات والأمن">B.IT · Networks &amp; Security</span>
-            </div>
-            <div class="exp-main">
-              <h3 data-en="Bachelor of Information Technology" data-ar="بكالوريوس تقنية المعلومات">Bachelor of Information Technology</h3>
-              <p class="exp-org" data-en="Arab Open University <span class='loc'>Saudi Arabia</span>" data-ar="الجامعة العربية المفتوحة <span class='loc'>المملكة العربية السعودية</span>">Arab Open University <span class="loc">Saudi Arabia</span></p>
-              <ul class="exp-bullets">
-                <li data-en="Specialized study in network infrastructure, security operations, and system defense." data-ar="دراسة متخصصة في البنية التحتية للشبكات، وعمليات الأمن، والدفاع عن الأنظمة.">Specialized study in network infrastructure, security operations, and system defense.</li>
-                <li data-en="Backed by hands-on lab work and industry certifications in networking and penetration testing." data-ar="مدعومة بعمل مخبري عملي وشهادات صناعية في الشبكات واختبار الاختراق.">Backed by hands-on lab work and industry certifications in networking and penetration testing.</li>
-              </ul>
-            </div>
-            <div class="exp-idx">03</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="work">
-      <div class="wrap">
-        <p class="label rv"><span class="num">04</span><span class="ln"></span><span data-en="Selected work" data-ar="أعمال مختارة">Selected work</span></p>
-        <h2 class="sec-title rv" data-en="Two projects worth <em>explaining.</em>" data-ar="مشروعان يستحقان <em>الشرح.</em>">Two projects worth <em>explaining.</em></h2>
-        <div class="work-list">
-          <article class="work rv">
-            <div class="work-main">
-              <div class="work-num">01</div>
-              <div class="work-body">
-                <h3 data-en="Network Design &amp; Security" data-ar="تصميم وأمن الشبكات">Network Design &amp; Security</h3>
-                <p class="work-desc" data-en="Designed and secured an enterprise network from the ground up — segmenting departments into VLANs, writing firewall rules between them, and testing that traffic only went where it was supposed to. The interesting part was the failure cases: what breaks when a rule is too broad, and how much harder it becomes to trace an incident afterwards." data-ar="صممت وأمنت شبكة مؤسسية من الصفر — بتقسيم الأقسام إلى VLANs، وكتابة قواعد جدار الحماية بينها، واختبار أن حركة المرور تذهب فقط حيث يُفترض. الجزء المثير كان حالات الفشل: ما ينكسر عندما تكون القاعدة واسعة جداً، وكم يصبح تتبع الحادث أصعب بعد ذلك.">
-                  Designed and secured an enterprise network from the ground up — segmenting departments into VLANs, writing firewall rules between them, and testing that traffic only went where it was supposed to. The interesting part was the failure cases: what breaks when a rule is too broad, and how much harder it becomes to trace an incident afterwards.
-                </p>
-                <div class="tags">
-                  <span class="chip" data-en="VLANs" data-ar="VLANs">VLANs</span>
-                  <span class="chip" data-en="Firewall rules" data-ar="قواعد جدار الحماية">Firewall rules</span>
-                  <span class="chip" data-en="Network design" data-ar="تصميم الشبكة">Network design</span>
-                  <span class="chip" data-en="Cisco" data-ar="Cisco">Cisco</span>
-                </div>
-              </div>
-            </div>
-            <div class="work-side">
-              <div>
-                <div class="k" data-en="Focus" data-ar="التركيز">Focus</div>
-                <div class="v"><span class="chip" data-en="Segmentation" data-ar="التقسيم">Segmentation</span><span class="chip" data-en="Defense in depth" data-ar="الدفاع في العمق">Defense in depth</span></div>
-              </div>
-              <span class="work-cta">
-                <span data-en="Read more" data-ar="اقرأ المزيد">Read more</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </span>
-            </div>
-          </article>
-          <article class="work rv">
-            <div class="work-main">
-              <div class="work-num">02</div>
-              <div class="work-body">
-                <h3 data-en="AI Threat Guard (ATG)" data-ar="حارس التهديدات بالذكاء الاصطناعي (ATG)">AI Threat Guard (ATG)</h3>
-                <p class="work-desc" data-en="Built an AI-driven threat detection system for real-time network monitoring and automated incident analysis. The goal was to cut the time between &quot;something looks wrong&quot; and &quot;here is what happened&quot; — surfacing anomalies that a manual pass through raw logs would have buried." data-ar="بنيت نظام كشف تهديدات مدعوم بالذكاء الاصطناعي لمراقبة الشبكة في الوقت الفعلي وتحليل الحوادث الآلي. كان الهدف تقليل الوقت بين &quot;شيء ما يبدو خاطئاً&quot; و&quot;إليك ما حدث&quot; — إظهار الحالات الشاذة التي كانت ستدفن في مراجعة يدوية للسجلات الخام.">
-                  Built an AI-driven threat detection system for real-time network monitoring and automated incident analysis. The goal was to cut the time between "something looks wrong" and "here is what happened" — surfacing anomalies that a manual pass through raw logs would have buried.
-                </p>
-                <div class="tags">
-                  <span class="chip" data-en="Python" data-ar="Python">Python</span>
-                  <span class="chip" data-en="Machine learning" data-ar="تعلم الآلة">Machine learning</span>
-                  <span class="chip" data-en="Network monitoring" data-ar="مراقبة الشبكة">Network monitoring</span>
-                  <span class="chip" data-en="Incident analysis" data-ar="تحليل الحوادث">Incident analysis</span>
-                </div>
-              </div>
-            </div>
-            <div class="work-side">
-              <div>
-                <div class="k" data-en="Focus" data-ar="التركيز">Focus</div>
-                <div class="v"><span class="chip" data-en="Detection" data-ar="الكشف">Detection</span><span class="chip" data-en="Automation" data-ar="الأتمتة">Automation</span></div>
-              </div>
-              <span class="work-cta">
-                <span data-en="Read more" data-ar="اقرأ المزيد">Read more</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="capabilities">
-      <div class="wrap">
-        <p class="label rv"><span class="num">05</span><span class="ln"></span><span data-en="Capabilities" data-ar="القدرات">Capabilities</span></p>
-        <h2 class="sec-title rv" data-en="The toolkit, <em>plainly listed.</em>" data-ar="مجموعة الأدوات، <em>مدرجة بوضوح.</em>">The toolkit, <em>plainly listed.</em></h2>
-
-        <div class="toolkit-panel rv">
-          <div class="toolkit-row">
-            <div class="tk-left">
-              <div class="tk-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
-              </div>
-              <div class="tk-info">
-                <h3 data-en="Networking" data-ar="الشبكات">Networking</h3>
-                <p data-en="Protocols, segmentation, and the traffic between them." data-ar="البروتوكولات، والتقسيم، وحركة المرور بينها.">Protocols, segmentation, and the traffic between them.</p>
-              </div>
-            </div>
-            <div class="tk-right">
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 9v6M18 9v6"/></svg>
-                <span data-en="TCP/IP" data-ar="TCP/IP">TCP/IP</span>
-              </span>
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                <span data-en="DNS" data-ar="DNS">DNS</span>
-              </span>
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-                <span data-en="VLANs" data-ar="VLANs">VLANs</span>
-              </span>
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
-                <span data-en="Routing" data-ar="التوجيه">Routing</span>
-              </span>
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 18v4M18 18v4M6 6V2M18 6V2"/></svg>
-                <span data-en="Switching" data-ar="التبديل">Switching</span>
-              </span>
-            </div>
-          </div>
-
-          <div class="toolkit-row">
-            <div class="tk-left">
-              <div class="tk-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
-              </div>
-              <div class="tk-info">
-                <h3 data-en="Security" data-ar="الأمن">Security</h3>
-                <p data-en="Defensive controls, detection, and the follow-through." data-ar="ضوابط دفاعية، وكشف، ومتابعة.">Defensive controls, detection, and the follow-through.</p>
-              </div>
-            </div>
-            <div class="tk-right">
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 14h18M3 7h18M6 14v7M12 14v7M18 14v7M9 7v7M15 7v7"/></svg>
-                <span data-en="Firewalls" data-ar="جدران الحماية">Firewalls</span>
-              </span>
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/><path d="M12 9v-2M12 15v2"/></svg>
-                <span data-en="IDS/IPS" data-ar="IDS/IPS">IDS/IPS</span>
-              </span>
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 17V9M12 17V7M16 17v-5"/></svg>
-                <span data-en="SIEM" data-ar="SIEM">SIEM</span>
-              </span>
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <span data-en="Incident response" data-ar="الاستجابة للحوادث">Incident response</span>
-              </span>
-            </div>
-          </div>
-
-          <div class="toolkit-row">
-            <div class="tk-left">
-              <div class="tk-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7.5 9.5l2.5 2.5-2.5 2.5M13 15h4"/></svg>
-              </div>
-              <div class="tk-info">
-                <h3 data-en="Tools" data-ar="الأدوات">Tools</h3>
-                <p data-en="What I reach for when there's a packet to explain." data-ar="ما ألجأ إليه عندما تكون هناك حزمة بيانات تحتاج شرحاً.">What I reach for when there's a packet to explain.</p>
-              </div>
-            </div>
-            <div class="tk-right">
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21c4.5-9 13.5-13 20-12-3 1-9 5.5-12 10l-8 2z"/></svg>
-                <span data-en="Wireshark" data-ar="Wireshark">Wireshark</span>
-              </span>
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-                <span data-en="Nmap" data-ar="Nmap">Nmap</span>
-              </span>
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l3 13h14l3-13L12 2zm0 2.5l6.5 4-2.5 10.5H8L5.5 8.5l6.5-4zM9 11v2h6v-2H9z"/></svg>
-                <span data-en="Kali Linux" data-ar="Kali Linux">Kali Linux</span>
-              </span>
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 6l8 6-8 6h4l8-6-8-6H2zm20 0h-4l-8 6 8 6h4l-8-6 8-6z"/></svg>
-                <span data-en="Splunk" data-ar="Splunk">Splunk</span>
-              </span>
-            </div>
-          </div>
-
-          <div class="toolkit-row">
-            <div class="tk-left">
-              <div class="tk-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6L3 12l5 6M16 6l5 6-5 6"/></svg>
-              </div>
-              <div class="tk-info">
-                <h3 data-en="Programming" data-ar="البرمجة">Programming</h3>
-                <p data-en="Enough code to automate the boring parts." data-ar="ما يكفي من الكود لأتمتة الأجزاء المملة.">Enough code to automate the boring parts.</p>
-              </div>
-            </div>
-            <div class="tk-right">
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.94 2c-2.11 0-3.86.48-3.86 2.5v1.83h4.13v1.07H6.7c-2.03 0-3.43 1.4-3.43 3.84v2.27c0 2.4 1.43 3.89 3.43 3.89h1.57v-2.04c0-2.21 1.8-3.98 3.98-3.98h3.96c1.8 0 3.26-1.46 3.26-3.26V4.5c0-2.02-1.75-2.5-3.86-2.5h-3.67zm-2.33 1.57c.41 0 .74.33.74.74s-.33.74-.74.74-.74-.33-.74-.74.33-.74.74-.74zM12.06 22c2.11 0 3.86-.48 3.86-2.5v-1.83H11.8v-1.07h5.51c2.03 0 3.43-1.4 3.43-3.84v-2.27c0-2.4-1.43-3.89-3.43-3.89h-1.57v2.04c0 2.21-1.8 3.98-3.98 3.98h-3.96c-1.8 0-3.26 1.46-3.26 3.26v3.77c0 2.02 1.75 2.5 3.86 2.5h3.67zm2.33-1.57c-.41 0-.74-.33-.74-.74s.33-.74.74-.74.74.33.74.74-.33.74-.74.74z"/></svg>
-                <span data-en="Python" data-ar="Python">Python</span>
-              </span>
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.01 2s-2.7 2.1-2.7 4.5c0 1.3 1.4 2.3 1.4 3.7 0 1.4-1.4 2.3-1.4 2.3s3.8-1.3 3.8-4c0-1.5-1.3-2.6-1.3-4 0-1.2.7-2.1 1.5-2.5H12c-.1 0-.2 0-.3.1zm-3.4 6.5s-2 1-2 2.6c0 1.8 2.2 2.3 2.2 3.9 0 1.4-1.4 2.3-1.4 2.3s3.9-1.1 3.9-3.9c0-1.9-2.1-2.7-2.1-4.2 0-.6.2-1 .5-1.4-.3.2-1.1.7-1.1.7zm5.3 6.8s-2.2.9-2.2 2.6c0 1.3 1.6 1.9 1.6 3.1 0 .8-.6 1.5-1.2 1.9h.2c1.2 0 2.1-.7 2.1-1.8 0-1.2-1.5-1.7-1.5-2.9 0-.9.6-1.6 1.4-2l-.4-.9z"/></svg>
-                <span data-en="Java" data-ar="Java">Java</span>
-              </span>
-              <span class="tk-badge">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm4 0h-2v-6h2v6zm-2-8h-2V7h2v2zm4 8h-2v-6h2v6zm-4-4h-2v-2h2v2zm4-4h-2V7h2v2z"/></svg>
-                <span data-en="C#" data-ar="C#">C#</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <p class="label rv"><span class="num">06</span><span class="ln"></span><span data-en="Contact" data-ar="اتصل">Contact</span></p>
-        <div class="contact-top">
-          <div class="rv">
-            <h2 class="contact-title" data-en="Open to <em>security roles.</em>" data-ar="متاح <em>للأدوار الأمنية.</em>">Open to <em>security roles.</em></h2>
-          </div>
-          <div class="rv">
-            <p class="contact-lede" data-en="I'm looking for SOC analyst, network security, and defensive security positions in Saudi Arabia. Email is the fastest way to reach me — happy to talk about a role, or about detection work in general." data-ar="أبحث عن أدوار محلل SOC، وأمن الشبكات، والأمن الدفاعي في المملكة العربية السعودية. البريد الإلكتروني هو أسرع طريقة للوصول إلي — سعيد بالحديث عن دور، أو عن عمل الكشف بشكل عام.">
-              I'm looking for SOC analyst, network security, and defensive security positions in Saudi Arabia. Email is the fastest way to reach me — happy to talk about a role, or about detection work in general.
-            </p>
-          </div>
-        </div>
-        <div class="rv" style="margin-bottom:clamp(30px,6vw,64px)">
-          <a class="mail-link" href="mailto:ryan.almqati.1@gmail.com">
-            ryan.almqati.1@gmail.com
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-          </a>
-        </div>
-
-        <div class="contact-grid rv">
-          <button class="cc" type="button" data-phone aria-label="Phone" data-en-aria="Phone" data-ar-aria="هاتف">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
-          </button>
-          <a class="cc" href="https://wa.me/966544092804" target="_blank" rel="noopener" aria-label="WhatsApp">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          </a>
-          <a class="cc" href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          </a>
-          <a class="cc" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          </a>
-          <a class="cc" href="https://x.com" target="_blank" rel="noopener" aria-label="X (Twitter)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="foot">
-    <div class="wrap foot-in">
-      <span data-en="© 2026 Ryan Almqati. All rights reserved." data-ar="© ٢٠٢٦ ريان المقاطي. جميع الحقوق محفوظة.">© 2026 Ryan Almqati. All rights reserved.</span>
-      <span data-en="Riyadh, Saudi Arabia" data-ar="الرياض، المملكة العربية السعودية">Riyadh, Saudi Arabia</span>
-    </div>
-  </footer>
-
-  <!-- CV MODAL -->
-  <div class="cv" id="cvModal">
-    <div class="cv-bg" data-close-cv></div>
-    <div class="cv-panel">
-      <div class="cv-bar">
-        <div class="cv-file">
-          <span class="dot-live"></span>
-          <span data-en="RYAN_ALMQATI_CV.PDF" data-ar="ريان_المقاطي_السيرة_الذاتية.pdf">RYAN_ALMQATI_CV.PDF</span>
-        </div>
-        <div class="cv-tools">
-          <a href="cv.pdf" download class="cv-tool" data-en="Download" data-ar="تحميل">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Download</span>
-          </a>
-          <button class="cv-tool x" data-close-cv>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="cv-scroll">
-        <iframe src="cv.pdf" class="cv-iframe" title="CV"></iframe>
-      </div>
-    </div>
-  </div>
-
-  <!-- PHONE MODAL -->
-  <div class="phone-modal" id="phoneModal">
-    <div class="phone-bg" data-close-phone></div>
-    <div class="phone-panel">
-      <button class="phone-close" data-close-phone>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <div class="phone-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
-      </div>
-      <h3 data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</h3>
-      <p data-en="Tap to call or copy" data-ar="اضغط للاتصال أو النسخ">Tap to call or copy</p>
-      <a href="tel:+966544092804" class="phone-number" dir="ltr">+966 54 409 2804</a>
-      <div class="phone-actions">
-        <a href="tel:+966544092804" class="btn" data-en="Call Now" data-ar="اتصل الآن">Call Now</a>
-        <button class="btn" onclick="navigator.clipboard.writeText('+966544092804'); alert('Copied!');" data-en="Copy Number" data-ar="نسخ الرقم">Copy Number</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- CERT MODAL -->
-  <div class="cert-modal" id="certModal">
-    <div class="cert-modal-bg" data-close-cert></div>
-    <div class="cert-modal-panel">
-      <button class="cert-modal-close" data-close-cert>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <div class="cert-modal-img-container">
-        <img src="" alt="Certificate" class="cert-modal-img" id="certModalImg">
-      </div>
-      <div class="cert-modal-actions">
-        <a href="#" target="_blank" class="btn" id="certModalLink" data-en="Verify Credential" data-ar="التحقق من الشهادة">Verify Credential</a>
-        <div class="cert-code-badge" id="certModalCode">CREDENTIAL_ID</div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // Modals
-    const cvModal = document.getElementById('cvModal');
-    const phoneModal = document.getElementById('phoneModal');
-    const certModal = document.getElementById('certModal');
-    
-    document.querySelectorAll('[data-cv]').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        cvModal.classList.add('open');
-      });
-    });
-    
-    document.querySelectorAll('[data-phone]').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        phoneModal.classList.add('open');
-      });
-    });
-    
-    // Certificate logic
-    const credCards = document.querySelectorAll('.cred-card');
-    credCards.forEach(card => {
-      card.addEventListener('click', () => {
-        const img = card.querySelector('.cred-img');
-        if(img) {
-          document.getElementById('certModalImg').src = img.src;
-          document.getElementById('certModalLink').href = img.dataset.link || '#';
-          document.getElementById('certModalCode').textContent = img.dataset.code || 'N/A';
-          certModal.classList.add('open');
-        }
-      });
-    });
-
-    // Close modals
-    document.querySelectorAll('[data-close-cv]').forEach(el => el.addEventListener('click', () => cvModal.classList.remove('open')));
-    document.querySelectorAll('[data-close-phone]').forEach(el => el.addEventListener('click', () => phoneModal.classList.remove('open')));
-    document.querySelectorAll('[data-close-cert]').forEach(el => el.addEventListener('click', () => certModal.classList.remove('open')));
-
-    // Language Switch
-    const langBtns = document.querySelectorAll('.lang-btn');
-    langBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const lang = btn.dataset.lang;
-        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-        document.documentElement.lang = lang;
-        
-        langBtns.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-        
-        document.querySelectorAll('[data-en][data-ar]').forEach(el => {
-          el.innerHTML = el.dataset[lang];
-        });
-        document.querySelectorAll('[data-en-aria][data-ar-aria]').forEach(el => {
-          el.setAttribute('aria-label', lang === 'ar' ? el.dataset.arAria : el.dataset.enAria);
-        });
-      });
-    });
-
-    // Mobile Menu
-    const menuBtn = document.getElementById('menuBtn');
-    const mnav = document.getElementById('mnav');
-    menuBtn.addEventListener('click', () => {
-      const isOpen = menuBtn.classList.toggle('open');
-      mnav.classList.toggle('open', isOpen);
-      menuBtn.setAttribute('aria-expanded', isOpen);
-    });
-
-    // Scroll Progress & Header
-    const progressFill = document.getElementById('progressFill');
-    const hdr = document.getElementById('hdr');
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = (scrollTop / docHeight) * 100;
-      progressFill.style.width = `${progress}%`;
-      
-      hdr.classList.toggle('stuck', scrollTop > 50);
-    });
-
-    // Reveal Animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.rv, .rv-line').forEach(el => observer.observe(el));
-  </script>
-</body>
-</html>
