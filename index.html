@@ -560,13 +560,19 @@
     
     /* --- RTL HERO NAME TYPOGRAPHY FIX (Fixes clipped Arabic letters) --- */
     html[dir="rtl"] .hero-name {
-      line-height: 1.15; /* Increase line-height for Arabic ascenders/descenders */
+      line-height: 1.2; /* Increase line-height for Arabic ascenders/descenders */
       letter-spacing: 0;
+      font-weight: 600;
     }
     html[dir="rtl"] .hero-name .row {
-      padding-bottom: 0.15em; /* Add padding so overflow:hidden doesn't clip the 'ي' */
+      padding-bottom: 0.2em; /* Add padding so overflow:hidden doesn't clip the 'ي' */
       padding-top: 0.05em;
-      margin-bottom: -0.1em; /* Offset the padding to maintain tight layout */
+      margin-bottom: -0.15em; /* Offset the padding to maintain tight layout */
+    }
+    
+    html[dir="rtl"] .hero-name .row > span {
+      font-family: 'SaudiWeb', 'IBM Plex Sans Arabic', sans-serif !important;
+      font-style: normal !important;
     }
 
     html[dir="rtl"] .hero-name .ital,
