@@ -314,8 +314,10 @@
         gap: 12px;
         align-items: center;
         justify-content: center;
-        padding-top: 16px;
+        padding-top: 20px;
     }
+    
+    /* UPDATED BADGE STYLE TO MATCH BUTTONS */
     .cert-code-badge {
         display: inline-flex;
         align-items: center;
@@ -325,12 +327,19 @@
         font-family: var(--mono);
         font-size: 0.7rem;
         letter-spacing: 0.14em;
-        background: var(--bg-3);
-        color: var(--text-2);
+        font-weight: 500;
+        background: transparent;
+        color: var(--text);
         border: 1px solid var(--line-hi);
         user-select: all;
         cursor: text;
+        transition: background .3s var(--ease), border-color .3s;
     }
+    .cert-code-badge:hover {
+        background: var(--bg-2);
+        border-color: var(--line-bright);
+    }
+
     @media (max-width: 720px) {
         .cert-modal-panel { padding: 12px; }
         .cert-modal-close { top: 8px; right: 8px; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); }
@@ -893,7 +902,7 @@
         <img src="" alt="Certificate Full View" class="cert-modal-img" id="certModalImg">
       </div>
       <div class="cert-modal-actions">
-        <a href="#" target="_blank" rel="noopener" class="btn btn-lime" id="certModalLink">Verify Certificate <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#" target="_blank" rel="noopener" class="btn" id="certModalLink">Verify Certificate <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <div class="cert-code-badge" id="certModalCode">Code: ...</div>
       </div>
     </div>
