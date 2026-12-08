@@ -373,14 +373,20 @@
     }
     
     @media (max-width:880px){
-      .nav,.hdr-actions{display:none}
-      .menu-btn{display:flex}
-      .mnav{display:flex}
-      .work{grid-template-columns:1fr;gap:20px}
-      .work-side{flex-direction:row;flex-wrap:wrap;gap:24px}
-      .work-side > div{flex:1;min-width:140px}
+      .nav { display: none; }
+      .hdr-actions { display: flex; gap: 0; } /* Keep container visible for lang switch */
+      .hdr-actions .hdr-cta { display: none; } /* Hide the CV button */
+      .hdr-in { gap: 12px; } /* Reduce gap between brand, lang, and menu */
+      .hdr-actions .lang-switch { gap: 6px; }
+      .hdr-actions .lang-btn { padding: 8px 14px; font-size: 0.7rem; }
       
-      /* Mobile Menu Language Switch */
+      .menu-btn { display: flex; }
+      .mnav { display: flex; }
+      .work { grid-template-columns: 1fr; gap: 20px; }
+      .work-side { flex-direction: row; flex-wrap: wrap; gap: 24px; }
+      .work-side > div { flex: 1; min-width: 140px; }
+      
+      /* Mobile Menu Language Switch (keeping for convenience) */
       .mnav .lang-switch {
         display: flex;
         justify-content: center;
@@ -439,6 +445,7 @@
       /* Adjust mobile header brand text */
       .brand { gap: 8px; font-size: 0.85rem; }
       .brand-mark { width: 28px; height: 28px; }
+      .hdr-actions .lang-btn { padding: 6px 10px; font-size: 0.65rem; }
     }
 
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.rv,.rv-line > *{opacity:1!important;transform:none!important}.orb{display:none}.global-video-bg video{display:none}.global-video-bg {background:radial-gradient(ellipse 70% 60% at 30% 20%,rgba(255,255,255,.05),transparent 60%),radial-gradient(ellipse 60% 50% at 80% 80%,rgba(255,255,255,.02),transparent 60%),#000000}}@media print{body{background:#fff!important;color:#000!important;cursor:auto!important}body::before,body::after,.bg-canvas,.grid-lines,.grain,.progress,.cur-dot,.cur-ring,.hdr,.mnav,.hero,.marquee,.section,.contact,.foot,.cv-bg,.cv-bar,.phone-modal,.cert-modal,.global-video-bg{display:none!important}.cv{position:static!important;display:block!important;opacity:1!important;visibility:visible!important;padding:0!important}.cv-panel{position:static;max-height:none;border:0;box-shadow:none;background:#fff;transform:none!important;height:auto}.cv-scroll{overflow:visible;padding:0;background:#fff}.cv-iframe{min-height: 100vh;}@page{margin:15mm}}
@@ -561,6 +568,8 @@
         <a href="#capabilities" data-en="Capabilities" data-ar="القدرات">Capabilities</a>
         <a href="#contact" data-en="Contact" data-ar="اتصل بي">Contact</a>
       </nav>
+      
+      <!-- Header Actions -->
       <div class="hdr-actions">
         <div class="lang-switch">
           <button class="lang-btn" data-lang="en">EN</button>
@@ -568,6 +577,7 @@
         </div>
         <button class="hdr-cta" type="button" data-cv data-en="View CV →" data-ar="عرض السيرة الذاتية ←">View CV →</button>
       </div>
+
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">
         <i></i><i></i><i></i>
       </button>
@@ -580,7 +590,7 @@
       <a href="#capabilities" data-en="Capabilities" data-ar="القدرات">Capabilities</a>
       <a href="#contact" data-en="Contact" data-ar="اتصل بي">Contact</a>
       
-      <!-- Mobile Menu Language Switch -->
+      <!-- Mobile Menu Language Switch (Duplicate for ease of access) -->
       <div class="lang-switch">
         <button class="lang-btn" data-lang="en">EN</button>
         <button class="lang-btn active" data-lang="ar">AR</button>
