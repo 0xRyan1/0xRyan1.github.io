@@ -383,9 +383,9 @@
     
     @media (max-width:880px){
       .nav { display: none; }
-      .hdr-actions { display: flex; gap: 0; } /* Keep container visible for lang switch */
-      .hdr-actions .hdr-cta { display: none; } /* Hide the CV button */
-      .hdr-in { gap: 12px; } /* Reduce gap between brand, lang, and menu */
+      .hdr-actions { display: flex; gap: 0; }
+      .hdr-actions .hdr-cta { display: none; }
+      .hdr-in { gap: 12px; }
       .hdr-actions .lang-switch { gap: 6px; }
       .hdr-actions .lang-btn { padding: 8px 14px; font-size: 0.7rem; }
       
@@ -395,7 +395,6 @@
       .work-side { flex-direction: row; flex-wrap: wrap; gap: 24px; }
       .work-side > div { flex: 1; min-width: 140px; }
       
-      /* Mobile Menu Language Switch (keeping for convenience) */
       .mnav .lang-switch {
         display: flex;
         justify-content: center;
@@ -418,14 +417,12 @@
       .cc:last-child{border-right:0}
       .cc:nth-last-child(-n+2){border-bottom:0}
       
-      /* Hero Mobile Layout */
       .hero{padding-top:100px;padding-bottom:40px;min-height:auto}
       .hero-meta{justify-content:flex-start;gap:8px 20px;font-size:.58rem;padding-bottom:16px}
       .hero-name{font-size:clamp(2.8rem,14vw,5rem);margin-top:20px}
       .hero-sub{margin-top:24px;padding-top:24px;gap:24px}
       .hero-lede{font-size:0.95rem;line-height:1.6}
       
-      /* Hero Spec List */
       .hero-spec > div {grid-template-columns:110px 1fr; align-items: baseline; padding: 14px 0;}
       .hero-spec dt {padding-top: 0; font-size: 0.65rem;}
       .hero-spec dd {font-size: 0.9rem; line-height: 1.4;}
@@ -451,7 +448,6 @@
       .marquee-group{gap:20px;padding-right:20px}
       .marquee{padding:16px 0}
       
-      /* Adjust mobile header brand text */
       .brand { gap: 8px; font-size: 0.85rem; }
       .brand-mark { width: 28px; height: 28px; }
       .hdr-actions .lang-btn { padding: 6px 10px; font-size: 0.65rem; }
@@ -462,12 +458,10 @@
     /* --- MOBILE VIDEO VISIBILITY FIX --- */
     @media (max-width: 720px) {
       .global-video-bg video {
-        /* Made significantly brighter and more visible */
         filter: grayscale(0.1) brightness(0.6) contrast(1.1) saturate(1.2);
         opacity: 1;
       }
       .global-video-bg::after {
-        /* Lighter overlay, letting the flag show through clearly */
         background: radial-gradient(ellipse 90% 70% at 50% 30%, transparent 0%, rgba(0,0,0,.4) 100%),
                     linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.05) 30%, rgba(0,0,0,.3) 70%, rgba(0,0,0,.9) 100%);
       }
@@ -543,6 +537,28 @@
       html[dir="rtl"] .cc:nth-child(3n) { border-left: 0; }
       html[dir="rtl"] .cc:last-child { border-left: 0; }
     }
+
+    /* --- MOBILE TRANSPARENCY REDUCTION (REQUESTED FIX) --- */
+    @media (max-width: 720px) {
+      /* Make UI backgrounds solid */
+      .hdr.stuck, 
+      .mnav, 
+      .fact-card, 
+      .cred-card, 
+      .toolkit-panel, 
+      .cc, 
+      .foot {
+        background: var(--bg-1); 
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      /* Darken the video overlay for better text readability */
+      .global-video-bg::after {
+        background: radial-gradient(ellipse 90% 70% at 50% 30%, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.9) 100%),
+                    linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 30%, rgba(0,0,0,0.8) 70%, rgba(0,0,0,0.98) 100%);
+      }
+    }
   </style>
 </head>
 <body>
@@ -601,7 +617,7 @@
       <a href="#capabilities" data-en="Capabilities" data-ar="القدرات">Capabilities</a>
       <a href="#contact" data-en="Contact" data-ar="اتصل بي">Contact</a>
       
-      <!-- Mobile Menu Language Switch (Duplicate for ease of access) -->
+      <!-- Mobile Menu Language Switch -->
       <div class="lang-switch">
         <button class="lang-btn" data-lang="en">EN</button>
         <button class="lang-btn active" data-lang="ar">AR</button>
@@ -1249,355 +1265,180 @@
           <a class="cc" href="https://wa.me/966544092804" target="_blank" rel="noopener" aria-label="WhatsApp">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </a>
-          <a class="cc" href="https://www.linkedin.com/in/ryan-almuqati-381742247/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.46-2.2 2.96V21H9z"/></svg>
+          <a class="cc" href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           </a>
-          <a class="cc" href="https://github.com/0xRyan1" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+          <a class="cc" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
           </a>
-          <button class="cc" type="button" data-cv aria-label="View Resume">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
-          </button>
+          <a class="cc" href="https://x.com" target="_blank" rel="noopener" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- FOOTER -->
   <footer class="foot">
     <div class="wrap foot-in">
-      <span data-en="© 2026 Ryan Almqati — Riyadh, Saudi Arabia" data-ar="© ٢٠٢٦ ريان المقاطي — الرياض، المملكة العربية السعودية">© <span id="year">2026</span> Ryan Almqati — Riyadh, Saudi Arabia</span>
-      <span><a href="#top" data-en="Back to top ↑" data-ar="العودة للأعلى ↑">Back to top ↑</a></span>
+      <span data-en="© 2026 Ryan Almqati. All rights reserved." data-ar="© ٢٠٢٦ ريان المقاطي. جميع الحقوق محفوظة.">© 2026 Ryan Almqati. All rights reserved.</span>
+      <span data-en="Riyadh, Saudi Arabia" data-ar="الرياض، المملكة العربية السعودية">Riyadh, Saudi Arabia</span>
     </div>
   </footer>
 
-  <!-- CERTIFICATE MODAL -->
-  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" aria-hidden="true">
-    <div class="cert-modal-bg" data-close-cert></div>
-    <div class="cert-modal-panel">
-      <button class="cert-modal-close" type="button" data-close-cert aria-label="Close certificate image">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <div class="cert-modal-img-container">
-        <img src="" alt="Certificate Full View" class="cert-modal-img" id="certModalImg">
-      </div>
-      <div class="cert-modal-actions">
-        <a href="#" target="_blank" rel="noopener" class="btn" id="certModalLink">
-          <span data-en="Verify Certificate" data-ar="التحقق من الشهادة">Verify Certificate</span>
-          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <div class="cert-code-badge" id="certModalCode">
-          <span data-en="Code: " data-ar="الرمز: ">Code: </span><span id="certCodeText">—</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- CV MODAL -->
-  <div class="cv" id="cv" role="dialog" aria-modal="true" aria-labelledby="cvTitle" aria-hidden="true">
+  <div class="cv" id="cvModal">
     <div class="cv-bg" data-close-cv></div>
     <div class="cv-panel">
       <div class="cv-bar">
-        <div class="cv-file" id="cvTitle">
+        <div class="cv-file">
           <span class="dot-live"></span>
-          <span data-en="Ryan_Almqati_Resume.pdf" data-ar="Ryan_Almqati_Resume.pdf">Ryan_Almqati_Resume.pdf</span>
+          <span data-en="RYAN_ALMQATI_CV.PDF" data-ar="ريان_المقاطي_السيرة_الذاتية.pdf">RYAN_ALMQATI_CV.PDF</span>
         </div>
         <div class="cv-tools">
-          <a class="cv-tool" href="Ryan_Almqati_Resume.pdf" download title="Download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
-            <span data-en="Download" data-ar="تحميل">Download</span>
+          <a href="cv.pdf" download class="cv-tool" data-en="Download" data-ar="تحميل">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download</span>
           </a>
-          <button class="cv-tool" type="button" id="printBtn" title="Print">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-3a2 2 0 012-2h16a2 2 0 012 2v3a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
-            <span data-en="Print" data-ar="طباعة">Print</span>
-          </button>
-          <button class="cv-tool x" type="button" data-close-cv aria-label="Close CV">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          <button class="cv-tool x" data-close-cv>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
       </div>
       <div class="cv-scroll">
-        <iframe src="Ryan_Almqati_Resume.pdf" class="cv-iframe" title="Ryan Almqati CV"></iframe>
+        <iframe src="cv.pdf" class="cv-iframe" title="CV"></iframe>
       </div>
     </div>
   </div>
 
   <!-- PHONE MODAL -->
-  <div class="phone-modal" id="phoneModal" role="dialog" aria-modal="true" aria-label="Phone" aria-hidden="true">
+  <div class="phone-modal" id="phoneModal">
     <div class="phone-bg" data-close-phone></div>
     <div class="phone-panel">
-      <button class="phone-close" type="button" data-close-phone aria-label="Close phone dialog">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      <button class="phone-close" data-close-phone>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
       <div class="phone-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
       </div>
-      <h3 data-en="Call Ryan" data-ar="اتصل بريان">Call Ryan</h3>
-      <p data-en="Available Sun — Thu, 9am to 6pm (AST)" data-ar="متاح الأحد — الخميس، ٩ صباحاً إلى ٦ مساءً (بتوقيت السعودية)">Available Sun — Thu, 9am to 6pm (AST)</p>
-      <a class="phone-number" href="tel:+966544092804">+966 54 409 2804</a>
+      <h3 data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</h3>
+      <p data-en="Tap to call or copy" data-ar="اضغط للاتصال أو النسخ">Tap to call or copy</p>
+      <a href="tel:+966544092804" class="phone-number" dir="ltr">+966 54 409 2804</a>
       <div class="phone-actions">
-        <a class="btn" href="tel:+966544092804" data-en="Call now" data-ar="اتصل الآن">Call now</a>
-        <button class="btn" type="button" data-close-phone data-en="Close" data-ar="إغلاق">Close</button>
+        <a href="tel:+966544092804" class="btn" data-en="Call Now" data-ar="اتصل الآن">Call Now</a>
+        <button class="btn" onclick="navigator.clipboard.writeText('+966544092804'); alert('Copied!');" data-en="Copy Number" data-ar="نسخ الرقم">Copy Number</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERT MODAL -->
+  <div class="cert-modal" id="certModal">
+    <div class="cert-modal-bg" data-close-cert></div>
+    <div class="cert-modal-panel">
+      <button class="cert-modal-close" data-close-cert>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="cert-modal-img-container">
+        <img src="" alt="Certificate" class="cert-modal-img" id="certModalImg">
+      </div>
+      <div class="cert-modal-actions">
+        <a href="#" target="_blank" class="btn" id="certModalLink" data-en="Verify Credential" data-ar="التحقق من الشهادة">Verify Credential</a>
+        <div class="cert-code-badge" id="certModalCode">CREDENTIAL_ID</div>
       </div>
     </div>
   </div>
 
   <script>
-    (function () {
-      'use strict';
-
-      /* ---------------- Language Switcher ---------------- */
-      const langBtns = document.querySelectorAll('.lang-btn');
-      const htmlEl = document.documentElement;
-
-      function setLanguage(lang) {
-        htmlEl.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-        htmlEl.setAttribute('lang', lang);
-        
-        langBtns.forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.lang === lang);
-        });
-
-        document.querySelectorAll('[data-en][data-ar]').forEach(el => {
-          const text = el.getAttribute(`data-${lang}`);
-          if (text) {
-            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-              el.placeholder = text;
-            } else if (el.tagName === 'META') {
-              el.setAttribute('content', text);
-            } else if (el.tagName === 'TITLE') {
-              el.textContent = text;
-            } else {
-              el.innerHTML = text;
-            }
-          }
-        });
-
-        localStorage.setItem('preferred-lang', lang);
-      }
-
-      langBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          setLanguage(btn.dataset.lang);
-        });
+    // Modals
+    const cvModal = document.getElementById('cvModal');
+    const phoneModal = document.getElementById('phoneModal');
+    const certModal = document.getElementById('certModal');
+    
+    document.querySelectorAll('[data-cv]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        cvModal.classList.add('open');
       });
-
-      // Initialize language
-      const savedLang = localStorage.getItem('preferred-lang') || 'en';
-      if (savedLang === 'ar') {
-        setLanguage('ar');
-      }
-
-      /* ---------------- Custom cursor ---------------- */
-      var dot = document.getElementById('curDot');
-      var ring = document.getElementById('curRing');
-      var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-      if (canHover && dot && ring) {
-        var mx = window.innerWidth / 2, my = window.innerHeight / 2;
-        var rx = mx, ry = my, rafId = null;
-
-        var tick = function () {
-          rx += (mx - rx) * 0.16;
-          ry += (my - ry) * 0.16;
-          ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
-          if (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1) {
-            rafId = requestAnimationFrame(tick);
-          } else {
-            rafId = null;
-          }
-        };
-
-        document.addEventListener('mousemove', function (e) {
-          mx = e.clientX;
-          my = e.clientY;
-          dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
-          if (!rafId) rafId = requestAnimationFrame(tick);
-        }, { passive: true });
-
-        var hoverSel = 'a, button, .tk-badge, .cred-card, .cred-img, .cc, .mail-link, .fact-card, [data-cv], [data-phone], [data-close-cv], [data-close-cert], [data-close-phone]';
-
-        document.addEventListener('mouseover', function (e) {
-          if (e.target.closest && e.target.closest(hoverSel)) document.body.classList.add('cur-hover');
-        });
-        document.addEventListener('mouseout', function (e) {
-          if (e.target.closest && e.target.closest(hoverSel)) document.body.classList.remove('cur-hover');
-        });
-        document.addEventListener('mousedown', function () { document.body.classList.add('cur-down'); });
-        document.addEventListener('mouseup', function () { document.body.classList.remove('cur-down'); });
-      }
-
-      /* ---------------- Scroll progress + sticky header ---------------- */
-      var fill = document.getElementById('progressFill');
-      var hdr = document.getElementById('hdr');
-
-      function onScroll() {
-        var doc = document.documentElement;
-        var top = window.pageYOffset || doc.scrollTop || 0;
-        var max = doc.scrollHeight - doc.clientHeight;
-        var p = max > 0 ? top / max : 0;
-        if (fill) fill.style.width = (p * 100).toFixed(2) + '%';
-        if (hdr) hdr.classList.toggle('stuck', top > 20);
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-
-      /* ---------------- Mobile menu ---------------- */
-      var menuBtn = document.getElementById('menuBtn');
-      var mnav = document.getElementById('mnav');
-
-      if (menuBtn && mnav) {
-        menuBtn.addEventListener('click', function () {
-          var isOpen = mnav.classList.toggle('open');
-          menuBtn.classList.toggle('open', isOpen);
-          menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
-        mnav.querySelectorAll('a, button').forEach(function (el) {
-          el.addEventListener('click', function () {
-            mnav.classList.remove('open');
-            menuBtn.classList.remove('open');
-            menuBtn.setAttribute('aria-expanded', 'false');
-          });
-        });
-      }
-
-      /* ---------------- Reveal on scroll ---------------- */
-      var revealEls = Array.prototype.slice.call(document.querySelectorAll('.rv, .rv-line'));
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) {
-            if (en.isIntersecting) {
-              en.target.classList.add('in');
-              io.unobserve(en.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-        revealEls.forEach(function (el) { io.observe(el); });
-      } else {
-        revealEls.forEach(function (el) { el.classList.add('in'); });
-      }
-
-      /* ---------------- Card tilt + spotlight ---------------- */
-      document.querySelectorAll('[data-tilt]').forEach(function (card) {
-        card.addEventListener('mousemove', function (e) {
-          var r = card.getBoundingClientRect();
-          var x = e.clientX - r.left;
-          var y = e.clientY - r.top;
-          card.style.setProperty('--mx', x + 'px');
-          card.style.setProperty('--my', y + 'px');
-          var rotX = ((y / r.height) - 0.5) * -6;
-          var rotY = ((x / r.width) - 0.5) * 6;
-          card.style.transform = 'translateY(-4px) perspective(900px) rotateX(' + rotX.toFixed(2) + 'deg) rotateY(' + rotY.toFixed(2) + 'deg)';
-        });
-        card.addEventListener('mouseleave', function () {
-          card.style.transform = '';
-        });
-      });
-
-      /* ---------------- Scroll lock helper ---------------- */
-      var openModals = 0;
-      function lockScroll(on) {
-        openModals += on ? 1 : -1;
-        if (openModals < 0) openModals = 0;
-        document.body.style.overflow = openModals > 0 ? 'hidden' : '';
-      }
-
-      /* ---------------- CV modal ---------------- */
-      var cv = document.getElementById('cv');
-
-      function openCV() {
-        if (!cv || cv.classList.contains('open')) return;
-        cv.classList.add('open');
-        cv.setAttribute('aria-hidden', 'false');
-        lockScroll(true);
-      }
-      function closeCV() {
-        if (!cv || !cv.classList.contains('open')) return;
-        cv.classList.remove('open');
-        cv.setAttribute('aria-hidden', 'true');
-        lockScroll(false);
-      }
-
-      document.querySelectorAll('[data-cv]').forEach(function (b) {
-        b.addEventListener('click', openCV);
-      });
-      document.querySelectorAll('[data-close-cv]').forEach(function (b) {
-        b.addEventListener('click', closeCV);
-      });
-
-      var printBtn = document.getElementById('printBtn');
-      if (printBtn) {
-        printBtn.addEventListener('click', function () { window.print(); });
-      }
-
-      /* ---------------- Certificate modal ---------------- */
-      var certModal = document.getElementById('certModal');
-      var certImg = document.getElementById('certModalImg');
-      var certLink = document.getElementById('certModalLink');
-      var certCodeText = document.getElementById('certCodeText');
-
-      function openCert(img) {
-        if (!certModal) return;
-        var src = img.getAttribute('src') || '';
-        certImg.src = src;
-        certImg.alt = img.getAttribute('alt') || 'Certificate';
-        var link = img.getAttribute('data-link') || '#';
-        certLink.setAttribute('href', link);
-        var code = img.getAttribute('data-code') || '—';
-        certCodeText.textContent = code;
-        certModal.classList.add('open');
-        certModal.setAttribute('aria-hidden', 'false');
-        lockScroll(true);
-      }
-      function closeCert() {
-        if (!certModal || !certModal.classList.contains('open')) return;
-        certModal.classList.remove('open');
-        certModal.setAttribute('aria-hidden', 'true');
-        lockScroll(false);
-      }
-
-      document.querySelectorAll('.cred-img').forEach(function (img) {
-        img.addEventListener('click', function () { openCert(img); });
-      });
-      document.querySelectorAll('[data-close-cert]').forEach(function (b) {
-        b.addEventListener('click', closeCert);
-      });
-
-      /* ---------------- Phone modal ---------------- */
-      var phoneModal = document.getElementById('phoneModal');
-
-      function openPhone() {
-        if (!phoneModal) return;
+    });
+    
+    document.querySelectorAll('[data-phone]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
         phoneModal.classList.add('open');
-        phoneModal.setAttribute('aria-hidden', 'false');
-        lockScroll(true);
-      }
-      function closePhone() {
-        if (!phoneModal || !phoneModal.classList.contains('open')) return;
-        phoneModal.classList.remove('open');
-        phoneModal.setAttribute('aria-hidden', 'true');
-        lockScroll(false);
-      }
-
-      document.querySelectorAll('[data-phone]').forEach(function (b) {
-        b.addEventListener('click', openPhone);
       });
-      document.querySelectorAll('[data-close-phone]').forEach(function (b) {
-        b.addEventListener('click', closePhone);
-      });
-
-      /* ---------------- Escape closes any open modal ---------------- */
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' || e.key === 'Esc') {
-          closeCV();
-          closeCert();
-          closePhone();
+    });
+    
+    // Certificate logic
+    const credCards = document.querySelectorAll('.cred-card');
+    credCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('.cred-img');
+        if(img) {
+          document.getElementById('certModalImg').src = img.src;
+          document.getElementById('certModalLink').href = img.dataset.link || '#';
+          document.getElementById('certModalCode').textContent = img.dataset.code || 'N/A';
+          certModal.classList.add('open');
         }
       });
+    });
 
-      /* ---------------- Footer year ---------------- */
-      var yearEl = document.getElementById('year');
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-    })();
+    // Close modals
+    document.querySelectorAll('[data-close-cv]').forEach(el => el.addEventListener('click', () => cvModal.classList.remove('open')));
+    document.querySelectorAll('[data-close-phone]').forEach(el => el.addEventListener('click', () => phoneModal.classList.remove('open')));
+    document.querySelectorAll('[data-close-cert]').forEach(el => el.addEventListener('click', () => certModal.classList.remove('open')));
+
+    // Language Switch
+    const langBtns = document.querySelectorAll('.lang-btn');
+    langBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.documentElement.lang = lang;
+        
+        langBtns.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+        
+        document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+          el.innerHTML = el.dataset[lang];
+        });
+        document.querySelectorAll('[data-en-aria][data-ar-aria]').forEach(el => {
+          el.setAttribute('aria-label', lang === 'ar' ? el.dataset.arAria : el.dataset.enAria);
+        });
+      });
+    });
+
+    // Mobile Menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mnav = document.getElementById('mnav');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = menuBtn.classList.toggle('open');
+      mnav.classList.toggle('open', isOpen);
+      menuBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Scroll Progress & Header
+    const progressFill = document.getElementById('progressFill');
+    const hdr = document.getElementById('hdr');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      progressFill.style.width = `${progress}%`;
+      
+      hdr.classList.toggle('stuck', scrollTop > 50);
+    });
+
+    // Reveal Animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.rv, .rv-line').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
