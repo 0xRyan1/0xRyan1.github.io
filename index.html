@@ -324,14 +324,14 @@
     .rv-line.in > *{transform:none}
 
     /* ============================================================
-       CV MODAL — fixed: instant close, iframe unloaded on close
+       CV MODAL — PDF.js Viewer for full interactivity on mobile
        ============================================================ */
     .cv{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:0;opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility 0s linear .28s}
     .cv.open{opacity:1;visibility:visible;transition:opacity .28s var(--ease),visibility 0s linear 0s}
     .cv-bg{position:absolute;inset:0;background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
     .cv-panel{position:relative;width:100%;max-width:1080px;height:100%;display:flex;flex-direction:column;background:#0a0a0a;transform:translateY(20px);transition:transform .4s var(--ease);will-change:transform}
     .cv.open .cv-panel{transform:none}
-    /* --- Instant-close state: hide heavy PDF iframe + drop blur while fading out --- */
+    /* --- Instant-close state --- */
     .cv.closing{pointer-events:none}
     .cv.closing .cv-iframe{visibility:hidden!important}
     .cv.closing .cv-bg{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(0,0,0,.96)!important}
@@ -345,8 +345,24 @@
     .cv-tool svg{width:12px;height:12px}
     .cv-tool.x{padding:8px;color:var(--text-3)}
     .cv-tool.x:hover{color:#ff6b6b;border-color:rgba(255,107,107,.35)}
-    .cv-scroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0;background:#000000;display:flex;flex-direction:column}
-    .cv-iframe{width:100%;height:100%;min-height:600px;border:none;flex:1 1 auto}
+    .cv-scroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0;background:#000000;display:flex;flex-direction:column;position:relative}
+    
+    /* Loading Spinner */
+    .cv-loader {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px; height: 40px;
+      border: 2px solid rgba(192,142,92,0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      z-index: 10;
+      display: none;
+    }
+    @keyframes spin { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+
+    .cv-iframe{width:100%;height:100%;min-height:600px;border:none;flex:1 1 auto;background:#111}
 
     /* Phone Modal */
     .phone-modal{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
@@ -1272,6 +1288,7 @@
     </div>
   </footer>
 
+  <!-- CV Modal -->
   <div class="cv" id="cvModal" role="dialog" aria-modal="true" aria-label="Curriculum Vitae">
     <div class="cv-bg" data-cv-close></div>
     <div class="cv-panel">
@@ -1281,6 +1298,10 @@
           <span>Ryan_Almqati_Resume.pdf</span>
         </div>
         <div class="cv-tools">
+          <a class="cv-tool" href="Ryan_Almqati_Resume.pdf" target="_blank" data-en="Open" data-ar="فتح">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+            <span data-en="Open" data-ar="فتح">Open</span>
+          </a>
           <a class="cv-tool" href="Ryan_Almqati_Resume.pdf" download data-en="Download" data-ar="تحميل">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
             <span data-en="Download" data-ar="تحميل">Download</span>
@@ -1291,8 +1312,10 @@
         </div>
       </div>
       <div class="cv-scroll">
-        <iframe class="cv-iframe"
-                data-src="Ryan_Almqati_Resume.pdf"
+        <div class="cv-loader" id="cvLoader"></div>
+        <!-- Using PDF.js for native HTML rendering (clickable links/QR codes) on all mobile devices -->
+        <iframe class="cv-iframe" id="cvIframe"
+                data-src="https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2F0xryan1.github.io%2FRyan_Almqati_Resume.pdf"
                 title="Ryan Almqati — CV"
                 loading="lazy"></iframe>
       </div>
@@ -1498,24 +1521,32 @@
     });
 
     /* ============================================================
-       CV MODAL — INSTANT CLOSE ON MOBILE
+       CV MODAL — Instant Close + Interactive PDF Viewer
        ============================================================ */
     (function () {
       var cv = $('#cvModal');
-      if (!cv) return;
-      var iframe = $('.cv-iframe', cv);
-      var pdfSrc = iframe ? (iframe.getAttribute('data-src') || iframe.getAttribute('src')) : null;
+      var iframe = $('#cvIframe');
+      var loader = $('#cvLoader');
+      if (!cv || !iframe) return;
+      
+      var pdfSrc = iframe.getAttribute('data-src');
       var closeTimer = null;
 
-      if (iframe && pdfSrc) iframe.setAttribute('src', 'about:blank');
+      // Start with a blank page to prevent background loading
+      iframe.setAttribute('src', 'about:blank');
 
       function openCV(e) {
         if (e) e.preventDefault();
         if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+        
         cv.classList.remove('closing');
+        
+        // Show loader and load PDF.js
+        if (loader) loader.style.display = 'block';
         if (iframe && pdfSrc && iframe.getAttribute('src') !== pdfSrc) {
           iframe.setAttribute('src', pdfSrc);
         }
+        
         void cv.offsetWidth;
         if (!cv.classList.contains('open')) { cv.classList.add('open'); lockScroll(); }
         cv.setAttribute('aria-hidden', 'false');
@@ -1524,18 +1555,29 @@
       function closeCV() {
         if (!cv.classList.contains('open')) return;
 
+        // Hide iframe instantly to ensure smooth closing
         cv.classList.add('closing');
         cv.classList.remove('open');
         cv.setAttribute('aria-hidden', 'true');
         unlockScroll();
 
+        // Fully unload the PDF.js frame after fade to free memory
         if (closeTimer) clearTimeout(closeTimer);
         closeTimer = setTimeout(function () {
           if (iframe) iframe.setAttribute('src', 'about:blank');
+          if (loader) loader.style.display = 'none';
           cv.classList.remove('closing');
           closeTimer = null;
         }, 300);
       }
+
+      // Hide loader when PDF.js finishes loading
+      iframe.addEventListener('load', function() {
+        // Check if it's not blank
+        if (iframe.getAttribute('src') !== 'about:blank' && loader) {
+          loader.style.display = 'none';
+        }
+      });
 
       $$('[data-cv]').forEach(function (el) { el.addEventListener('click', openCV); });
       $$('[data-cv-close], .cv-tool.x, .cv-bg', cv).forEach(function (el) {
