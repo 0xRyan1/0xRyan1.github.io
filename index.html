@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-en="Ryan Almqati — Network Security &amp; Cybersecurity" data-ar="ريان المقاطي — أمن الشبكات والأمن السيبراني">Ryan Almqati — Network Security &amp; Cybersecurity</title>
   
-  <!-- Favicon Added Here -->
+  <!-- Favicon -->
   <link rel="icon" type="image/png" href="saudi-emblem.png">
   
   <meta name="description" content="Ryan Almqati — Network Security & Cybersecurity graduate based in Riyadh, Saudi Arabia. SOC operations, network defense, and ethical hacking." data-en="Ryan Almqati — Network Security & Cybersecurity graduate based in Riyadh, Saudi Arabia. SOC operations, network defense, and ethical hacking." data-ar="ريان المقاطي — خريج أمن الشبكات والأمن السيبراني مقيم في الرياض، المملكة العربية السعودية. عمليات مركز العمليات الأمنية (SOC)، الدفاع عن الشبكات، والاختراق الأخلاقي.">
@@ -285,9 +285,7 @@
     .tk-badge svg {width:16px;height:16px;color:var(--accent)}
     .chip {display:inline-flex;align-items:center;padding:4px 10px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:.6rem;color:var(--text-2);margin-right:6px;margin-bottom:6px;}
 
-    /* ============================================================
-       BLOG
-       ============================================================ */
+    /* BLOG */
     .blog-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
     .blog-card{position:relative;display:flex;flex-direction:column;padding:28px;border-radius:var(--radius);border:1px solid var(--line);background:rgba(10,10,10,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .35s var(--ease),border-color .35s,background .35s;will-change:transform;color:inherit;overflow:hidden}
     .blog-card::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .5s var(--ease)}
@@ -305,9 +303,7 @@
     .blog-card:hover .blog-read svg{transform:translate(3px,-3px)}
     .blog-time{color:var(--muted)}
 
-    /* ============================================================
-       CONTACT
-       ============================================================ */
+    /* CONTACT */
     .contact{position:relative;overflow:hidden;padding:clamp(60px,11vw,140px) 0 clamp(40px,8vw,100px);background:transparent}
     .contact-title{font-family:var(--sans);font-weight:500;font-size:clamp(2.4rem,9vw,7rem);line-height:.94;letter-spacing:-.045em;margin-bottom:clamp(24px,5vw,52px);max-width:16ch}
     .contact-title em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent);letter-spacing:-.02em}
@@ -354,9 +350,7 @@
     .rv-line > *{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease);will-change:transform}
     .rv-line.in > *{transform:none}
 
-    /* ============================================================
-       CV MODAL
-       ============================================================ */
+    /* CV MODAL */
     .cv{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:0;opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility 0s linear .28s}
     .cv.open{opacity:1;visibility:visible;transition:opacity .28s var(--ease),visibility 0s linear 0s}
     .cv-bg{position:absolute;inset:0;background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
@@ -393,40 +387,7 @@
 
     .cv-iframe{width:100%;height:100%;min-height:600px;border:none;flex:1 1 auto;background:#111}
 
-    /* Phone Modal */
-    .phone-modal{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
-    .phone-modal.open{opacity:1;visibility:visible;transition:opacity .3s var(--ease),visibility 0s linear 0s}
-    .phone-bg{position:absolute;inset:0;background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
-    .phone-panel{position:relative;width:100%;max-width:380px;background:var(--bg-1);border:1px solid var(--line);border-radius:24px;padding:40px 30px;text-align:center;transform:translateY(20px) scale(.98);transition:transform .4s var(--ease);box-shadow:0 40px 80px -30px rgba(0,0,0,.9);will-change:transform}
-    .phone-modal.open .phone-panel{transform:none}
-    .phone-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:var(--bg-3);border:1px solid var(--line-hi);display:flex;align-items:center;justify-content:center;color:var(--text-3);transition:color .2s,border-color .2s}
-    .phone-close:hover{color:#ff6b6b;border-color:rgba(255,107,107,.35)}
-    .phone-close svg{width:14px;height:14px}
-
-    .phone-icon{
-      width:76px;height:76px;margin:0 auto 20px;border-radius:50%;
-      background:linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.01));
-      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-      border:1px solid rgba(255,255,255,0.15);
-      display:flex;align-items:center;justify-content:center;
-      color:var(--accent);position:relative;overflow:hidden;
-      box-shadow:0 8px 32px 0 rgba(0,0,0,0.4), inset 0 0 20px rgba(192,142,92,0.1), inset 0 1px 1px rgba(255,255,255,0.3);
-    }
-    .phone-icon::after{
-      content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;
-      background:linear-gradient(to bottom right, rgba(255,255,255,0.2) 0%, transparent 40%, transparent 100%);
-      transform:rotate(30deg);pointer-events:none;
-    }
-    .phone-icon svg{width:32px;height:32px;animation:ring 2s ease-in-out infinite;position:relative;z-index:2}
-
-    @keyframes ring{0%,100%{transform:rotate(0)}10%,30%,50%,70%,90%{transform:rotate(-10deg)}20%,40%,60%,80%{transform:rotate(10deg)}}
-    .phone-panel h3{font-family:var(--sans);font-size:1.2rem;font-weight:600;margin-bottom:6px;color:var(--text)}
-    .phone-panel p{font-size:.85rem;color:var(--text-3);margin-bottom:24px}
-    .phone-number{display:inline-block;font-family:var(--mono);font-size:1.6rem;font-weight:500;color:var(--accent);letter-spacing:.05em;margin-bottom:30px;text-decoration:none;transition:color .2s}
-    .phone-number:hover{color:var(--accent-hover)}
-    .phone-actions{display:flex;flex-direction:column;gap:10px}
-
-    /* Cert Modal */
+    /* Certificate Modal */
     .cert-modal {position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
     .cert-modal.open {opacity:1;visibility:visible;transition:opacity .3s var(--ease),visibility 0s linear 0s}
     .cert-modal-bg {position:absolute;inset:0;background:rgba(0,0,0,.9);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
@@ -548,8 +509,11 @@
       @page{margin:15mm}
     }
 
+    /* ============================================================
+       RTL & ARABIC FONT FIXES
+       ============================================================ */
     html[dir="rtl"] body {
-      font-family: 'SaudiWeb', 'IBM Plex Sans Arabic', 'Instrument Sans', system-ui, sans-serif;
+      font-family: 'IBM Plex Sans Arabic', 'SaudiWeb', system-ui, sans-serif;
     }
 
     html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4, html[dir="rtl"] h5, html[dir="rtl"] h6,
@@ -605,15 +569,21 @@
     html[dir="rtl"] .info-group p,
     html[dir="rtl"] .info-group a,
     html[dir="rtl"] .btn-submit {
-      font-family: 'SaudiWeb', 'IBM Plex Sans Arabic', sans-serif !important;
+      font-family: 'IBM Plex Sans Arabic', 'SaudiWeb', sans-serif !important;
     }
 
-    html[dir="rtl"] .hero-name { line-height: 1.2; letter-spacing: 0; font-weight: 600; }
-    html[dir="rtl"] .hero-name .row { padding-bottom: 0.2em; padding-top: 0.05em; margin-bottom: -0.15em; }
-    html[dir="rtl"] .hero-name .row > span {
-      font-family: 'SaudiWeb', 'IBM Plex Sans Arabic', sans-serif !important;
-      font-style: normal !important;
+    html[dir="rtl"] .hero-name { 
+      line-height: 1.25; 
+      letter-spacing: normal; 
+      font-weight: 700; 
     }
+    html[dir="rtl"] .hero-name .row { padding-bottom: 0.1em; padding-top: 0.05em; margin-bottom: 0; }
+    html[dir="rtl"] .hero-name .row > span {
+      font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+      font-style: normal !important;
+      font-weight: 700;
+    }
+    
     html[dir="rtl"] .hero-name .ital,
     html[dir="rtl"] .sec-title em,
     html[dir="rtl"] .contact-title em,
@@ -640,6 +610,7 @@
     html[dir="rtl"] .blog-read,
     html[dir="rtl"] .blog-time,
     html[dir="rtl"] .form-group label { font-style: normal; }
+    
     html[dir="rtl"] .mail-link svg,
     html[dir="rtl"] .work-cta svg,
     html[dir="rtl"] .blog-read svg { transform: scaleX(-1); }
@@ -728,7 +699,7 @@
         </div>
         <h1 class="hero-name">
           <span class="row rv-line"><span data-en="Ryan" data-ar="ريان">Ryan</span></span>
-          <span class="row rv-line"><span class="ital" data-en="Almqati<span class='dot'>.</span>" data-ar="المقاطي<span class='dot'>.</span>">Almqati<span class="dot">.</span></span></span>
+          <span class="row rv-line"><span class="ital" data-en="Almqati<span class='dot'>.</span>" data-ar="المقاطي">Almqati<span class="dot">.</span></span></span>
         </h1>
         <div class="hero-sub">
           <div class="rv">
@@ -882,19 +853,6 @@
               <img src="ccna-enterprise.jpg" alt="CCNAv7 Certificate" class="cred-img" loading="lazy"
                    data-link="https://www.credly.com/badges/d4c0b826-3dad-4b23-a24f-27f16fc07b21"
                    data-code="d4c0b826-3dad-4b23-a24f-27f16fc07b21">
-            </div>
-          </article>
-
-          <article class="cred-card rv">
-            <div class="top">
-              <span class="badge" data-en="Course" data-ar="دورة">Course</span>
-              <span class="date" data-en="Aug 12, 2023" data-ar="١٢ أغسطس ٢٠٢٣">Aug 12, 2023</span>
-            </div>
-            <h3 data-en="HCIA-AI V3.0 Course" data-ar="دورة HCIA-AI V3.0">HCIA-AI V3.0 Course</h3>
-            <p class="issuer">Huawei Talent Online</p>
-            <div class="cred-img-wrap">
-              <img src="huawei-hcia-ai.jpg" alt="Huawei Certificate" class="cred-img" loading="lazy"
-                   data-link="https://e.huawei.com/en/talent/#/cert" data-code="ICT20230812001">
             </div>
           </article>
 
@@ -1237,15 +1195,13 @@
     cvTriggers.forEach(btn => {
       btn.addEventListener('click', () => {
         cvModal.classList.add('open');
-        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        document.body.style.overflow = 'hidden'; 
         
-        // Show loader
         cvLoader.style.display = 'block';
         
-        // Set iframe source (ensure correct filename matches GitHub repo)
+        // Set the PDF path
         cvIframe.src = 'Ryan_Almqati_Resume.pdf';
         
-        // Hide loader when iframe loads
         cvIframe.onload = () => {
           cvLoader.style.display = 'none';
         };
@@ -1256,7 +1212,7 @@
       btn.addEventListener('click', () => {
         cvModal.classList.remove('open');
         document.body.style.overflow = '';
-        setTimeout(() => { cvIframe.src = ''; }, 300); // Clear src after close animation
+        setTimeout(() => { cvIframe.src = ''; }, 300);
       });
     });
 
@@ -1297,7 +1253,6 @@
       menuBtn.setAttribute('aria-expanded', isOpen);
     });
 
-    // Close mobile menu on link click
     mnav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         menuBtn.classList.remove('open');
@@ -1306,24 +1261,21 @@
       });
     });
 
-    // 5. Scroll Effects (Header, Progress, Reveal)
+    // 5. Scroll Effects
     const hdr = document.getElementById('hdr');
     const progressFill = document.getElementById('progressFill');
     const rvElements = document.querySelectorAll('.rv, .rv-line');
 
     window.addEventListener('scroll', () => {
-      // Header
       if (window.scrollY > 50) hdr.classList.add('stuck');
       else hdr.classList.remove('stuck');
 
-      // Progress bar
       const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
       const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
       const scrolled = (winScroll / height) * 100;
       progressFill.style.width = scrolled + '%';
     });
 
-    // Intersection Observer for Reveal Animations
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1335,7 +1287,7 @@
 
     rvElements.forEach(el => observer.observe(el));
 
-    // 6. Custom Cursor (if on desktop)
+    // 6. Custom Cursor
     const curDot = document.getElementById('curDot');
     const curRing = document.getElementById('curRing');
     let mouseX = 0, mouseY = 0;
@@ -1348,7 +1300,6 @@
         curDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
       });
 
-      // Smooth follow for ring
       function animateRing() {
         ringX += (mouseX - ringX) * 0.15;
         ringY += (mouseY - ringY) * 0.15;
@@ -1357,7 +1308,6 @@
       }
       animateRing();
 
-      // Hover states
       const hoverElements = document.querySelectorAll('a, button, .cred-card, .work, .fact-card, .blog-card');
       hoverElements.forEach(el => {
         el.addEventListener('mouseenter', () => document.body.classList.add('cur-hover'));
