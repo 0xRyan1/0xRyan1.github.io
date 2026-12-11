@@ -1678,54 +1678,54 @@
       var cvScroll = document.getElementById('cvScroll');
       
       var cvLoaded = false;
-      var pdfDoc = null;
-      var currentRenderTask = null;
 
-      // Smoothly render pages
+      // Smoothly render pages with High-DPI scaling
       async function renderPdf(url) {
         if (!pdfViewer) return;
         pdfViewer.innerHTML = '';
         if (cvLoader) cvLoader.style.display = 'block';
         
         try {
-          const loadingTask = pdfjsLib.getDocument(url);
-          pdfDoc = await loadingTask.promise;
+          const loadingTask = pdfjsLib.getDocument({
+            url: url,
+            cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/',
+            cMapPacked: true
+          });
           
-          // Calculate scale based on mobile or desktop
-          const viewportWidth = cvScroll.clientWidth > 800 ? 800 : cvScroll.clientWidth - 40;
+          const pdfDoc = await loadingTask.promise;
+          
+          // Calculate available width
+          const availableWidth = cvScroll.clientWidth - 40;
+          const pixelRatio = window.devicePixelRatio || 1;
           
           for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
             const page = await pdfDoc.getPage(pageNum);
             
-            // Base scale to fit width
             const unscaledViewport = page.getViewport({ scale: 1 });
-            const scale = viewportWidth / unscaledViewport.width;
-            const scaledViewport = page.getViewport({ scale: scale });
             
-            // High DPI support for sharpness on mobile
-            const outputScale = window.devicePixelRatio || 1;
+            // Calculate scale to fit container width
+            let scale = availableWidth / unscaledViewport.width;
+            
+            // Render at physical resolution (crisp on all screens)
+            const renderScale = scale * pixelRatio;
+            const scaledViewport = page.getViewport({ scale: renderScale });
             
             const canvas = document.createElement('canvas');
             const context = canvas.getContext('2d');
             canvas.className = 'pdf-canvas';
             
-            // Set physical pixel dimensions
-            canvas.width = Math.floor(scaledViewport.width * outputScale);
-            canvas.height = Math.floor(scaledViewport.height * outputScale);
+            // Canvas actual resolution
+            canvas.width = Math.floor(scaledViewport.width);
+            canvas.height = Math.floor(scaledViewport.height);
             
-            // Set CSS display dimensions
-            canvas.style.width = Math.floor(scaledViewport.width) + "px";
-            canvas.style.height = Math.floor(scaledViewport.height) + "px";
+            // Canvas CSS size (to fit the screen)
+            canvas.style.width = Math.floor(scaledViewport.width / pixelRatio) + "px";
+            canvas.style.height = Math.floor(scaledViewport.height / pixelRatio) + "px";
             
             pdfViewer.appendChild(canvas);
             
-            const transform = outputScale !== 1 
-              ? [outputScale, 0, 0, outputScale, 0, 0] 
-              : null;
-              
             const renderContext = {
               canvasContext: context,
-              transform: transform,
               viewport: scaledViewport
             };
             
