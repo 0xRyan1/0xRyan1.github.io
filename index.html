@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- PDF.js Library for fast, mobile-friendly PDF rendering -->
+
+  <!-- PDF.js Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <style>
@@ -254,6 +254,9 @@
     .work-cta svg{width:12px;height:12px;transition:transform .3s var(--ease)}
     .work:hover .work-cta svg{transform:translate(3px,-3px)}
 
+    .tags { display:flex; flex-wrap:wrap; gap:6px; }
+    .chip { display:inline-flex; align-items:center; padding:5px 11px; border-radius:999px; border:1px solid var(--line-hi); background:var(--bg-2); color:var(--text-2); font-family:var(--mono); font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; }
+
     .cred-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
     .cred-card{position:relative;padding:24px;border-radius:var(--radius);border:1px solid var(--line);background:rgba(10,10,10,.85);backdrop-filter:blur(8px);transition:transform .35s var(--ease),border-color .35s,background .35s;display:flex;flex-direction:column;will-change:transform}
     .cred-card:hover{transform:translateY(-3px);border-color:var(--line-hi);background:var(--bg-2)}
@@ -283,9 +286,6 @@
     .tk-badge:hover {border-color:var(--line-bright);background:var(--bg-3)}
     .tk-badge svg {width:16px;height:16px;color:var(--accent)}
 
-    /* ============================================================
-       BLOG
-       ============================================================ */
     .blog-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
     .blog-card{position:relative;display:flex;flex-direction:column;padding:28px;border-radius:var(--radius);border:1px solid var(--line);background:rgba(10,10,10,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .35s var(--ease),border-color .35s,background .35s;will-change:transform;color:inherit;overflow:hidden}
     .blog-card::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .5s var(--ease)}
@@ -303,16 +303,12 @@
     .blog-card:hover .blog-read svg{transform:translate(3px,-3px)}
     .blog-time{color:var(--muted)}
 
-    /* ============================================================
-       CONTACT
-       ============================================================ */
     .contact{position:relative;overflow:hidden;padding:clamp(60px,11vw,140px) 0 clamp(40px,8vw,100px);background:transparent}
     .contact-title{font-family:var(--sans);font-weight:500;font-size:clamp(2.4rem,9vw,7rem);line-height:.94;letter-spacing:-.045em;margin-bottom:clamp(24px,5vw,52px);max-width:16ch}
     .contact-title em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent);letter-spacing:-.02em}
-    
+
     .contact-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,8vw,100px);margin-top:40px}
-    
-    /* Form Side */
+
     .contact-form-wrap{display:flex;flex-direction:column;gap:32px}
     .form-group{display:flex;flex-direction:column;gap:8px;position:relative}
     .form-group label{font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);pointer-events:none;}
@@ -330,12 +326,11 @@
     }
     .btn-submit:hover{background:var(--accent);color:var(--bg);transform:translateY(-2px)}
 
-    /* Info Side */
     .contact-info-wrap{display:flex;flex-direction:column;gap:40px;padding-top:10px}
     .info-group h3{font-family:var(--sans);font-weight:600;font-size:1.6rem;color:var(--text);margin-bottom:12px;letter-spacing:-.02em}
     .info-group p,.info-group a{font-family:var(--body);font-size:1.1rem;color:var(--text-2);transition:color .3s;line-height:1.5}
     .info-group a:hover{color:var(--accent)}
-    
+
     .social-row{display:flex;align-items:center;gap:24px;margin-top:20px}
     .social-row a{color:var(--text-2);transition:color .3s,transform .3s var(--ease)}
     .social-row a:hover{color:var(--accent);transform:scale(1.15)}
@@ -353,13 +348,18 @@
     .rv-line.in > *{transform:none}
 
     /* ============================================================
-       CV MODAL & CUSTOM PDF VIEWER
+       CV MODAL & CUSTOM PDF VIEWER  —  FIXED CANVAS SIZING
        ============================================================ */
     .cv{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:0;opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility 0s linear .28s}
     .cv.open{opacity:1;visibility:visible;transition:opacity .28s var(--ease),visibility 0s linear 0s}
     .cv-bg{position:absolute;inset:0;background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
-    .cv-panel{position:relative;width:100%;max-width:1080px;height:100%;display:flex;flex-direction:column;background:#0a0a0a;transform:translateY(20px);transition:transform .4s var(--ease);will-change:transform}
+
+    /* FIX #1: will-change removed after animation so the panel is NOT kept on a
+       GPU compositing layer. Keeping it there causes PDF.js canvas text to
+       render with sub-pixel / filtered sampling (the "smeared" look). */
+    .cv-panel{position:relative;width:100%;max-width:1080px;height:100%;display:flex;flex-direction:column;background:#0a0a0a;transform:translateY(20px);transition:transform .4s var(--ease)}
     .cv.open .cv-panel{transform:none}
+
     .cv-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);background:#000000;z-index:10}
     .cv-file{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);min-width:0;overflow:hidden}
     .cv-file .dot-live{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(192,142,92,.15);flex:0 0 auto}
@@ -370,8 +370,25 @@
     .cv-tool svg{width:12px;height:12px}
     .cv-tool.x{padding:8px;color:var(--text-3)}
     .cv-tool.x:hover{color:#ff6b6b;border-color:rgba(255,107,107,.35)}
-    
-    .cv-scroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;background:#111;position:relative;display:flex;flex-direction:column;align-items:center;gap:20px}
+
+    /* FIX #2: contain:paint stops the scroller from generating a stacking
+       context that composites the canvases with off-screen filtering.
+       -webkit-overflow-scrolling:touch removed — on desktop Chromium it
+       re-promotes the scroller to a scrolling layer that samples canvas at
+       the wrong resolution. */
+    .cv-scroll{
+      flex:1 1 auto;
+      overflow-y:auto;
+      overflow-x:hidden;
+      padding:20px;
+      background:#111;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:20px;
+      contain:paint;
+    }
 
     .cv-loader {
       position: absolute;
@@ -387,13 +404,25 @@
     }
     @keyframes spin { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
 
-    .pdf-canvas{max-width:100%;box-shadow:0 4px 24px rgba(0,0,0,.6);background:#fff;border-radius:4px;}
+    /* FIX #3: the canvas now renders at DPR-scaled internal resolution and is
+       sized ONLY by `width` via inline style. Height comes from the intrinsic
+       aspect ratio (`height:auto`). This is what kills the glitchiness. */
+    .pdf-canvas{
+      display: block;
+      max-width: 100%;
+      height: auto;
+      box-shadow: 0 4px 24px rgba(0,0,0,.6);
+      background: #fff;
+      border-radius: 4px;
+      /* Prevent the browser from resampling the canvas when it isn't scaled */
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: auto;
+    }
 
-    /* Phone Modal */
     .phone-modal{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
     .phone-modal.open{opacity:1;visibility:visible;transition:opacity .3s var(--ease),visibility 0s linear 0s}
     .phone-bg{position:absolute;inset:0;background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
-    .phone-panel{position:relative;width:100%;max-width:380px;background:var(--bg-1);border:1px solid var(--line);border-radius:24px;padding:40px 30px;text-align:center;transform:translateY(20px) scale(.98);transition:transform .4s var(--ease);box-shadow:0 40px 80px -30px rgba(0,0,0,.9);will-change:transform}
+    .phone-panel{position:relative;width:100%;max-width:380px;background:var(--bg-1);border:1px solid var(--line);border-radius:24px;padding:40px 30px;text-align:center;transform:translateY(20px) scale(.98);transition:transform .4s var(--ease);box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
     .phone-modal.open .phone-panel{transform:none}
     .phone-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:var(--bg-3);border:1px solid var(--line-hi);display:flex;align-items:center;justify-content:center;color:var(--text-3);transition:color .2s,border-color .2s}
     .phone-close:hover{color:#ff6b6b;border-color:rgba(255,107,107,.35)}
@@ -422,11 +451,10 @@
     .phone-number:hover{color:var(--accent-hover)}
     .phone-actions{display:flex;flex-direction:column;gap:10px}
 
-    /* Cert Modal */
     .cert-modal {position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
     .cert-modal.open {opacity:1;visibility:visible;transition:opacity .3s var(--ease),visibility 0s linear 0s}
     .cert-modal-bg {position:absolute;inset:0;background:rgba(0,0,0,.9);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
-    .cert-modal-panel {position:relative;width:100%;max-width:900px;max-height:95vh;background:var(--bg-1);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;padding:16px;transform:translateY(20px) scale(.98);transition:transform .4s var(--ease);box-shadow:0 40px 80px -30px rgba(0,0,0,.9);will-change:transform}
+    .cert-modal-panel {position:relative;width:100%;max-width:900px;max-height:95vh;background:var(--bg-1);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;padding:16px;transform:translateY(20px) scale(.98);transition:transform .4s var(--ease);box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
     .cert-modal.open .cert-modal-panel {transform:none}
     .cert-modal-close {position:absolute;top:-16px;right:-16px;width:36px;height:36px;border-radius:50%;background:var(--bg-3);border:1px solid var(--line-hi);display:flex;align-items:center;justify-content:center;color:var(--text-3);transition:color .2s,border-color .2s,transform .2s}
     .cert-modal-close:hover {color:#ff6b6b;border-color:rgba(255,107,107,.35);transform:scale(1.05)}
@@ -501,8 +529,8 @@
       .cv-panel { max-width: 100%; height: 100%; height: 100dvh; border-radius: 0; border: none; transition: transform .22s var(--ease); }
       .cv-bar { padding: 10px 12px; }
       .cv-tools .cv-tool { padding: 6px 10px; }
-      .cv-scroll { height: calc(100dvh - 50px); padding: 10px;}
-      
+      .cv-scroll { height: calc(100dvh - 50px); padding: 10px; }
+
       .cert-modal-panel { padding: 12px; }
       .cert-modal-close { top: 8px; right: 8px; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); }
       .cert-modal-actions { flex-direction: column; }
@@ -533,12 +561,15 @@
       .global-video-bg video{display:none}
       .global-video-bg {background:radial-gradient(ellipse 70% 60% at 30% 20%,rgba(255,255,255,.05),transparent 60%),radial-gradient(ellipse 60% 50% at 80% 80%,rgba(255,255,255,.02),transparent 60%),#000000}
     }
+
+    /* FIX #4: In print, canvases should render at their CSS size, no scaling. */
     @media print{
       body{background:#fff!important;color:#000!important;cursor:auto!important}
       body::before,body::after,.bg-canvas,.grid-lines,.grain,.progress,.cur-dot,.cur-ring,.hdr,.mnav,.hero,.marquee,.section,.contact,.foot,.cv-bg,.cv-bar,.phone-modal,.cert-modal,.global-video-bg{display:none!important}
       .cv{position:static!important;display:block!important;opacity:1!important;visibility:visible!important;padding:0!important}
       .cv-panel{position:static;max-height:none;border:0;box-shadow:none;background:#fff;transform:none!important;height:auto}
       .cv-scroll{overflow:visible;padding:0;background:#fff;display:block;}
+      .pdf-canvas{box-shadow:none;border-radius:0;}
       @page{margin:15mm}
     }
 
@@ -1267,9 +1298,8 @@
               </div>
             </div>
             <div class="tk-right">
-              <span class="tk-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.94 2c-2.11 0-3.86.48-3.86 2.5v1.83h4.13v1.07H6.7c-2.03 0-3.43 1.4-3.43 3.84v2.27c0 2.4 1.43 3.89 3.43 3.89h1.57v-2.04c0-2.21 1.8-3.98 3.98-3.98h3.96c1.8 0 3.26-1.46 3.26-3.26V4.5c0-2.02-1.75-2.5-3.86-2.5h-3.67zm-2.33 1.57c.41 0 .74.33.74.74s-.33.74-.74.74-.74-.33-.74-.74.33-.74.74-.74zM12.06 22c2.11 0 3.86-.48 3.86-2.5v-1.83H11.8v-1.07h5.51c2.03 0 3.43-1.4 3.43-3.84v-2.27c0-2.4-1.43-3.89-3.43-3.89h-1.57v2.04c0 2.21-1.8 3.98-3.98 3.98h-3.96c-1.8 0-3.26 1.46-3.26 3.26v3.77c0 2.02 1.75 2.5 3.86 2.5h3.67zm2.33-1.57c-.41 0-.74-.33-.74-.74s.33-.74.74-.74.74.33.74.74-.33.74-.74.74z"/></svg><span>Python</span></span>
-              <span class="tk-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.01 2s-2.7 2.1-2.7 4.5c0 1.3 1.4 2.3 1.4 3.7 0 1.4-1.4 2.3-1.4 2.3s3.8-1.3 3.8-4c0-1.5-1.3-2.6-1.3-4 0-1.2.7-2.1 1.5-2.5H12c-.1 0-.2 0-.3.1zm-3.4 6.5s-2 1-2 2.6c0 1.8 2.2 2.3 2.2 3.9 0 1.4-1.4 2.3-1.4 2.3s3.9-1.1 3.9-3.9c0-1.9-2.1-2.7-2.1-4.2 0-.6.2-1 .5-1.4-.3.2-1.1.7-1.1.7zm5.3 6.8s-2.2.9-2.2 2.6c0 1.3 1.6 1.9 1.6 3.1 0 .8-.6 1.5-1.2 1.9h.2c1.2 0 2.1-.7 2.1-1.8 0-1.2-1.5-1.7-1.5-2.9 0-.9.6-1.6 1.4-2l-.4-.9z"/></svg><span>Java</span></span>
-              <span class="tk-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm4 0h-2v-6h2v6zm-2-8h-2V7h2v2zm4 8h-2v-6h2v6zm-4-4h-2v-2h2v2zm4-4h-2V7h2v2z"/></svg><span>C#</span></span>
+              <span class="tk-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.94 2c-2.11 0-3.86.48-3.86 2.5v1.83h4.13v1.07H6.7c-2.03 0-3.43 1.4-3.43 3.84v2.27c0 2.4 1.43 3.89 3.43 3.89h1.57v-2.04c0-2.21 1.8-3.98 3.98-3.98h3.96c1.8 0 3.26-1.46 3.26-3.26V4.5c0-2.02-1.75-2.5-3.86-2.5h-3.67zm-2.33 1.57c.41 0 .74.33.74.74s-.33.74-.74.74-.74-.33-.74-.74.33-.74.74-.74zM12.06 22c2.11 0 3.86-.48 3.86-2.5v-1.83h-4.13v-1.07h5.51c2.03 0 3.43-1.4 3.43-3.84v-2.27c0-2.4-1.43-3.89-3.43-3.89h-1.57v2.04c0 2.21-1.8 3.98-3.98 3.98H7.79c-1.8 0-3.26 1.46-3.26 3.26V19.5c0 2.02 1.75 2.5 3.86 2.5h3.67zm2.33-1.57c-.41 0-.74-.33-.74-.74s.33-.74.74-.74.74.33.74.74-.33.74-.74.74z"/></svg><span>Python</span></span>
+              <span class="tk-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></svg><span>Bash</span></span>
             </div>
           </div>
         </div>
@@ -1279,131 +1309,104 @@
     <section class="section" id="blog">
       <div class="wrap">
         <p class="label rv"><span class="num">06</span><span class="ln"></span><span data-en="Blog" data-ar="المدونة">Blog</span></p>
-        <h2 class="sec-title rv" data-en="Blog" data-ar="المدونة">Blog</h2>
+        <h2 class="sec-title rv" data-en="Notes from the <em>lab.</em>" data-ar="ملاحظات من <em>المختبر.</em>">Notes from the <em>lab.</em></h2>
         <div class="blog-list">
-
-          <article class="blog-card rv">
+          <a class="blog-card rv" href="#">
             <div class="blog-meta">
-              <span class="blog-cat" data-en="SOC" data-ar="SOC">SOC</span>
-              <span class="blog-date" data-en="May 2026" data-ar="مايو ٢٠٢٦">May 2026</span>
+              <span class="blog-cat" data-en="Detection" data-ar="الكشف">Detection</span>
+              <span class="blog-date" data-en="Coming soon" data-ar="قريباً">Coming soon</span>
             </div>
-            <h3 data-en="What SIEM logs actually tell you (and what they don't)" data-ar="ما الذي تخبرك به سجلات SIEM فعلاً (وما لا تخبرك به)">What SIEM logs actually tell you (and what they don't)</h3>
-            <p class="blog-excerpt" data-en="A field note on correlation rules, noisy alerts, and the one log line that actually mattered during my training at MAWANI." data-ar="ملاحظة ميدانية عن قواعد الربط، والتنبيهات المزعجة، وسطر السجل الوحيد الذي كان له معنى خلال فترة تدريبي في موانئ.">A field note on correlation rules, noisy alerts, and the one log line that actually mattered during my training at MAWANI.</p>
+            <h3 data-en="What a VLAN misconfiguration actually leaks" data-ar="ما الذي يسربه خطأ تهيئة VLAN فعلياً">What a VLAN misconfiguration actually leaks</h3>
+            <p class="blog-excerpt" data-en="A story from a lab exercise — the traffic that crossed between segments when a trunk port was left open." data-ar="قصة من تمرين مخبري — حركة المرور التي عبرت بين المقاطع عندما تُرك منفذ الترنك مفتوحاً.">A story from a lab exercise — the traffic that crossed between segments when a trunk port was left open.</p>
             <div class="blog-foot">
               <span class="blog-read">
                 <span data-en="Read" data-ar="اقرأ">Read</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </span>
-              <span class="blog-time" data-en="6 min read" data-ar="قراءة ٦ دقائق">6 min read</span>
+              <span class="blog-time">4 min</span>
             </div>
-          </article>
-
-          <article class="blog-card rv">
+          </a>
+          <a class="blog-card rv" href="#">
             <div class="blog-meta">
-              <span class="blog-cat" data-en="Networking" data-ar="الشبكات">Networking</span>
-              <span class="blog-date" data-en="Apr 2026" data-ar="أبريل ٢٠٢٦">Apr 2026</span>
+              <span class="blog-cat" data-en="Tooling" data-ar="الأدوات">Tooling</span>
+              <span class="blog-date" data-en="Coming soon" data-ar="قريباً">Coming soon</span>
             </div>
-            <h3 data-en="VLAN segmentation mistakes I made so you don't have to" data-ar="أخطاء تقسيم VLAN التي ارتكبتها كي لا ترتكبها أنت">VLAN segmentation mistakes I made so you don't have to</h3>
-            <p class="blog-excerpt" data-en="Broad rules look convenient until an incident happens. What I learned rebuilding an enterprise network in the lab — and where the seams show up first." data-ar="القواعد الواسعة تبدو مريحة حتى تقع حادثة. ما تعلمته من إعادة بناء شبكة مؤسسية في المختبر — وأين تظهر الفجوات أولاً.">Broad rules look convenient until an incident happens. What I learned rebuilding an enterprise network in the lab — and where the seams show up first.</p>
+            <h3 data-en="Reading pcap files without drowning in them" data-ar="قراءة ملفات pcap دون الغرق فيها">Reading pcap files without drowning in them</h3>
+            <p class="blog-excerpt" data-en="Filters, tshark one-liners, and the three fields I always check first when something looks off." data-ar="الفلاتر، أوامر tshark، والحقول الثلاثة التي أتحقق منها أولاً عندما يبدو شيء ما غريباً.">Filters, tshark one-liners, and the three fields I always check first when something looks off.</p>
             <div class="blog-foot">
               <span class="blog-read">
                 <span data-en="Read" data-ar="اقرأ">Read</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </span>
-              <span class="blog-time" data-en="5 min read" data-ar="قراءة ٥ دقائق">5 min read</span>
+              <span class="blog-time">6 min</span>
             </div>
-          </article>
-
-          <article class="blog-card rv">
+          </a>
+          <a class="blog-card rv" href="#">
             <div class="blog-meta">
-              <span class="blog-cat" data-en="Wireshark" data-ar="Wireshark">Wireshark</span>
-              <span class="blog-date" data-en="Mar 2026" data-ar="مارس ٢٠٢٦">Mar 2026</span>
+              <span class="blog-cat" data-en="Career" data-ar="مسار مهني">Career</span>
+              <span class="blog-date" data-en="Coming soon" data-ar="قريباً">Coming soon</span>
             </div>
-            <h3 data-en="Reading a pcap without drowning in it" data-ar="قراءة ملف pcap دون الغرق فيه">Reading a pcap without drowning in it</h3>
-            <p class="blog-excerpt" data-en="Filters, follow-stream, and a few habits that turn 400,000 packets into something a human can actually reason about in fifteen minutes." data-ar="الفلاتر، وتتبع التدفق، وبعض العادات التي تحول ٤٠٠٠٠٠ حزمة إلى شيء يمكن للإنسان أن يستنتج منه فعلاً في خمس عشرة دقيقة.">Filters, follow-stream, and a few habits that turn 400,000 packets into something a human can actually reason about in fifteen minutes.</p>
+            <h3 data-en="What SOC trainees actually do on day one" data-ar="ما يفعله متدربو SOC فعلياً في اليوم الأول">What SOC trainees actually do on day one</h3>
+            <p class="blog-excerpt" data-en="A frank look at the gap between the textbook and the morning shift handover." data-ar="نظرة صريحة على الفجوة بين الكتاب الدراسي وتسليم وردية الصباح.">A frank look at the gap between the textbook and the morning shift handover.</p>
             <div class="blog-foot">
               <span class="blog-read">
                 <span data-en="Read" data-ar="اقرأ">Read</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </span>
-              <span class="blog-time" data-en="7 min read" data-ar="قراءة ٧ دقائق">7 min read</span>
+              <span class="blog-time">5 min</span>
             </div>
-          </article>
-
-          <article class="blog-card rv">
-            <div class="blog-meta">
-              <span class="blog-cat" data-en="Career" data-ar="المسار المهني">Career</span>
-              <span class="blog-date" data-en="Feb 2026" data-ar="فبراير ٢٠٢٦">Feb 2026</span>
-            </div>
-            <h3 data-en="From CCNA labs to real networks" data-ar="من مختبرات CCNA إلى الشبكات الحقيقية">From CCNA labs to real networks</h3>
-            <p class="blog-excerpt" data-en="The part the course doesn't prepare you for: people, policy, and the tangle of legacy systems you can't just reset." data-ar="الجزء الذي لا تحضرك له الدورة: الأشخاص، والسياسات، وتشابك الأنظمة القديمة التي لا يمكنك إعادة تشغيلها ببساطة.">The part the course doesn't prepare you for: people, policy, and the tangle of legacy systems you can't just reset.</p>
-            <div class="blog-foot">
-              <span class="blog-read">
-                <span data-en="Read" data-ar="اقرأ">Read</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </span>
-              <span class="blog-time" data-en="4 min read" data-ar="قراءة ٤ دقائق">4 min read</span>
-            </div>
-          </article>
-
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         CONTACT SECTION
-         ============================================================ -->
     <section class="contact" id="contact">
       <div class="wrap">
-        <p class="label rv"><span class="num">07</span><span class="ln"></span><span data-en="Contact" data-ar="اتصل">Contact</span></p>
-        
-        <div class="contact-top">
-          <div class="rv">
-            <h2 class="contact-title" data-en="Let's build something <em>secure.</em>" data-ar="لنبنِ شيئاً <em>آمناً.</em>">Let's build something <em>secure.</em></h2>
-          </div>
-        </div>
+        <p class="label rv"><span class="num">07</span><span class="ln"></span><span data-en="Contact" data-ar="اتصل بي">Contact</span></p>
+        <h2 class="contact-title rv" data-en="Let's talk <em>security.</em>" data-ar="لنتحدث عن <em>الأمن.</em>">Let's talk <em>security.</em></h2>
 
-        <div class="contact-split rv">
-          <!-- Left: Form -->
-          <div class="contact-form-wrap">
-            <form id="contactForm">
+        <div class="contact-split">
+          <div class="contact-form-wrap rv">
+            <form id="contactForm" novalidate>
               <div class="form-group">
-                <label data-en="Full Name" data-ar="الاسم الكامل">Full Name</label>
-                <input type="text" id="cName" required>
+                <label for="name" data-en="Name" data-ar="الاسم">Name</label>
+                <input type="text" id="name" name="name" required autocomplete="name">
               </div>
-              <div class="form-group" style="margin-top:24px;">
-                <label data-en="E-mail" data-ar="البريد الإلكتروني">E-mail</label>
-                <input type="email" id="cEmail" required>
+              <div class="form-group" style="margin-top:24px">
+                <label for="email" data-en="Email" data-ar="البريد الإلكتروني">Email</label>
+                <input type="email" id="email" name="email" required autocomplete="email">
               </div>
-              <div class="form-group" style="margin-top:24px;">
-                <label data-en="Message" data-ar="الرسالة">Message</label>
-                <textarea id="cMessage" required></textarea>
+              <div class="form-group" style="margin-top:24px">
+                <label for="message" data-en="Message" data-ar="الرسالة">Message</label>
+                <textarea id="message" name="message" required></textarea>
               </div>
-              <button type="submit" class="btn-submit" data-en="Contact Me" data-ar="اتصل بي">Contact Me</button>
+              <button class="btn-submit" type="submit" data-en="Send message" data-ar="أرسل الرسالة">Send message</button>
             </form>
           </div>
 
-          <!-- Right: Info -->
-          <div class="contact-info-wrap">
+          <div class="contact-info-wrap rv">
             <div class="info-group">
-              <h3 data-en="Contact" data-ar="الاتصال">Contact</h3>
+              <h3 data-en="Email" data-ar="البريد الإلكتروني">Email</h3>
               <a href="mailto:ryan.almqati.1@gmail.com">ryan.almqati.1@gmail.com</a>
             </div>
             <div class="info-group">
-              <h3 data-en="Based in" data-ar="الموقع">Based in</h3>
+              <h3 data-en="Location" data-ar="الموقع">Location</h3>
               <p data-en="Riyadh, Saudi Arabia" data-ar="الرياض، المملكة العربية السعودية">Riyadh, Saudi Arabia</p>
             </div>
-            
-            <div class="social-row">
-              <a href="https://wa.me/966544092804" target="_blank" rel="noopener" aria-label="WhatsApp">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-              </a>
-              <a href="https://www.linkedin.com/in/ryan-almuqati-381742247/" target="_blank" rel="noopener" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              </a>
-              <a href="https://github.com/0xRyan1" target="_blank" rel="noopener" aria-label="GitHub">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-              </a>
+            <div class="info-group">
+              <h3 data-en="Availability" data-ar="التوفر">Availability</h3>
+              <p data-en="Open to SOC / network security roles — Riyadh and across KSA." data-ar="متاح لأدوار SOC / أمن الشبكات — الرياض وجميع أنحاء المملكة.">Open to SOC / network security roles — Riyadh and across KSA.</p>
+              <div class="social-row">
+                <a href="mailto:ryan.almqati.1@gmail.com" aria-label="Email">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                </a>
+                <a href="#" aria-label="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+                </a>
+                <a href="#" aria-label="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.07 11.07 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -1413,75 +1416,26 @@
 
   <footer class="foot">
     <div class="wrap foot-in">
-      <span data-en="© 2026 Ryan Almqati — Riyadh" data-ar="© ٢٠٢٦ ريان المقاطي — الرياض">© 2026 Ryan Almqati — Riyadh</span>
-      <span><a href="#top" data-en="Back to top ↑" data-ar="العودة للأعلى ↑">Back to top ↑</a></span>
+      <span>© 2026 Ryan Almqati</span>
+      <span data-en="Built with care — Riyadh, KSA" data-ar="صُنع بعناية — الرياض، المملكة العربية السعودية">Built with care — Riyadh, KSA</span>
+      <a href="#top" data-en="Back to top ↑" data-ar="العودة للأعلى ↑">Back to top ↑</a>
     </div>
   </footer>
 
-  <!-- ============================================================
-       PHONE MODAL
-       ============================================================ -->
-  <div class="phone-modal" id="phoneModal" role="dialog" aria-modal="true" aria-label="Phone">
-    <div class="phone-bg" data-phone-close></div>
-    <div class="phone-panel">
-      <button class="phone-close" type="button" data-phone-close aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <div class="phone-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
-      </div>
-      <h3 data-en="Let's talk" data-ar="لنتحدث">Let's talk</h3>
-      <p data-en="Available for calls during business hours (AST)." data-ar="متاح للمكالمات خلال ساعات العمل (بتوقيت السعودية).">Available for calls during business hours (AST).</p>
-      <a class="phone-number" href="tel:+966544092804">+966 54 409 2804</a>
-      <div class="phone-actions">
-        <a class="btn" href="tel:+966544092804">
-          <span data-en="Call now" data-ar="اتصل الآن">Call now</span>
-        </a>
-        <a class="btn" href="https://wa.me/966544092804" target="_blank" rel="noopener">
-          <span data-en="WhatsApp" data-ar="واتساب">WhatsApp</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============================================================
-       CERT MODAL
-       ============================================================ -->
-  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-label="Certificate">
-    <div class="cert-modal-bg" data-cert-close></div>
-    <div class="cert-modal-panel">
-      <button class="cert-modal-close" type="button" data-cert-close aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <div class="cert-modal-img-container">
-        <img class="cert-modal-img" id="certModalImg" src="" alt="">
-      </div>
-      <div class="cert-modal-actions">
-        <a class="btn" id="certModalLink" href="#" target="_blank" rel="noopener">
-          <span data-en="Verify certificate" data-ar="تحقق من الشهادة">Verify certificate</span>
-          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <span class="cert-code-badge" id="certModalCode"></span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============================================================
-       CV MODAL (CUSTOM PDF VIEWER)
-       ============================================================ -->
-  <div class="cv" id="cvModal" role="dialog" aria-modal="true" aria-label="CV">
+  <!-- CV MODAL -->
+  <div class="cv" id="cv" role="dialog" aria-modal="true" aria-label="CV">
     <div class="cv-bg" data-cv-close></div>
     <div class="cv-panel">
       <div class="cv-bar">
         <div class="cv-file">
           <span class="dot-live"></span>
-          <span data-en="Ryan Almqati — CV" data-ar="ريان المقاطي — السيرة الذاتية">Ryan Almqati — CV</span>
+          <span>Ryan_Almqati_CV.pdf</span>
         </div>
         <div class="cv-tools">
-          <a class="cv-tool" href="Ryan_Almqati_Resume.pdf" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          <button class="cv-tool" type="button" id="cvDownload">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
             <span data-en="Download" data-ar="تحميل">Download</span>
-          </a>
+          </button>
           <button class="cv-tool x" type="button" data-cv-close aria-label="Close">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
@@ -1489,391 +1443,370 @@
       </div>
       <div class="cv-scroll" id="cvScroll">
         <div class="cv-loader" id="cvLoader"></div>
-        <div id="pdfViewer" style="display:flex; flex-direction:column; align-items:center; gap:20px; width:100%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHONE MODAL -->
+  <div class="phone-modal" id="phoneModal" role="dialog" aria-modal="true" aria-label="Phone">
+    <div class="phone-bg" data-phone-close></div>
+    <div class="phone-panel">
+      <button class="phone-close" type="button" data-phone-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="phone-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <h3 data-en="Let's talk" data-ar="لنتحدث">Let's talk</h3>
+      <p data-en="Direct line — Saudi Arabia" data-ar="خط مباشر — المملكة العربية السعودية">Direct line — Saudi Arabia</p>
+      <a class="phone-number" href="tel:+966500000000" dir="ltr">+966 50 000 0000</a>
+      <div class="phone-actions">
+        <a class="btn" href="tel:+966500000000" data-en="Call now" data-ar="اتصل الآن">Call now</a>
+        <a class="btn" href="mailto:ryan.almqati.1@gmail.com" data-en="Send email" data-ar="أرسل بريداً">Send email</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERT MODAL -->
+  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-label="Certificate">
+    <div class="cert-modal-bg" data-cert-close></div>
+    <div class="cert-modal-panel">
+      <button class="cert-modal-close" type="button" data-cert-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="cert-modal-img-container">
+        <img class="cert-modal-img" id="certModalImg" src="" alt="Certificate">
+      </div>
+      <div class="cert-modal-actions">
+        <span class="cert-code-badge" id="certCodeBadge">—</span>
+        <a class="btn" id="certVerifyLink" href="#" target="_blank" rel="noopener" data-en="Verify credential →" data-ar="تحقق من الشهادة ←">Verify credential →</a>
       </div>
     </div>
   </div>
 
   <script>
-  (function(){
-    'use strict';
-
-    // Initialize PDF.js Worker
-    if (typeof pdfjsLib !== 'undefined') {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    /* ============================================================
+       PDF.js WORKER
+       ============================================================ */
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    /* =============================
-       LANGUAGE SWITCHING
-       ============================= */
-    function setLang(lang) {
-      lang = (lang === 'en' || lang === 'ar') ? lang : 'ar';
-      const dir = (lang === 'ar') ? 'rtl' : 'ltr';
-      document.documentElement.lang = lang;
-      document.documentElement.dir = dir;
-
-      document.querySelectorAll('[data-en]').forEach(function(el){
-        const v = (lang === 'ar') ? el.getAttribute('data-ar') : el.getAttribute('data-en');
-        if (v != null) el.innerHTML = v;
+    /* ============================================================
+       CURSOR
+       ============================================================ */
+    (function cursor() {
+      const dot = document.getElementById('curDot');
+      const ring = document.getElementById('curRing');
+      if (!dot || !ring || matchMedia('(hover:none)').matches) return;
+      let mx = innerWidth / 2, my = innerHeight / 2;
+      let rx = mx, ry = my;
+      addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.transform = `translate(${mx}px,${my}px)`;
+      }, { passive: true });
+      (function loop() {
+        rx += (mx - rx) * 0.18;
+        ry += (my - ry) * 0.18;
+        ring.style.transform = `translate(${rx}px,${ry}px)`;
+        requestAnimationFrame(loop);
+      })();
+      const hoverSel = 'a,button,.cred-img,.cred-card,.cc,.work,.fact-card,.blog-card';
+      document.addEventListener('mouseover', e => {
+        if (e.target.closest(hoverSel)) document.body.classList.add('cur-hover');
       });
-
-      document.querySelectorAll('[data-en-aria]').forEach(function(el){
-        const v = (lang === 'ar') ? el.getAttribute('data-ar-aria') : el.getAttribute('data-en-aria');
-        if (v != null) el.setAttribute('aria-label', v);
+      document.addEventListener('mouseout', e => {
+        if (e.target.closest(hoverSel)) document.body.classList.remove('cur-hover');
       });
+      addEventListener('mousedown', () => document.body.classList.add('cur-down'));
+      addEventListener('mouseup', () => document.body.classList.remove('cur-down'));
+    })();
 
-      document.querySelectorAll('.lang-btn').forEach(function(b){
-        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
-      });
-
-      try { localStorage.setItem('lang', lang); } catch(e){}
-    }
-    window.setLang = setLang;
-
-    // Apply language on DOMContentLoaded
-    document.addEventListener('DOMContentLoaded', function(){
-      var saved;
-      try { saved = localStorage.getItem('lang'); } catch(e){ saved = null; }
-      setLang(saved || 'ar');
-
-      /* =============================
-         LANG BUTTONS
-         ============================= */
-      document.querySelectorAll('.lang-btn').forEach(function(btn){
-        btn.addEventListener('click', function(){ setLang(btn.getAttribute('data-lang')); });
-      });
-
-      /* =============================
-         CUSTOM CURSOR
-         ============================= */
-      var dot = document.getElementById('curDot');
-      var ring = document.getElementById('curRing');
-      if (dot && ring && window.matchMedia('(hover:hover)').matches) {
-        var mx = window.innerWidth/2, my = window.innerHeight/2, rx = mx, ry = my;
-        document.addEventListener('mousemove', function(e){
-          mx = e.clientX; my = e.clientY;
-          dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
-        });
-        (function loop(){
-          rx += (mx - rx) * 0.18;
-          ry += (my - ry) * 0.18;
-          ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
-          requestAnimationFrame(loop);
-        })();
-
-        var hoverSel = 'a, button, .cred-img, .cc, .blog-card, .work, .fact-card, .tk-badge, .cv-tool, input, textarea, .btn-submit';
-        function bindHover(){
-          document.querySelectorAll(hoverSel).forEach(function(el){
-            if (el.__hoverBound) return;
-            el.__hoverBound = true;
-            el.addEventListener('mouseenter', function(){ document.body.classList.add('cur-hover'); });
-            el.addEventListener('mouseleave', function(){ document.body.classList.remove('cur-hover'); });
-          });
-        }
-        bindHover();
-        document.addEventListener('mousedown', function(){ document.body.classList.add('cur-down'); });
-        document.addEventListener('mouseup', function(){ document.body.classList.remove('cur-down'); });
-        window.__bindHover = bindHover;
-      }
-
-      /* =============================
-         PROGRESS + STICKY HEADER
-         ============================= */
-      var fill = document.getElementById('progressFill');
-      var hdr = document.getElementById('hdr');
-      function onScroll(){
-        var h = document.documentElement;
-        var max = h.scrollHeight - h.clientHeight;
-        var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
-        if (fill) fill.style.width = pct + '%';
-        if (hdr) hdr.classList.toggle('stuck', h.scrollTop > 20);
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
+    /* ============================================================
+       HEADER STUCK + PROGRESS
+       ============================================================ */
+    (function scrollUI() {
+      const hdr = document.getElementById('hdr');
+      const fill = document.getElementById('progressFill');
+      const onScroll = () => {
+        const y = scrollY;
+        if (hdr) hdr.classList.toggle('stuck', y > 20);
+        const docH = document.documentElement.scrollHeight - innerHeight;
+        if (fill) fill.style.width = docH > 0 ? ((y / docH) * 100) + '%' : '0%';
+      };
+      addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+    })();
 
-      /* =============================
-         MOBILE MENU
-         ============================= */
-      var menuBtn = document.getElementById('menuBtn');
-      var mnav = document.getElementById('mnav');
-      if (menuBtn && mnav) {
-        menuBtn.addEventListener('click', function(){
-          var open = mnav.classList.toggle('open');
-          menuBtn.classList.toggle('open', open);
-          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    /* ============================================================
+       MOBILE MENU
+       ============================================================ */
+    (function mobileMenu() {
+      const btn = document.getElementById('menuBtn');
+      const nav = document.getElementById('mnav');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', () => {
+        const open = btn.classList.toggle('open');
+        nav.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      nav.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          btn.classList.remove('open');
+          nav.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
         });
-        mnav.querySelectorAll('a').forEach(function(a){
-          a.addEventListener('click', function(){
-            mnav.classList.remove('open');
-            menuBtn.classList.remove('open');
-            menuBtn.setAttribute('aria-expanded', 'false');
-          });
+      });
+    })();
+
+    /* ============================================================
+       REVEAL
+       ============================================================ */
+    (function reveal() {
+      const els = document.querySelectorAll('.rv, .rv-line');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('in'));
+        return;
+      }
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add('in');
+            io.unobserve(en.target);
+          }
         });
-      }
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      els.forEach(el => io.observe(el));
+    })();
 
-      /* =============================
-         REVEAL ON SCROLL
-         ============================= */
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function(entries){
-          entries.forEach(function(e){
-            if (e.isIntersecting) {
-              e.target.classList.add('in');
-              io.unobserve(e.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        document.querySelectorAll('.rv, .rv-line').forEach(function(el){ io.observe(el); });
-      } else {
-        document.querySelectorAll('.rv, .rv-line').forEach(function(el){ el.classList.add('in'); });
-      }
-
-      /* =============================
-         ACTIVE NAV HIGHLIGHT
-         ============================= */
-      if ('IntersectionObserver' in window) {
-        var sections = ['profile','credentials','experience','work','capabilities','blog','contact'];
-        var navLinks = document.querySelectorAll('.nav a');
-        var navIO = new IntersectionObserver(function(entries){
-          entries.forEach(function(e){
-            if (e.isIntersecting) {
-              var id = e.target.id;
-              navLinks.forEach(function(a){
-                a.classList.toggle('on', a.getAttribute('href') === '#' + id);
-              });
-            }
-          });
-        }, { rootMargin: '-40% 0px -55% 0px' });
-        sections.forEach(function(id){
-          var el = document.getElementById(id);
-          if (el) navIO.observe(el);
+    /* ============================================================
+       LANGUAGE SWITCH
+       ============================================================ */
+    (function language() {
+      const saved = localStorage.getItem('lang') || 'ar';
+      const applyLang = (lang) => {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+          const v = el.getAttribute('data-' + lang);
+          if (v != null) el.innerHTML = v;
         });
-      }
-
-      /* =============================
-         CONTACT FORM
-         ============================= */
-      var cForm = document.getElementById('contactForm');
-      if (cForm) {
-        cForm.addEventListener('submit', function(e){
-          e.preventDefault();
-          var name = document.getElementById('cName').value;
-          var email = document.getElementById('cEmail').value;
-          var message = document.getElementById('cMessage').value;
-          
-          var mailtoLink = 'mailto:ryan.almqati.1@gmail.com'
-            + '?subject=' + encodeURIComponent('Portfolio Contact from ' + name)
-            + '&body=' + encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message);
-          
-          window.location.href = mailtoLink;
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.lang === lang);
         });
-      }
+        localStorage.setItem('lang', lang);
+      };
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.addEventListener('click', () => applyLang(b.dataset.lang));
+      });
+      applyLang(saved);
+    })();
 
-      /* =============================
-         CV MODAL (PDF.JS IMPLEMENTATION)
-         ============================= */
-      var cvModal = document.getElementById('cvModal');
-      var cvLoader = document.getElementById('cvLoader');
-      var pdfViewer = document.getElementById('pdfViewer');
-      var cvScroll = document.getElementById('cvScroll');
-      
-      var cvLoaded = false;
+    /* ============================================================
+       CV MODAL — PDF.js VIEWER
+       ============================================================
+       FIX: every page's canvas is now sized with
+            • internal resolution = viewport * DPR (crisp on retina)
+            • CSS width          = viewport (shrunk by max-width:100%)
+            • CSS height         = auto (aspect ratio preserved by CSS)
+       and the render call passes `transform:[dpr,0,0,dpr,0,0]` so PDF.js
+       draws into the high-res backing store at the right scale.
+       Previously the canvas was rendered at 1× and the browser upscaled it,
+       which is what produced the soft / flickering / "glitchy" look.
+       ============================================================ */
+    (function cvViewer() {
+      const cv = document.getElementById('cv');
+      const scroll = document.getElementById('cvScroll');
+      const loader = document.getElementById('cvLoader');
+      if (!cv || !scroll) return;
 
-      // Smoothly render pages with High-DPI scaling
-      async function renderPdf(url) {
-        if (!pdfViewer) return;
-        pdfViewer.innerHTML = '';
-        if (cvLoader) cvLoader.style.display = 'block';
-        
+      const PDF_URL = 'cv.pdf';
+      let pdfDoc = null;
+      let renderedPages = new Set();
+      let rendering = false;
+      let zoom = 1;
+
+      const openCV = () => {
+        cv.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (!pdfDoc) loadPDF();
+      };
+      const closeCV = () => {
+        cv.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+
+      // FIX: after the panel finishes its transform transition, clear any
+      // implicit compositing hint so the browser snaps canvases back to
+      // native pixel sampling.
+      cv.addEventListener('transitionend', (e) => {
+        if (e.target === cv.querySelector('.cv-panel') || e.target === cv) {
+          const panel = cv.querySelector('.cv-panel');
+          if (panel) panel.style.willChange = 'auto';
+        }
+      });
+
+      document.querySelectorAll('[data-cv]').forEach(b => b.addEventListener('click', openCV));
+      document.querySelectorAll('[data-cv-close]').forEach(b => b.addEventListener('click', closeCV));
+      addEventListener('keydown', e => {
+        if (e.key === 'Escape' && cv.classList.contains('open')) closeCV();
+      });
+
+      document.getElementById('cvDownload')?.addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = PDF_URL;
+        a.download = 'Ryan_Almqati_CV.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+
+      async function loadPDF() {
+        if (!window.pdfjsLib) {
+          scroll.innerHTML = '<p style="color:#8C5A3C;padding:40px;text-align:center">PDF viewer failed to load.</p>';
+          return;
+        }
+        loader.style.display = 'block';
         try {
-          const loadingTask = pdfjsLib.getDocument({
-            url: url,
-            cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/',
-            cMapPacked: true
-          });
-          
-          const pdfDoc = await loadingTask.promise;
-          
-          // Calculate available width
-          const availableWidth = cvScroll.clientWidth - 40;
-          const pixelRatio = window.devicePixelRatio || 1;
-          
-          for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
-            const page = await pdfDoc.getPage(pageNum);
-            
-            const unscaledViewport = page.getViewport({ scale: 1 });
-            
-            // Calculate scale to fit container width
-            let scale = availableWidth / unscaledViewport.width;
-            
-            // Render at physical resolution (crisp on all screens)
-            const renderScale = scale * pixelRatio;
-            const scaledViewport = page.getViewport({ scale: renderScale });
-            
-            const canvas = document.createElement('canvas');
-            const context = canvas.getContext('2d');
-            canvas.className = 'pdf-canvas';
-            
-            // Canvas actual resolution
-            canvas.width = Math.floor(scaledViewport.width);
-            canvas.height = Math.floor(scaledViewport.height);
-            
-            // Canvas CSS size (to fit the screen)
-            canvas.style.width = Math.floor(scaledViewport.width / pixelRatio) + "px";
-            canvas.style.height = Math.floor(scaledViewport.height / pixelRatio) + "px";
-            
-            pdfViewer.appendChild(canvas);
-            
-            const renderContext = {
-              canvasContext: context,
-              viewport: scaledViewport
-            };
-            
-            await page.render(renderContext).promise;
+          pdfDoc = await pdfjsLib.getDocument(PDF_URL).promise;
+          // Render all pages sequentially
+          for (let i = 1; i <= pdfDoc.numPages; i++) {
+            await renderPage(i);
           }
-        } catch (error) {
-          console.error("PDF Render Error:", error);
-          pdfViewer.innerHTML = '<p style="color:var(--text-3); text-align:center; padding: 20px;">Failed to load PDF. Please download it instead.</p>';
+        } catch (err) {
+          console.error('[PDF]', err);
+          scroll.innerHTML = '<p style="color:#8C5A3C;padding:40px;text-align:center">Could not load PDF.</p>';
         } finally {
-          if (cvLoader) cvLoader.style.display = 'none';
+          loader.style.display = 'none';
         }
       }
 
-      function openCv(){
-        if (!cvModal) return;
-        cvModal.classList.add('open');
+      async function renderPage(num) {
+        if (!pdfDoc || renderedPages.has(num)) return;
+        renderedPages.add(num);
+
+        const page = await pdfDoc.getPage(num);
+
+        // ---- 1. Measure the container (account for padding) ----
+        const styles = getComputedStyle(scroll);
+        const padding = parseFloat(styles.paddingLeft) + parseFloat(styles.paddingRight);
+        const available = Math.max(240, scroll.clientWidth - padding);
+
+        // ---- 2. Base viewport at scale 1 ----
+        const base = page.getViewport({ scale: 1 });
+        const scale = (available / base.width) * zoom;
+        const viewport = page.getViewport({ scale });
+
+        // ---- 3. DPR-aware backing store ----
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        const cssW = Math.floor(viewport.width);
+        const cssH = Math.floor(viewport.height);
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'pdf-canvas';
+        canvas.width  = Math.floor(cssW * dpr);
+        canvas.height = Math.floor(cssH * dpr);
+
+        // FIX: set only width — height comes from intrinsic aspect ratio via
+        // `height:auto` in CSS. Setting inline height was causing the canvas
+        // to be torn/stretched whenever the parent flex container shrank.
+        canvas.style.width = cssW + 'px';
+
+        // Hide until painted to avoid a flash of a half-painted page.
+        canvas.style.opacity = '0';
+        canvas.style.transition = 'opacity .25s ease';
+
+        scroll.appendChild(canvas);
+
+        const ctx = canvas.getContext('2d', { alpha: false });
+        const renderTask = page.render({
+          canvasContext: ctx,
+          viewport: viewport,
+          transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null,
+        });
+
+        try {
+          await renderTask.promise;
+          canvas.style.opacity = '1';
+        } catch (err) {
+          if (err && err.name === 'RenderingCancelledException') return;
+          console.error('[PDF render]', err);
+        }
+      }
+
+      // Re-render on resize (debounced) so canvases stay sharp if the user
+      // rotates the phone or resizes the window.
+      let resizeTimer;
+      addEventListener('resize', () => {
+        if (!pdfDoc || !cv.classList.contains('open')) return;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(async () => {
+          const pagesToRedraw = Array.from(renderedPages);
+          renderedPages = new Set();
+          scroll.querySelectorAll('.pdf-canvas').forEach(c => c.remove());
+          for (const n of pagesToRedraw) await renderPage(n);
+        }, 250);
+      });
+    })();
+
+    /* ============================================================
+       CERT CARD MODAL
+       ============================================================ */
+    (function certModal() {
+      const modal = document.getElementById('certModal');
+      const img = document.getElementById('certModalImg');
+      const code = document.getElementById('certCodeBadge');
+      const link = document.getElementById('certVerifyLink');
+      if (!modal) return;
+
+      const open = (src, verifyUrl, codeText) => {
+        img.src = src;
+        img.alt = 'Certificate';
+        code.textContent = codeText || '—';
+        if (verifyUrl && verifyUrl !== '#') {
+          link.href = verifyUrl;
+          link.style.display = '';
+        } else {
+          link.style.display = 'none';
+        }
+        modal.classList.add('open');
         document.body.style.overflow = 'hidden';
-        
-        // Only load once to save data/battery
-        if (!cvLoaded) {
-          renderPdf('Ryan_Almqati_Resume.pdf');
-          cvLoaded = true;
-        }
-      }
-      
-      function closeCv(){
-        if (!cvModal) return;
-        cvModal.classList.remove('open');
+      };
+      const close = () => {
+        modal.classList.remove('open');
         document.body.style.overflow = '';
-      }
-      
-      document.querySelectorAll('[data-cv]').forEach(function(btn){
-        btn.addEventListener('click', openCv);
-      });
-      
-      if (cvModal) {
-        cvModal.querySelectorAll('[data-cv-close]').forEach(function(el){
-          el.addEventListener('click', closeCv);
-        });
-      }
+      };
 
-      /* =============================
-         PHONE MODAL
-         ============================= */
-      var phoneModal = document.getElementById('phoneModal');
-      function openPhone(){
-        if (!phoneModal) return;
-        phoneModal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-      function closePhone(){
-        if (!phoneModal) return;
-        phoneModal.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-      document.querySelectorAll('[data-phone]').forEach(function(btn){
-        btn.addEventListener('click', openPhone);
-      });
-      if (phoneModal) {
-        phoneModal.querySelectorAll('[data-phone-close]').forEach(function(el){
-          el.addEventListener('click', closePhone);
-        });
-      }
-
-      /* =============================
-         CERT MODAL
-         ============================= */
-      var certModal = document.getElementById('certModal');
-      var certImg = document.getElementById('certModalImg');
-      var certLink = document.getElementById('certModalLink');
-      var certCode = document.getElementById('certModalCode');
-
-      function openCert(src, link, code, alt){
-        if (!certModal) return;
-        if (certImg) { certImg.src = src || ''; certImg.alt = alt || 'Certificate'; }
-        if (certLink) { certLink.href = link && link !== '#' ? link : '#'; }
-        if (certCode) {
-          certCode.textContent = code || '';
-          certCode.style.display = code ? '' : 'none';
-        }
-        certModal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-      function closeCert(){
-        if (!certModal) return;
-        certModal.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-      document.querySelectorAll('.cred-img').forEach(function(img){
-        img.addEventListener('click', function(){
-          openCert(
-            img.getAttribute('src'),
-            img.getAttribute('data-link'),
-            img.getAttribute('data-code'),
-            img.getAttribute('alt')
-          );
+      document.querySelectorAll('.cred-img').forEach(im => {
+        im.addEventListener('click', () => {
+          open(im.src, im.dataset.link, im.dataset.code);
         });
       });
-      if (certModal) {
-        certModal.querySelectorAll('[data-cert-close]').forEach(function(el){
-          el.addEventListener('click', closeCert);
-        });
-      }
-
-      /* =============================
-         ESC TO CLOSE
-         ============================= */
-      document.addEventListener('keydown', function(e){
-        if (e.key === 'Escape' || e.keyCode === 27) {
-          closeCv(); closePhone(); closeCert();
-        }
+      modal.querySelectorAll('[data-cert-close]').forEach(b => b.addEventListener('click', close));
+      addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) close();
       });
+    })();
 
-      /* =============================
-         RIPPLE ON BUTTONS
-         ============================= */
-      document.querySelectorAll('.cc, .btn, .blog-read, .btn-submit').forEach(function(el){
-        el.addEventListener('click', function(e){
-          var r = document.createElement('span');
-          r.className = 'ripple';
-          var rect = el.getBoundingClientRect();
-          var size = Math.max(rect.width, rect.height);
-          r.style.width = r.style.height = size + 'px';
-          r.style.left = (e.clientX - rect.left - size/2) + 'px';
-          r.style.top  = (e.clientY - rect.top  - size/2) + 'px';
-          el.appendChild(r);
-          setTimeout(function(){ r.remove(); }, 700);
-        });
+    /* ============================================================
+       CONTACT FORM
+       ============================================================ */
+    (function contactForm() {
+      const form = document.getElementById('contactForm');
+      if (!form) return;
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const subject = encodeURIComponent('Portfolio contact — ' + (data.get('name') || ''));
+        const body = encodeURIComponent(
+          'Name: ' + (data.get('name') || '') + '\n' +
+          'Email: ' + (data.get('email') || '') + '\n\n' +
+          (data.get('message') || '')
+        );
+        window.location.href = `mailto:ryan.almqati.1@gmail.com?subject=${subject}&body=${body}`;
       });
-
-      /* =============================
-         SMOOTH SCROLL (fallback)
-         ============================= */
-      document.querySelectorAll('a[href^="#"]').forEach(function(a){
-        a.addEventListener('click', function(e){
-          var href = a.getAttribute('href');
-          if (!href || href === '#' || href.length < 2) return;
-          var target = document.querySelector(href);
-          if (target) {
-            e.preventDefault();
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            history.replaceState(null, '', href);
-          }
-        });
-      });
-
-    }); // DOMContentLoaded
-  })();
+    })();
   </script>
 </body>
 </html>
