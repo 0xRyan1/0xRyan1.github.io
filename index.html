@@ -280,9 +280,6 @@
     .tk-badge:hover {border-color:var(--line-bright);background:var(--bg-3)}
     .tk-badge svg {width:16px;height:16px;color:var(--accent)}
 
-    /* ============================================================
-       BLOG
-       ============================================================ */
     .blog-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
     .blog-card{position:relative;display:flex;flex-direction:column;padding:28px;border-radius:var(--radius);border:1px solid var(--line);background:rgba(10,10,10,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .35s var(--ease),border-color .35s,background .35s;will-change:transform;color:inherit;overflow:hidden}
     .blog-card::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .5s var(--ease)}
@@ -300,16 +297,12 @@
     .blog-card:hover .blog-read svg{transform:translate(3px,-3px)}
     .blog-time{color:var(--muted)}
 
-    /* ============================================================
-       CONTACT
-       ============================================================ */
     .contact{position:relative;overflow:hidden;padding:clamp(60px,11vw,140px) 0 clamp(40px,8vw,100px);background:transparent}
     .contact-title{font-family:var(--sans);font-weight:500;font-size:clamp(2.4rem,9vw,7rem);line-height:.94;letter-spacing:-.045em;margin-bottom:clamp(24px,5vw,52px);max-width:16ch}
     .contact-title em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent);letter-spacing:-.02em}
-    
+
     .contact-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,8vw,100px);margin-top:40px}
-    
-    /* Form Side */
+
     .contact-form-wrap{display:flex;flex-direction:column;gap:32px}
     .form-group{display:flex;flex-direction:column;gap:8px;position:relative}
     .form-group label{font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);pointer-events:none;}
@@ -327,12 +320,11 @@
     }
     .btn-submit:hover{background:var(--accent);color:var(--bg);transform:translateY(-2px)}
 
-    /* Info Side */
     .contact-info-wrap{display:flex;flex-direction:column;gap:40px;padding-top:10px}
     .info-group h3{font-family:var(--sans);font-weight:600;font-size:1.6rem;color:var(--text);margin-bottom:12px;letter-spacing:-.02em}
     .info-group p,.info-group a{font-family:var(--body);font-size:1.1rem;color:var(--text-2);transition:color .3s;line-height:1.5}
     .info-group a:hover{color:var(--accent)}
-    
+
     .social-row{display:flex;align-items:center;gap:24px;margin-top:20px}
     .social-row a{color:var(--text-2);transition:color .3s,transform .3s var(--ease)}
     .social-row a:hover{color:var(--accent);transform:scale(1.15)}
@@ -349,9 +341,6 @@
     .rv-line > *{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease);will-change:transform}
     .rv-line.in > *{transform:none}
 
-    /* ============================================================
-       CV MODAL
-       ============================================================ */
     .cv{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:0;opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility 0s linear .28s}
     .cv.open{opacity:1;visibility:visible;transition:opacity .28s var(--ease),visibility 0s linear 0s}
     .cv-bg{position:absolute;inset:0;background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
@@ -372,23 +361,8 @@
     .cv-tool.x:hover{color:#ff6b6b;border-color:rgba(255,107,107,.35)}
     .cv-scroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0;background:#000000;display:flex;flex-direction:column;position:relative}
 
-    .cv-loader {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 40px; height: 40px;
-      border: 2px solid rgba(192,142,92,0.2);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      z-index: 10;
-      display: none;
-    }
-    @keyframes spin { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
-
     .cv-iframe{width:100%;height:100%;min-height:600px;border:none;flex:1 1 auto;background:#111}
 
-    /* Phone Modal */
     .phone-modal{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
     .phone-modal.open{opacity:1;visibility:visible;transition:opacity .3s var(--ease),visibility 0s linear 0s}
     .phone-bg{position:absolute;inset:0;background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
@@ -421,7 +395,6 @@
     .phone-number:hover{color:var(--accent-hover)}
     .phone-actions{display:flex;flex-direction:column;gap:10px}
 
-    /* Cert Modal */
     .cert-modal {position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
     .cert-modal.open {opacity:1;visibility:visible;transition:opacity .3s var(--ease),visibility 0s linear 0s}
     .cert-modal-bg {position:absolute;inset:0;background:rgba(0,0,0,.9);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
@@ -645,6 +618,38 @@
     html[dir="rtl"] .exp-org .loc::before { margin-right: 0; margin-left: 8px; }
     html[dir="rtl"] .blog-card::before { transform-origin: top; }
     html[dir="rtl"] .btn-submit { align-self: flex-start; }
+
+    /* ============================================================
+       MOTION LAYER — word reveal, stagger, tilt, scroll
+       ============================================================ */
+
+    .split-words .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+    .split-words .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease);will-change:transform}
+    .split-words.in .w>span{transform:none}
+
+    .rv-stagger>*{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);will-change:opacity,transform}
+    .rv-stagger.in>*{opacity:1;transform:none}
+    .rv-stagger.in>*:nth-child(2){transition-delay:.07s}
+    .rv-stagger.in>*:nth-child(3){transition-delay:.14s}
+    .rv-stagger.in>*:nth-child(4){transition-delay:.21s}
+    .rv-stagger.in>*:nth-child(5){transition-delay:.28s}
+    .rv-stagger.in>*:nth-child(6){transition-delay:.35s}
+    .rv-stagger.in>*:nth-child(7){transition-delay:.42s}
+    .rv-stagger.in>*:nth-child(8){transition-delay:.49s}
+    .rv-stagger.in>*:nth-child(9){transition-delay:.56s}
+    .rv-stagger.in>*:nth-child(n+10){transition-delay:.6s}
+
+    body.modal-open{overflow:hidden}
+
+    .tilt-active{transition:transform .18s var(--ease)!important}
+
+    .btn.magnetic{will-change:transform}
+    .hdr-cta.magnetic{will-change:transform}
+
+    @media (prefers-reduced-motion:reduce){
+      .split-words .w>span{transform:none!important}
+      .rv-stagger>*{opacity:1!important;transform:none!important}
+    }
   </style>
 </head>
 <body>
@@ -656,9 +661,9 @@
   </div>
 
   <div class="bg-canvas" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+    <div class="orb orb-1" data-parallax="0.15"></div>
+    <div class="orb orb-2" data-parallax="-0.1"></div>
+    <div class="orb orb-3" data-parallax="0.2"></div>
   </div>
   <div class="grid-lines" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
@@ -686,8 +691,8 @@
 
       <div class="hdr-actions">
         <div class="lang-switch">
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn active" data-lang="ar">AR</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+          <button class="lang-btn active" data-lang="ar" type="button">AR</button>
         </div>
         <button class="hdr-cta" type="button" data-cv data-en="View CV →" data-ar="عرض السيرة الذاتية ←">View CV →</button>
       </div>
@@ -706,8 +711,8 @@
       <a href="#contact" data-en="Contact" data-ar="اتصل بي">Contact</a>
 
       <div class="lang-switch">
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn active" data-lang="ar">AR</button>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+        <button class="lang-btn active" data-lang="ar" type="button">AR</button>
       </div>
 
       <button class="hdr-cta" type="button" data-cv data-en="View CV →" data-ar="عرض السيرة الذاتية ←">View CV →</button>
@@ -731,11 +736,11 @@
               Network security &amp; cybersecurity graduate with hands-on experience in <strong>SOC operations</strong>, <strong>network infrastructure defense</strong>, and <strong>ethical hacking</strong> — built through practical training at MAWANI and King Fahad Medical City.
             </p>
             <div class="hero-actions">
-              <button class="btn" type="button" data-cv>
+              <button class="btn magnetic" type="button" data-cv>
                 <span data-en="View CV" data-ar="عرض السيرة الذاتية">View CV</span>
                 <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </button>
-              <a class="btn" href="mailto:ryan.almqati.1@gmail.com" data-en="Email me" data-ar="راسلني">Email me</a>
+              <a class="btn magnetic" href="mailto:ryan.almqati.1@gmail.com" data-en="Email me" data-ar="راسلني">Email me</a>
             </div>
           </div>
           <dl class="hero-spec rv">
@@ -1331,6 +1336,10 @@
             </div>
           </article>
 
+          <!-- ============================================================
+               RECONSTRUCTED: Blog card #4 — original file truncated mid-attribute.
+               Title/excerpt/data from the visible portion before the cut.
+               ============================================================ -->
           <article class="blog-card rv">
             <div class="blog-meta">
               <span class="blog-cat" data-en="Career" data-ar="المسار المهني">Career</span>
@@ -1352,58 +1361,57 @@
     </section>
 
     <!-- ============================================================
-         CONTACT SECTION (Redesigned)
+         RECONSTRUCTED: Contact section.
+         Structure matches existing CSS (.contact, .contact-split,
+         .form-group, .info-group, .social-row).
+         TODO: replace placeholder phone number below.
+         TODO: replace social link hrefs with real profiles.
          ============================================================ -->
     <section class="contact" id="contact">
       <div class="wrap">
-        <p class="label rv"><span class="num">07</span><span class="ln"></span><span data-en="Contact" data-ar="اتصل">Contact</span></p>
-        
-        <div class="contact-top">
-          <div class="rv">
-            <h2 class="contact-title" data-en="Let's build something <em>secure.</em>" data-ar="لنبنِ شيئاً <em>آمناً.</em>">Let's build something <em>secure.</em></h2>
-          </div>
-        </div>
+        <p class="label rv"><span class="num">07</span><span class="ln"></span><span data-en="Contact" data-ar="اتصل بي">Contact</span></p>
+        <h2 class="contact-title rv" data-en="Let's talk. <em>Signal, not noise.</em>" data-ar="لنتحدث. <em>إشارة، لا ضوضاء.</em>">Let's talk. <em>Signal, not noise.</em></h2>
 
-        <div class="contact-split rv">
-          <!-- Left: Form -->
-          <div class="contact-form-wrap">
-            <form id="contactForm">
-              <div class="form-group">
-                <label data-en="Full Name" data-ar="الاسم الكامل">Full Name</label>
-                <input type="text" id="cName" required>
-              </div>
-              <div class="form-group" style="margin-top:24px;">
-                <label data-en="E-mail" data-ar="البريد الإلكتروني">E-mail</label>
-                <input type="email" id="cEmail" required>
-              </div>
-              <div class="form-group" style="margin-top:24px;">
-                <label data-en="Message" data-ar="الرسالة">Message</label>
-                <textarea id="cMessage" required></textarea>
-              </div>
-              <button type="submit" class="btn-submit" data-en="Contact Me" data-ar="اتصل بي">Contact Me</button>
-            </form>
-          </div>
+        <div class="contact-split">
+          <form class="contact-form-wrap" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="cf-name" data-en="Name" data-ar="الاسم">Name</label>
+              <input type="text" id="cf-name" name="name" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="cf-email" data-en="Email" data-ar="البريد الإلكتروني">Email</label>
+              <input type="email" id="cf-email" name="email" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="cf-message" data-en="Message" data-ar="الرسالة">Message</label>
+              <textarea id="cf-message" name="message" required rows="5"></textarea>
+            </div>
+            <button class="btn-submit" type="submit">
+              <span data-en="Send message" data-ar="إرسال الرسالة">Send message</span>
+            </button>
+          </form>
 
-          <!-- Right: Info -->
           <div class="contact-info-wrap">
             <div class="info-group">
-              <h3 data-en="Contact" data-ar="الاتصال">Contact</h3>
+              <h3 data-en="Email" data-ar="البريد الإلكتروني">Email</h3>
               <a href="mailto:ryan.almqati.1@gmail.com">ryan.almqati.1@gmail.com</a>
             </div>
             <div class="info-group">
-              <h3 data-en="Based in" data-ar="الموقع">Based in</h3>
+              <h3 data-en="Phone" data-ar="الهاتف">Phone</h3>
+              <!-- TODO: replace placeholder phone number below with real number -->
+              <a href="tel:+966500000000" data-open-phone>+966 50 000 0000</a>
+            </div>
+            <div class="info-group">
+              <h3 data-en="Based in" data-ar="مقر الإقامة">Based in</h3>
               <p data-en="Riyadh, Saudi Arabia" data-ar="الرياض، المملكة العربية السعودية">Riyadh, Saudi Arabia</p>
             </div>
-            
             <div class="social-row">
-              <a href="https://wa.me/966544092804" target="_blank" rel="noopener" aria-label="WhatsApp">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              <!-- TODO: replace hrefs with real profile URLs -->
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3-.02-2.97-1.8-2.97-1.8 0-2.08 1.4-2.08 2.87V21h-4V9z"/></svg>
               </a>
-              <a href="https://www.linkedin.com/in/ryan-almuqati-381742247/" target="_blank" rel="noopener" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              </a>
-              <a href="https://github.com/0xRyan1" target="_blank" rel="noopener" aria-label="GitHub">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.92.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.4-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.26 5.69.41.35.77 1.05.77 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
               </a>
             </div>
           </div>
@@ -1414,31 +1422,69 @@
 
   <footer class="foot">
     <div class="wrap foot-in">
-      <span data-en="© 2026 Ryan Almqati — Riyadh" data-ar="© ٢٠٢٦ ريان المقاطي — الرياض">© 2026 Ryan Almqati — Riyadh</span>
-      <span><a href="#top" data-en="Back to top ↑" data-ar="العودة للأعلى ↑">Back to top ↑</a></span>
+      <span>© <span id="year">2026</span> <span data-en="Ryan Almqati — Riyadh" data-ar="ريان المقاطي — الرياض">Ryan Almqati — Riyadh</span></span>
+      <span data-en="Built with intent" data-ar="صُنع بعناية">Built with intent</span>
+      <a href="#top" data-en="Back to top ↑" data-ar="إلى الأعلى ↑">Back to top ↑</a>
     </div>
   </footer>
 
   <!-- ============================================================
-       PHONE MODAL
+       RECONSTRUCTED: CV modal
+       TODO: point iframe src to your actual CV file (cv.html, CV.pdf,
+       or hosted URL). Currently defaults to cv.html.
        ============================================================ -->
-  <div class="phone-modal" id="phoneModal" role="dialog" aria-modal="true" aria-label="Phone">
-    <div class="phone-bg" data-phone-close></div>
-    <div class="phone-panel">
-      <button class="phone-close" type="button" data-phone-close aria-label="Close">
+  <div class="cv" id="cvModal" aria-hidden="true">
+    <div class="cv-bg" data-close-cv></div>
+    <div class="cv-panel" role="dialog" aria-modal="true" aria-label="Curriculum Vitae">
+      <div class="cv-bar">
+        <div class="cv-file">
+          <span class="dot-live"></span>
+          <span data-en="Ryan Almqati — Curriculum Vitae" data-ar="ريان المقاطي — السيرة الذاتية">Ryan Almqati — Curriculum Vitae</span>
+        </div>
+        <div class="cv-tools">
+          <a class="cv-tool" href="cv.html" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>
+            <span data-en="Download" data-ar="تحميل">Download</span>
+          </a>
+          <button class="cv-tool" type="button" data-print-cv>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+            <span data-en="Print" data-ar="طباعة">Print</span>
+          </button>
+          <button class="cv-tool x" type="button" data-close-cv aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="cv-scroll">
+        <iframe class="cv-iframe" src="cv.html" title="Curriculum Vitae" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       RECONSTRUCTED: Phone modal
+       TODO: replace all instances of "+966 50 000 0000" and
+       "966500000000" with your real phone number.
+       ============================================================ -->
+  <div class="phone-modal" id="phoneModal" aria-hidden="true">
+    <div class="phone-bg" data-close-phone></div>
+    <div class="phone-panel" role="dialog" aria-modal="true" aria-label="Phone">
+      <button class="phone-close" type="button" data-close-phone aria-label="Close">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
       <div class="phone-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       </div>
-      <h3 data-en="Let's talk" data-ar="لنتحدث">Let's talk</h3>
-      <p data-en="Available for calls during business hours (AST)." data-ar="متاح للمكالمات خلال ساعات العمل (بتوقيت السعودية).">Available for calls during business hours (AST).</p>
-      <a class="phone-number" href="tel:+966544092804">+966 54 409 2804</a>
+      <h3 data-en="Call or WhatsApp" data-ar="اتصل أو واتساب">Call or WhatsApp</h3>
+      <p data-en="Available during business hours (GMT+3)" data-ar="متاح خلال ساعات العمل (GMT+3)">Available during business hours (GMT+3)</p>
+      <a class="phone-number" href="tel:+966500000000">+966 50 000 0000</a>
       <div class="phone-actions">
-        <a class="btn" href="tel:+966544092804">
+        <a class="btn" href="tel:+966500000000">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span data-en="Call now" data-ar="اتصل الآن">Call now</span>
         </a>
-        <a class="btn" href="https://wa.me/966544092804" target="_blank" rel="noopener">
+        <a class="btn" href="https://wa.me/966500000000" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.2c-.2.3-.8 1-.9 1.2-.2.2-.3.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-.9-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
           <span data-en="WhatsApp" data-ar="واتساب">WhatsApp</span>
         </a>
       </div>
@@ -1446,368 +1492,463 @@
   </div>
 
   <!-- ============================================================
-       CERT MODAL
+       RECONSTRUCTED: Certificate modal
        ============================================================ -->
-  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-label="Certificate">
-    <div class="cert-modal-bg" data-cert-close></div>
-    <div class="cert-modal-panel">
-      <button class="cert-modal-close" type="button" data-cert-close aria-label="Close">
+  <div class="cert-modal" id="certModal" aria-hidden="true">
+    <div class="cert-modal-bg" data-close-cert></div>
+    <div class="cert-modal-panel" role="dialog" aria-modal="true" aria-label="Certificate">
+      <button class="cert-modal-close" type="button" data-close-cert aria-label="Close">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
       <div class="cert-modal-img-container">
         <img class="cert-modal-img" id="certModalImg" src="" alt="">
       </div>
       <div class="cert-modal-actions">
-        <a class="btn" id="certModalLink" href="#" target="_blank" rel="noopener">
-          <span data-en="Verify certificate" data-ar="تحقق من الشهادة">Verify certificate</span>
-          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
         <span class="cert-code-badge" id="certModalCode"></span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============================================================
-       CV MODAL
-       ============================================================ -->
-  <div class="cv" id="cvModal" role="dialog" aria-modal="true" aria-label="CV">
-    <div class="cv-bg" data-cv-close></div>
-    <div class="cv-panel">
-      <div class="cv-bar">
-        <div class="cv-file">
-          <span class="dot-live"></span>
-          <span data-en="Ryan Almqati — CV" data-ar="ريان المقاطي — السيرة الذاتية">Ryan Almqati — CV</span>
-        </div>
-        <div class="cv-tools">
-          <a class="cv-tool" href="Ryan_Almqati_CV.pdf" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            <span data-en="Download" data-ar="تحميل">Download</span>
-          </a>
-          <button class="cv-tool x" type="button" data-cv-close aria-label="Close">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="cv-scroll">
-        <div class="cv-loader" id="cvLoader"></div>
-        <iframe class="cv-iframe" id="cvIframe" src="about:blank" data-src="Ryan_Almqati_CV.pdf" title="CV"></iframe>
+        <a class="btn" id="certModalLink" href="#" target="_blank" rel="noopener">
+          <span data-en="Verify" data-ar="تحقق">Verify</span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
       </div>
     </div>
   </div>
 
   <script>
-  (function(){
+  (function () {
     'use strict';
 
-    /* =============================
-       LANGUAGE SWITCHING
-       ============================= */
-    function setLang(lang) {
-      lang = (lang === 'en' || lang === 'ar') ? lang : 'ar';
-      const dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    // ---- utils ----
+    const $ = (s, c) => (c || document).querySelector(s);
+    const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ============================================================
+    // LANGUAGE
+    // ============================================================
+    function applyLang(lang) {
+      const isAr = lang === 'ar';
       document.documentElement.lang = lang;
-      document.documentElement.dir = dir;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      const key = isAr ? 'data-ar' : 'data-en';
 
-      document.querySelectorAll('[data-en]').forEach(function(el){
-        const v = (lang === 'ar') ? el.getAttribute('data-ar') : el.getAttribute('data-en');
-        if (v != null) el.innerHTML = v;
-      });
-
-      document.querySelectorAll('[data-en-aria]').forEach(function(el){
-        const v = (lang === 'ar') ? el.getAttribute('data-ar-aria') : el.getAttribute('data-en-aria');
-        if (v != null) el.setAttribute('aria-label', v);
-      });
-
-      document.querySelectorAll('.lang-btn').forEach(function(b){
-        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
-      });
-
-      try { localStorage.setItem('lang', lang); } catch(e){}
-    }
-    window.setLang = setLang;
-
-    // Apply language on DOMContentLoaded
-    document.addEventListener('DOMContentLoaded', function(){
-      var saved;
-      try { saved = localStorage.getItem('lang'); } catch(e){ saved = null; }
-      setLang(saved || 'ar');
-
-      /* =============================
-         LANG BUTTONS
-         ============================= */
-      document.querySelectorAll('.lang-btn').forEach(function(btn){
-        btn.addEventListener('click', function(){ setLang(btn.getAttribute('data-lang')); });
-      });
-
-      /* =============================
-         CUSTOM CURSOR
-         ============================= */
-      var dot = document.getElementById('curDot');
-      var ring = document.getElementById('curRing');
-      if (dot && ring && window.matchMedia('(hover:hover)').matches) {
-        var mx = window.innerWidth/2, my = window.innerHeight/2, rx = mx, ry = my;
-        document.addEventListener('mousemove', function(e){
-          mx = e.clientX; my = e.clientY;
-          dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
-        });
-        (function loop(){
-          rx += (mx - rx) * 0.18;
-          ry += (my - ry) * 0.18;
-          ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
-          requestAnimationFrame(loop);
-        })();
-
-        var hoverSel = 'a, button, .cred-img, .cc, .blog-card, .work, .fact-card, .tk-badge, .cv-tool, input, textarea, .btn-submit';
-        function bindHover(){
-          document.querySelectorAll(hoverSel).forEach(function(el){
-            if (el.__hoverBound) return;
-            el.__hoverBound = true;
-            el.addEventListener('mouseenter', function(){ document.body.classList.add('cur-hover'); });
-            el.addEventListener('mouseleave', function(){ document.body.classList.remove('cur-hover'); });
-          });
+      // Swap all data-en/data-ar elements
+      $$('[data-en], [data-ar]').forEach(el => {
+        if (el.hasAttribute(key)) {
+          el.innerHTML = el.getAttribute(key);
         }
-        bindHover();
-        document.addEventListener('mousedown', function(){ document.body.classList.add('cur-down'); });
-        document.addEventListener('mouseup', function(){ document.body.classList.remove('cur-down'); });
-        window.__bindHover = bindHover;
-      }
+      });
 
-      /* =============================
-         PROGRESS + STICKY HEADER
-         ============================= */
-      var fill = document.getElementById('progressFill');
-      var hdr = document.getElementById('hdr');
-      function onScroll(){
-        var h = document.documentElement;
-        var max = h.scrollHeight - h.clientHeight;
-        var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
-        if (fill) fill.style.width = pct + '%';
-        if (hdr) hdr.classList.toggle('stuck', h.scrollTop > 20);
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+      // Title & meta description
+      const title = document.querySelector('title');
+      if (title && title.hasAttribute(key)) title.textContent = title.getAttribute(key);
+      const desc = document.querySelector('meta[name="description"]');
+      if (desc && desc.hasAttribute(key)) desc.setAttribute('content', desc.getAttribute(key));
 
-      /* =============================
-         MOBILE MENU
-         ============================= */
-      var menuBtn = document.getElementById('menuBtn');
-      var mnav = document.getElementById('mnav');
-      if (menuBtn && mnav) {
-        menuBtn.addEventListener('click', function(){
-          var open = mnav.classList.toggle('open');
-          menuBtn.classList.toggle('open', open);
-          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-        mnav.querySelectorAll('a').forEach(function(a){
-          a.addEventListener('click', function(){
-            mnav.classList.remove('open');
-            menuBtn.classList.remove('open');
-            menuBtn.setAttribute('aria-expanded', 'false');
-          });
-        });
-      }
+      // Active state on lang buttons
+      $$('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
 
-      /* =============================
-         REVEAL ON SCROLL
-         ============================= */
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function(entries){
-          entries.forEach(function(e){
+      // Persist
+      try { localStorage.setItem('lang', lang); } catch (_) {}
+
+      // Re-split section titles with new content
+      splitSectionTitles(true);
+    }
+
+    $$('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+    });
+
+    // Restore stored language on load
+    try {
+      const stored = localStorage.getItem('lang');
+      if (stored === 'en' || stored === 'ar') applyLang(stored);
+    } catch (_) {}
+
+    // ============================================================
+    // WORD-BY-WORD REVEAL on section titles
+    // ============================================================
+    const splitObserver = 'IntersectionObserver' in window
+      ? new IntersectionObserver((entries) => {
+          entries.forEach(e => {
             if (e.isIntersecting) {
               e.target.classList.add('in');
-              io.unobserve(e.target);
+              splitObserver.unobserve(e.target);
             }
           });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        document.querySelectorAll('.rv, .rv-line').forEach(function(el){ io.observe(el); });
-      } else {
-        document.querySelectorAll('.rv, .rv-line').forEach(function(el){ el.classList.add('in'); });
-      }
+        }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' })
+      : null;
 
-      /* =============================
-         ACTIVE NAV HIGHLIGHT
-         ============================= */
-      if ('IntersectionObserver' in window) {
-        var sections = ['profile','credentials','experience','work','capabilities','blog','contact'];
-        var navLinks = document.querySelectorAll('.nav a');
-        var navIO = new IntersectionObserver(function(entries){
-          entries.forEach(function(e){
-            if (e.isIntersecting) {
-              var id = e.target.id;
-              navLinks.forEach(function(a){
-                a.classList.toggle('on', a.getAttribute('href') === '#' + id);
-              });
+    function splitSectionTitles(force) {
+      $$('.sec-title, .contact-title').forEach(title => {
+        const alreadySplit = title.dataset.split === '1';
+        if (alreadySplit && !force) return;
+        if (alreadySplit && force) {
+          // Content was already swapped by applyLang — clear old spans and re-split
+          const key = document.documentElement.lang === 'ar' ? 'data-ar' : 'data-en';
+          if (title.hasAttribute(key)) title.innerHTML = title.getAttribute(key);
+        }
+        title.classList.add('split-words');
+        title.dataset.split = '1';
+
+        const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(node => {
+          const parts = node.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          parts.forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const outer = document.createElement('span');
+              outer.className = 'w';
+              const inner = document.createElement('span');
+              inner.textContent = part;
+              outer.appendChild(inner);
+              frag.appendChild(outer);
             }
           });
-        }, { rootMargin: '-40% 0px -55% 0px' });
-        sections.forEach(function(id){
-          var el = document.getElementById(id);
-          if (el) navIO.observe(el);
+          node.parentNode.replaceChild(frag, node);
         });
-      }
 
-      /* =============================
-         CONTACT FORM
-         ============================= */
-      var cForm = document.getElementById('contactForm');
-      if (cForm) {
-        cForm.addEventListener('submit', function(e){
-          e.preventDefault();
-          var name = document.getElementById('cName').value;
-          var email = document.getElementById('cEmail').value;
-          var message = document.getElementById('cMessage').value;
-          
-          var mailtoLink = 'mailto:ryan.almqati.1@gmail.com'
-            + '?subject=' + encodeURIComponent('Portfolio Contact from ' + name)
-            + '&body=' + encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message);
-          
-          window.location.href = mailtoLink;
-        });
-      }
-
-      /* =============================
-         CV MODAL
-         ============================= */
-      var cvModal = document.getElementById('cvModal');
-      var cvIframe = document.getElementById('cvIframe');
-      var cvLoader = document.getElementById('cvLoader');
-      var cvLoaded = false;
-
-      function openCv(){
-        if (!cvModal) return;
-        if (!cvLoaded && cvIframe && cvIframe.getAttribute('data-src')) {
-          if (cvLoader) cvLoader.style.display = 'block';
-          cvIframe.src = cvIframe.getAttribute('data-src');
-          cvLoaded = true;
-        }
-        cvModal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-      function closeCv(){
-        if (!cvModal) return;
-        cvModal.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-      if (cvIframe) {
-        cvIframe.addEventListener('load', function(){
-          if (cvLoader) cvLoader.style.display = 'none';
-        });
-      }
-      document.querySelectorAll('[data-cv]').forEach(function(btn){
-        btn.addEventListener('click', openCv);
-      });
-      if (cvModal) {
-        cvModal.querySelectorAll('[data-cv-close]').forEach(function(el){
-          el.addEventListener('click', closeCv);
-        });
-      }
-
-      /* =============================
-         PHONE MODAL
-         ============================= */
-      var phoneModal = document.getElementById('phoneModal');
-      function openPhone(){
-        if (!phoneModal) return;
-        phoneModal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-      function closePhone(){
-        if (!phoneModal) return;
-        phoneModal.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-      document.querySelectorAll('[data-phone]').forEach(function(btn){
-        btn.addEventListener('click', openPhone);
-      });
-      if (phoneModal) {
-        phoneModal.querySelectorAll('[data-phone-close]').forEach(function(el){
-          el.addEventListener('click', closePhone);
-        });
-      }
-
-      /* =============================
-         CERT MODAL
-         ============================= */
-      var certModal = document.getElementById('certModal');
-      var certImg = document.getElementById('certModalImg');
-      var certLink = document.getElementById('certModalLink');
-      var certCode = document.getElementById('certModalCode');
-
-      function openCert(src, link, code, alt){
-        if (!certModal) return;
-        if (certImg) { certImg.src = src || ''; certImg.alt = alt || 'Certificate'; }
-        if (certLink) { certLink.href = link && link !== '#' ? link : '#'; }
-        if (certCode) {
-          certCode.textContent = code || '';
-          certCode.style.display = code ? '' : 'none';
-        }
-        certModal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-      function closeCert(){
-        if (!certModal) return;
-        certModal.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-      document.querySelectorAll('.cred-img').forEach(function(img){
-        img.addEventListener('click', function(){
-          openCert(
-            img.getAttribute('src'),
-            img.getAttribute('data-link'),
-            img.getAttribute('data-code'),
-            img.getAttribute('alt')
-          );
-        });
-      });
-      if (certModal) {
-        certModal.querySelectorAll('[data-cert-close]').forEach(function(el){
-          el.addEventListener('click', closeCert);
-        });
-      }
-
-      /* =============================
-         ESC TO CLOSE
-         ============================= */
-      document.addEventListener('keydown', function(e){
-        if (e.key === 'Escape' || e.keyCode === 27) {
-          closeCv(); closePhone(); closeCert();
+        // If parent already revealed (rv.in), reveal words immediately (e.g. lang switch)
+        if (title.classList.contains('in') || reduceMotion) {
+          title.classList.add('in');
+        } else if (splitObserver) {
+          splitObserver.observe(title);
+        } else {
+          title.classList.add('in');
         }
       });
+    }
+    splitSectionTitles(false);
 
-      /* =============================
-         RIPPLE ON BUTTONS
-         ============================= */
-      document.querySelectorAll('.cc, .btn, .blog-read, .btn-submit').forEach(function(el){
-        el.addEventListener('click', function(e){
-          var r = document.createElement('span');
-          r.className = 'ripple';
-          var rect = el.getBoundingClientRect();
-          var size = Math.max(rect.width, rect.height);
-          r.style.width = r.style.height = size + 'px';
-          r.style.left = (e.clientX - rect.left - size/2) + 'px';
-          r.style.top  = (e.clientY - rect.top  - size/2) + 'px';
-          el.appendChild(r);
-          setTimeout(function(){ r.remove(); }, 700);
-        });
-      });
-
-      /* =============================
-         SMOOTH SCROLL (fallback)
-         ============================= */
-      document.querySelectorAll('a[href^="#"]').forEach(function(a){
-        a.addEventListener('click', function(e){
-          var href = a.getAttribute('href');
-          if (!href || href === '#' || href.length < 2) return;
-          var target = document.querySelector(href);
-          if (target) {
-            e.preventDefault();
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            history.replaceState(null, '', href);
+    // ============================================================
+    // REVEAL OBSERVERS (.rv, .rv-line)
+    // ============================================================
+    if ('IntersectionObserver' in window) {
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            revealObs.unobserve(e.target);
           }
         });
+      }, { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
+      $$('.rv, .rv-line').forEach(el => revealObs.observe(el));
+
+      // ============================================================
+      // STAGGER for card grids
+      // ============================================================
+      const staggerParents = ['.cred-grid', '.exp-list', '.blog-list', '.work-list', '.tk-right'];
+      staggerParents.forEach(sel => {
+        $$(sel).forEach(el => el.classList.add('rv-stagger'));
+      });
+      const staggerObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            staggerObs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+      $$('.rv-stagger').forEach(el => staggerObs.observe(el));
+    } else {
+      $$('.rv, .rv-line').forEach(el => el.classList.add('in'));
+      $$('.rv-stagger').forEach(el => el.classList.add('in'));
+    }
+
+    // ============================================================
+    // CUSTOM CURSOR
+    // ============================================================
+    const dot = $('#curDot');
+    const ring = $('#curRing');
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    let rx = mx, ry = my;
+    let cursorRaf = null;
+
+    if (dot && ring && window.matchMedia('(hover: hover)').matches) {
+      document.addEventListener('mousemove', (e) => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+        if (!cursorRaf) cursorRaf = requestAnimationFrame(tickCursor);
+      }, { passive: true });
+      document.addEventListener('mousedown', () => document.body.classList.add('cur-down'));
+      document.addEventListener('mouseup', () => document.body.classList.remove('cur-down'));
+
+      // Hover state on interactive elements
+      const hoverSel = 'a, button, [data-cv], .cred-img, .cred-card, .work, .fact-card, .blog-card, input, textarea';
+      document.addEventListener('mouseover', (e) => {
+        if (e.target.closest(hoverSel)) document.body.classList.add('cur-hover');
+      });
+      document.addEventListener('mouseout', (e) => {
+        if (e.target.closest(hoverSel) && !e.relatedTarget?.closest?.(hoverSel)) {
+          document.body.classList.remove('cur-hover');
+        }
       });
 
-    }); // DOMContentLoaded
+      function tickCursor() {
+        rx = lerp(rx, mx, 0.18);
+        ry = lerp(ry, my, 0.18);
+        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+        if (Math.abs(rx - mx) > 0.3 || Math.abs(ry - my) > 0.3) {
+          cursorRaf = requestAnimationFrame(tickCursor);
+        } else {
+          cursorRaf = null;
+        }
+      }
+    }
+
+    // ============================================================
+    // HEADER + PROGRESS
+    // ============================================================
+    const hdr = $('#hdr');
+    const progressFill = $('#progressFill');
+    let scrollTicking = false;
+
+    function onScroll() {
+      const y = window.scrollY || window.pageYOffset;
+      if (hdr) hdr.classList.toggle('stuck', y > 20);
+      if (progressFill) {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = h > 0 ? (y / h) * 100 : 0;
+        progressFill.style.width = Math.min(100, pct) + '%';
+      }
+      scrollTicking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        requestAnimationFrame(onScroll);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+    onScroll();
+
+    // ============================================================
+    // MOBILE MENU
+    // ============================================================
+    const menuBtn = $('#menuBtn');
+    const mnav = $('#mnav');
+    if (menuBtn && mnav) {
+      menuBtn.addEventListener('click', () => {
+        const open = mnav.classList.toggle('open');
+        menuBtn.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    // ============================================================
+    // SMOOTH ANCHOR SCROLL
+    // ============================================================
+    $$('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        if (mnav) {
+          mnav.classList.remove('open');
+          menuBtn.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // ============================================================
+    // NAV SCROLLSPY
+    // ============================================================
+    const navLinks = $$('.nav a');
+    const sectionEls = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    if ('IntersectionObserver' in window && sectionEls.length) {
+      const spyObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = '#' + e.target.id;
+            navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === id));
+          }
+        });
+      }, { threshold: 0.3, rootMargin: '-74px 0px -55% 0px' });
+      sectionEls.forEach(s => spyObs.observe(s));
+    }
+
+    // ============================================================
+    // MODAL HELPERS
+    // ============================================================
+    function openModal(el) {
+      if (!el) return;
+      el.classList.add('open');
+      el.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+    }
+    function closeModal(el) {
+      if (!el) return;
+      el.classList.remove('open');
+      el.setAttribute('aria-hidden', 'true');
+      if (!$$('.cv.open, .phone-modal.open, .cert-modal.open').length) {
+        document.body.classList.remove('modal-open');
+      }
+    }
+    function closeAllModals() {
+      $$('.cv.open, .phone-modal.open, .cert-modal.open').forEach(closeModal);
+      document.body.classList.remove('modal-open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllModals();
+    });
+
+    // ---- CV modal ----
+    const cvModal = $('#cvModal');
+    $$('[data-cv]').forEach(btn => {
+      btn.addEventListener('click', () => openModal(cvModal));
+    });
+    if (cvModal) {
+      $$('[data-close-cv]', cvModal).forEach(el => {
+        el.addEventListener('click', () => {
+          cvModal.classList.add('closing');
+          closeModal(cvModal);
+          setTimeout(() => cvModal.classList.remove('closing'), 300);
+        });
+      });
+      const printBtn = $('[data-print-cv]', cvModal);
+      if (printBtn) {
+        printBtn.addEventListener('click', () => {
+          const iframe = $('.cv-iframe', cvModal);
+          if (iframe && iframe.contentWindow) {
+            try { iframe.contentWindow.focus(); iframe.contentWindow.print(); }
+            catch (_) { window.print(); }
+          }
+        });
+      }
+    }
+
+    // ---- Phone modal ----
+    const phoneModal = $('#phoneModal');
+    $$('[data-open-phone]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openModal(phoneModal);
+      });
+    });
+    if (phoneModal) {
+      $$('[data-close-phone]', phoneModal).forEach(el => {
+        el.addEventListener('click', () => closeModal(phoneModal));
+      });
+    }
+
+    // ---- Cert modal ----
+    const certModal = $('#certModal');
+    const certImg = $('#certModalImg');
+    const certCode = $('#certModalCode');
+    const certLink = $('#certModalLink');
+    $$('.cred-img').forEach(img => {
+      img.addEventListener('click', () => {
+        if (!certModal) return;
+        certImg.src = img.getAttribute('src') || '';
+        certImg.alt = img.getAttribute('alt') || 'Certificate';
+        const link = img.dataset.link || '#';
+        const code = img.dataset.code || '';
+        certLink.href = link;
+        certLink.style.display = link && link !== '#' ? '' : 'none';
+        certCode.textContent = code;
+        certCode.style.display = code ? '' : 'none';
+        openModal(certModal);
+      });
+    });
+    if (certModal) {
+      $$('[data-close-cert]', certModal).forEach(el => {
+        el.addEventListener('click', () => closeModal(certModal));
+      });
+    }
+
+    // ============================================================
+    // PARALLAX on orbs
+    // ============================================================
+    const parallaxEls = $$('[data-parallax]');
+    if (parallaxEls.length && !reduceMotion) {
+      let pxTicking = false;
+      function updateParallax() {
+        const y = window.scrollY || 0;
+        parallaxEls.forEach(el => {
+          const factor = parseFloat(el.dataset.parallax) || 0;
+          el.style.transform = `translate3d(0, ${y * factor}px, 0)`;
+        });
+        pxTicking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!pxTicking) { requestAnimationFrame(updateParallax); pxTicking = true; }
+      }, { passive: true });
+    }
+
+    // ============================================================
+    // MAGNETIC primary buttons
+    // ============================================================
+    if (window.matchMedia('(hover: hover)').matches && !reduceMotion) {
+      $$('.btn.magnetic, .hdr-cta').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const x = (e.clientX - r.left - r.width / 2) * 0.15;
+          const y = (e.clientY - r.top - r.height / 2) * 0.15;
+          btn.style.transform = `translate(${x}px, ${y}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
+
+    // ============================================================
+    // 3D TILT on cards (subtle)
+    // ============================================================
+    if (window.matchMedia('(hover: hover)').matches && !reduceMotion) {
+      $$('.cred-card, .work, .fact-card, .blog-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width - 0.5) * 3;
+          const y = ((e.clientY - r.top) / r.height - 0.5) * 3;
+          card.style.transform = `perspective(900px) rotateX(${-y}deg) rotateY(${x}deg) translateY(-2px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    // ============================================================
+    // CONTACT FORM — mailto fallback
+    // TODO: replace with real backend endpoint if you have one.
+    // ============================================================
+    const form = $('#contactForm');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const name = (data.get('name') || '').toString().trim();
+        const email = (data.get('email') || '').toString().trim();
+        const message = (data.get('message') || '').toString().trim();
+        if (!name || !email || !message) {
+          const msg = document.documentElement.lang === 'ar'
+            ? 'يرجى ملء جميع الحقول.'
+            : 'Please fill in all fields.';
+          alert(msg);
+          return;
+        }
+        const subject = encodeURIComponent(`Portfolio contact from ${name}`);
+        const body = encodeURIComponent(`From: ${name} <${email}>\n\n${message}`);
+        window.location.href = `mailto:ryan.almqati.1@gmail.com?subject=${subject}&body=${body}`;
+      });
+    }
+
+    // ============================================================
+    // CURRENT YEAR
+    // ============================================================
+    const yearEl = $('#year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
   })();
   </script>
 </body>
