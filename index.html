@@ -406,38 +406,6 @@
       image-rendering: auto;
     }
 
-    .phone-modal{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
-    .phone-modal.open{opacity:1;visibility:visible;transition:opacity .3s var(--ease),visibility 0s linear 0s}
-    .phone-bg{position:absolute;inset:0;background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
-    .phone-panel{position:relative;width:100%;max-width:380px;background:var(--bg-1);border:1px solid var(--line);border-radius:24px;padding:40px 30px;text-align:center;transform:translateY(20px) scale(.98);transition:transform .4s var(--ease);box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
-    .phone-modal.open .phone-panel{transform:none}
-    .phone-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:var(--bg-3);border:1px solid var(--line-hi);display:flex;align-items:center;justify-content:center;color:var(--text-3);transition:color .2s,border-color .2s}
-    .phone-close:hover{color:#ff6b6b;border-color:rgba(255,107,107,.35)}
-    .phone-close svg{width:14px;height:14px}
-
-    .phone-icon{
-      width:76px;height:76px;margin:0 auto 20px;border-radius:50%;
-      background:linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.01));
-      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-      border:1px solid rgba(255,255,255,0.15);
-      display:flex;align-items:center;justify-content:center;
-      color:var(--accent);position:relative;overflow:hidden;
-      box-shadow:0 8px 32px 0 rgba(0,0,0,0.4), inset 0 0 20px rgba(192,142,92,0.1), inset 0 1px 1px rgba(255,255,255,0.3);
-    }
-    .phone-icon::after{
-      content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;
-      background:linear-gradient(to bottom right, rgba(255,255,255,0.2) 0%, transparent 40%, transparent 100%);
-      transform:rotate(30deg);pointer-events:none;
-    }
-    .phone-icon svg{width:32px;height:32px;animation:ring 2s ease-in-out infinite;position:relative;z-index:2}
-
-    @keyframes ring{0%,100%{transform:rotate(0)}10%,30%,50%,70%,90%{transform:rotate(-10deg)}20%,40%,60%,80%{transform:rotate(10deg)}}
-    .phone-panel h3{font-family:var(--sans);font-size:1.2rem;font-weight:600;margin-bottom:6px;color:var(--text)}
-    .phone-panel p{font-size:.85rem;color:var(--text-3);margin-bottom:24px}
-    .phone-number{display:inline-block;font-family:var(--mono);font-size:1.6rem;font-weight:500;color:var(--accent);letter-spacing:.05em;margin-bottom:30px;text-decoration:none;transition:color .2s}
-    .phone-number:hover{color:var(--accent-hover)}
-    .phone-actions{display:flex;flex-direction:column;gap:10px}
-
     .cert-modal {position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
     .cert-modal.open {opacity:1;visibility:visible;transition:opacity .3s var(--ease),visibility 0s linear 0s}
     .cert-modal-bg {position:absolute;inset:0;background:rgba(0,0,0,.9);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
@@ -551,7 +519,7 @@
 
     @media print{
       body{background:#fff!important;color:#000!important;cursor:auto!important}
-      body::before,body::after,.bg-canvas,.grid-lines,.grain,.progress,.cur-dot,.cur-ring,.hdr,.mnav,.hero,.marquee,.section,.contact,.foot,.cv-bg,.cv-bar,.phone-modal,.cert-modal,.global-video-bg{display:none!important}
+      body::before,body::after,.bg-canvas,.grid-lines,.grain,.progress,.cur-dot,.cur-ring,.hdr,.mnav,.hero,.marquee,.section,.contact,.foot,.cv-bg,.cv-bar,.cert-modal,.global-video-bg{display:none!important}
       .cv{position:static!important;display:block!important;opacity:1!important;visibility:visible!important;padding:0!important}
       .cv-panel{position:static;max-height:none;border:0;box-shadow:none;background:#fff;transform:none!important;height:auto}
       .cv-scroll{overflow:visible;padding:0;background:#fff;display:block;}
@@ -584,8 +552,6 @@
     html[dir="rtl"] .tk-info p,
     html[dir="rtl"] .contact-lede,
     html[dir="rtl"] .mail-link,
-    html[dir="rtl"] .phone-panel h3,
-    html[dir="rtl"] .phone-panel p,
     html[dir="rtl"] .marquee-item,
     html[dir="rtl"] .tk-badge,
     html[dir="rtl"] .work-cta,
@@ -1349,7 +1315,7 @@
     <section class="contact" id="contact">
       <div class="wrap">
         <p class="label rv"><span class="num">07</span><span class="ln"></span><span data-en="Contact" data-ar="اتصل بي">Contact</span></p>
-        <h2 class="contact-title rv" data-en="Let's talk <em>security.</em>" data-ar="لنتحدث عن <em>الأمن.</em>">Let's talk <em>security.</em></h2>
+        <h2 class="contact-title rv" data-en="Contact" data-ar="اتصل بي">Contact</h2>
 
         <div class="contact-split">
           <div class="contact-form-wrap rv">
@@ -1386,11 +1352,11 @@
                 <a href="mailto:ryan.almqati.1@gmail.com" aria-label="Email">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
                 </a>
-                <a href="#" aria-label="LinkedIn">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+                <a href="https://www.linkedin.com/in/ryan-almuqati-381742247/" aria-label="LinkedIn" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                 </a>
-                <a href="#" aria-label="GitHub">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.07 11.07 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <a href="https://github.com/0xRyan1" aria-label="GitHub" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                 </a>
               </div>
             </div>
@@ -1403,27 +1369,38 @@
   <footer class="foot">
     <div class="wrap foot-in">
       <span>© 2026 Ryan Almqati</span>
-      <span data-en="Built with care — Riyadh, KSA" data-ar="صُنع بعناية — الرياض، المملكة العربية السعودية">Built with care — Riyadh, KSA</span>
-      <a href="#top" data-en="Back to top ↑" data-ar="العودة للأعلى ↑">Back to top ↑</a>
+      <span>
+        <a href="mailto:ryan.almqati.1@gmail.com">Email</a> · 
+        <a href="https://www.linkedin.com/in/ryan-almuqati-381742247/" target="_blank" rel="noopener">LinkedIn</a> · 
+        <a href="https://github.com/0xRyan1" target="_blank" rel="noopener">GitHub</a>
+      </span>
     </div>
   </footer>
 
-  <!-- CV MODAL -->
-  <div class="cv" id="cv" role="dialog" aria-modal="true" aria-label="CV">
+  <!-- ============ CV MODAL ============ -->
+  <div class="cv" id="cvModal" aria-hidden="true" role="dialog" aria-label="CV viewer">
     <div class="cv-bg" data-cv-close></div>
     <div class="cv-panel">
       <div class="cv-bar">
         <div class="cv-file">
           <span class="dot-live"></span>
-          <span>Ryan_Almqati_Resume.pdf</span>
+          <span>Ryan-Almqati-CV.pdf</span>
         </div>
         <div class="cv-tools">
-          <button class="cv-tool" type="button" id="cvDownload">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            <span data-en="Download" data-ar="تحميل">Download</span>
+          <button class="cv-tool" id="cvZoomOut" type="button" aria-label="Zoom out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M8 11h6"/></svg>
+            <span>Zoom Out</span>
+          </button>
+          <button class="cv-tool" id="cvZoomIn" type="button" aria-label="Zoom in">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M8 11h6M11 8v6"/></svg>
+            <span>Zoom In</span>
+          </button>
+          <button class="cv-tool" id="cvDownload" type="button" aria-label="Download CV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            <span>Download</span>
           </button>
           <button class="cv-tool x" type="button" data-cv-close aria-label="Close">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
         </div>
       </div>
@@ -1433,383 +1410,297 @@
     </div>
   </div>
 
-  <!-- PHONE MODAL -->
-  <div class="phone-modal" id="phoneModal" role="dialog" aria-modal="true" aria-label="Phone">
-    <div class="phone-bg" data-phone-close></div>
-    <div class="phone-panel">
-      <button class="phone-close" type="button" data-phone-close aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <div class="phone-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      </div>
-      <h3 data-en="Let's talk" data-ar="لنتحدث">Let's talk</h3>
-      <p data-en="Direct line — Saudi Arabia" data-ar="خط مباشر — المملكة العربية السعودية">Direct line — Saudi Arabia</p>
-      <a class="phone-number" href="tel:+966500000000" dir="ltr">+966 50 000 0000</a>
-      <div class="phone-actions">
-        <a class="btn" href="tel:+966500000000" data-en="Call now" data-ar="اتصل الآن">Call now</a>
-        <a class="btn" href="mailto:ryan.almqati.1@gmail.com" data-en="Send email" data-ar="أرسل بريداً">Send email</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- CERT MODAL -->
-  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-label="Certificate">
+  <!-- ============ CERTIFICATE MODAL ============ -->
+  <div class="cert-modal" id="certModal" aria-hidden="true" role="dialog" aria-label="Certificate viewer">
     <div class="cert-modal-bg" data-cert-close></div>
     <div class="cert-modal-panel">
       <button class="cert-modal-close" type="button" data-cert-close aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
       <div class="cert-modal-img-container">
         <img class="cert-modal-img" id="certModalImg" src="" alt="Certificate">
       </div>
       <div class="cert-modal-actions">
-        <span class="cert-code-badge" id="certCodeBadge">—</span>
-        <a class="btn" id="certVerifyLink" href="#" target="_blank" rel="noopener" data-en="Verify credential →" data-ar="تحقق من الشهادة ←">Verify credential →</a>
+        <a class="btn" id="certModalLink" href="#" target="_blank" rel="noopener">Verify credential ↗</a>
+        <span class="cert-code-badge" id="certModalCode">—</span>
       </div>
     </div>
   </div>
 
   <script>
-    /* ============================================================
-       PDF.js WORKER
-       ============================================================ */
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
+    document.addEventListener('DOMContentLoaded', () => {
 
-    /* ============================================================
-       CURSOR
-       ============================================================ */
-    (function cursor() {
-      const dot = document.getElementById('curDot');
-      const ring = document.getElementById('curRing');
-      if (!dot || !ring || matchMedia('(hover:none)').matches) return;
-      let mx = innerWidth / 2, my = innerHeight / 2;
-      let rx = mx, ry = my;
-      addEventListener('mousemove', e => {
-        mx = e.clientX; my = e.clientY;
-        dot.style.transform = `translate(${mx}px,${my}px)`;
-      }, { passive: true });
-      (function loop() {
-        rx += (mx - rx) * 0.18;
-        ry += (my - ry) * 0.18;
-        ring.style.transform = `translate(${rx}px,${ry}px)`;
-        requestAnimationFrame(loop);
-      })();
-      const hoverSel = 'a,button,.cred-img,.cred-card,.cc,.work,.fact-card,.blog-card';
-      document.addEventListener('mouseover', e => {
-        if (e.target.closest(hoverSel)) document.body.classList.add('cur-hover');
-      });
-      document.addEventListener('mouseout', e => {
-        if (e.target.closest(hoverSel)) document.body.classList.remove('cur-hover');
-      });
-      addEventListener('mousedown', () => document.body.classList.add('cur-down'));
-      addEventListener('mouseup', () => document.body.classList.remove('cur-down'));
-    })();
-
-    /* ============================================================
-       HEADER STUCK + PROGRESS
-       ============================================================ */
-    (function scrollUI() {
-      const hdr = document.getElementById('hdr');
-      const fill = document.getElementById('progressFill');
-      const onScroll = () => {
-        const y = scrollY;
-        if (hdr) hdr.classList.toggle('stuck', y > 20);
-        const docH = document.documentElement.scrollHeight - innerHeight;
-        if (fill) fill.style.width = docH > 0 ? ((y / docH) * 100) + '%' : '0%';
-      };
-      addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    })();
-
-    /* ============================================================
-       MOBILE MENU
-       ============================================================ */
-    (function mobileMenu() {
-      const btn = document.getElementById('menuBtn');
-      const nav = document.getElementById('mnav');
-      if (!btn || !nav) return;
-      btn.addEventListener('click', () => {
-        const open = btn.classList.toggle('open');
-        nav.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', String(open));
-      });
-      nav.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => {
-          btn.classList.remove('open');
-          nav.classList.remove('open');
-          btn.setAttribute('aria-expanded', 'false');
-        });
-      });
-    })();
-
-    /* ============================================================
-       REVEAL
-       ============================================================ */
-    (function reveal() {
-      const els = document.querySelectorAll('.rv, .rv-line');
-      if (!('IntersectionObserver' in window)) {
-        els.forEach(el => el.classList.add('in'));
-        return;
+      /* ---------- PDF.js Worker ---------- */
+      if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       }
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(en => {
-          if (en.isIntersecting) {
-            en.target.classList.add('in');
-            io.unobserve(en.target);
+
+      /* ---------- Language Switcher ---------- */
+      function setLang(lang) {
+        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        document.querySelectorAll('.lang-btn').forEach(b =>
+          b.classList.toggle('active', b.dataset.lang === lang)
+        );
+        document.querySelectorAll('[data-en]').forEach(el => {
+          const val = el.getAttribute('data-' + lang);
+          if (val !== null) el.innerHTML = val;
+        });
+        const titleEl = document.querySelector('title');
+        if (titleEl) {
+          const t = titleEl.getAttribute('data-' + lang);
+          if (t) document.title = t;
+        }
+        const descEl = document.querySelector('meta[name="description"]');
+        if (descEl) {
+          const d = descEl.getAttribute('data-' + lang);
+          if (d) descEl.setAttribute('content', d);
+        }
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+      }
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => setLang(btn.dataset.lang));
+      });
+      let savedLang = 'ar';
+      try { savedLang = localStorage.getItem('lang') || 'ar'; } catch (e) {}
+      setLang(savedLang);
+
+      /* ---------- Header stuck ---------- */
+      const hdr = document.getElementById('hdr');
+      const onScrollHdr = () => hdr.classList.toggle('stuck', window.scrollY > 20);
+      window.addEventListener('scroll', onScrollHdr, { passive: true });
+      onScrollHdr();
+
+      /* ---------- Scroll progress ---------- */
+      const progressFill = document.getElementById('progressFill');
+      window.addEventListener('scroll', () => {
+        const top = window.scrollY;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        progressFill.style.width = (h > 0 ? (top / h) * 100 : 0) + '%';
+      }, { passive: true });
+
+      /* ---------- Custom cursor ---------- */
+      const curDot = document.getElementById('curDot');
+      const curRing = document.getElementById('curRing');
+      if (curDot && curRing && window.matchMedia('(hover: hover)').matches) {
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', e => {
+          mx = e.clientX; my = e.clientY;
+          curDot.style.transform = `translate(${mx}px, ${my}px)`;
+        });
+        (function loopRing() {
+          rx += (mx - rx) * 0.15;
+          ry += (my - ry) * 0.15;
+          curRing.style.transform = `translate(${rx}px, ${ry}px)`;
+          requestAnimationFrame(loopRing);
+        })();
+        const hoverSel = 'a, button, .cred-img, .cred-card, .work, .fact-card, .blog-card, .lang-btn, .cv-tool';
+        document.querySelectorAll(hoverSel).forEach(el => {
+          el.addEventListener('mouseenter', () => document.body.classList.add('cur-hover'));
+          el.addEventListener('mouseleave', () => document.body.classList.remove('cur-hover'));
+        });
+        document.addEventListener('mousedown', () => document.body.classList.add('cur-down'));
+        document.addEventListener('mouseup', () => document.body.classList.remove('cur-down'));
+      }
+
+      /* ---------- Reveal on scroll ---------- */
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-      els.forEach(el => io.observe(el));
-    })();
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      document.querySelectorAll('.rv, .rv-line').forEach(el => io.observe(el));
 
-    /* ============================================================
-       LANGUAGE SWITCH
-       ============================================================ */
-    (function language() {
-      const saved = localStorage.getItem('lang') || 'ar';
-      const applyLang = (lang) => {
-        document.documentElement.lang = lang;
-        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-        document.querySelectorAll('[data-en][data-ar]').forEach(el => {
-          const v = el.getAttribute('data-' + lang);
-          if (v != null) el.innerHTML = v;
+      /* ---------- Mobile nav ---------- */
+      const menuBtn = document.getElementById('menuBtn');
+      const mnav = document.getElementById('mnav');
+      if (menuBtn && mnav) {
+        menuBtn.addEventListener('click', () => {
+          const open = mnav.classList.toggle('open');
+          menuBtn.classList.toggle('open', open);
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
-        document.querySelectorAll('.lang-btn').forEach(b => {
-          b.classList.toggle('active', b.dataset.lang === lang);
+        mnav.querySelectorAll('a').forEach(a => {
+          a.addEventListener('click', () => {
+            mnav.classList.remove('open');
+            menuBtn.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
         });
-        localStorage.setItem('lang', lang);
-      };
-      document.querySelectorAll('.lang-btn').forEach(b => {
-        b.addEventListener('click', () => applyLang(b.dataset.lang));
-      });
-      applyLang(saved);
-    })();
+      }
 
-    /* ============================================================
-       CV MODAL — PDF.js VIEWER
-       ============================================================ */
-    (function cvViewer() {
-      const cv = document.getElementById('cv');
-      const scroll = document.getElementById('cvScroll');
-      const loader = document.getElementById('cvLoader');
-      if (!cv || !scroll) return;
+      /* ---------- Active nav on scroll ---------- */
+      const navLinks = document.querySelectorAll('.nav a, .mnav a');
+      const sectionIds = ['profile', 'credentials', 'experience', 'work', 'capabilities', 'blog', 'contact'];
+      function updateActiveNav() {
+        const pos = window.scrollY + 140;
+        let current = '';
+        sectionIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= pos) current = id;
+        });
+        navLinks.forEach(a => {
+          const href = a.getAttribute('href') || '';
+          a.classList.toggle('on', href === '#' + current);
+        });
+      }
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
 
-      // IMPORTANT: Make sure your PDF file name matches this exactly.
-      const PDF_URL = 'Ryan_Almqati_Resume.pdf'; 
-      
+      /* ---------- CV modal (PDF.js) ---------- */
+      const cvModal  = document.getElementById('cvModal');
+      const cvScroll = document.getElementById('cvScroll');
+      const cvLoader = document.getElementById('cvLoader');
+      const cvFileName = 'Ryan-Almqati-CV.pdf';
       let pdfDoc = null;
-      let renderedPages = new Set();
-      let pdfLoading = false;
+      let currentScale = 1.5;
 
-      const openCV = () => {
-        cv.classList.add('open');
+      async function renderPages() {
+        cvScroll.querySelectorAll('.pdf-canvas').forEach(c => c.remove());
+        if (!pdfDoc) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        for (let i = 1; i <= pdfDoc.numPages; i++) {
+          const page = await pdfDoc.getPage(i);
+          const viewport = page.getViewport({ scale: currentScale * dpr });
+          const canvas = document.createElement('canvas');
+          canvas.className = 'pdf-canvas';
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+          cvScroll.appendChild(canvas);
+        }
+      }
+
+      async function openCV() {
+        cvModal.classList.add('open');
+        cvModal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
-        if (!pdfDoc) loadPDF();
-      };
-      const closeCV = () => {
-        cv.classList.remove('open');
+        if (pdfDoc) return;
+        if (!window.pdfjsLib) {
+          cvScroll.innerHTML = '<p style="color:#C08E5C;padding:40px;text-align:center;font-family:monospace">PDF engine failed to load.</p>';
+          return;
+        }
+        cvLoader.style.display = 'block';
+        try {
+          const task = pdfjsLib.getDocument(cvFileName);
+          pdfDoc = await task.promise;
+          await renderPages();
+        } catch (err) {
+          console.error('CV load error:', err);
+          cvScroll.innerHTML = '<p style="color:#C08E5C;padding:40px;text-align:center;font-family:monospace;line-height:1.7">CV file not available yet.<br>Please try downloading directly.</p>';
+        } finally {
+          cvLoader.style.display = 'none';
+        }
+      }
+      function closeCV() {
+        cvModal.classList.remove('open');
+        cvModal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
-      };
+      }
+      document.querySelectorAll('[data-cv]').forEach(btn => btn.addEventListener('click', openCV));
+      cvModal.querySelectorAll('[data-cv-close]').forEach(el => el.addEventListener('click', closeCV));
 
-      document.querySelectorAll('[data-cv]').forEach(b => b.addEventListener('click', openCV));
-      document.querySelectorAll('[data-cv-close]').forEach(b => b.addEventListener('click', closeCV));
-      addEventListener('keydown', e => {
-        if (e.key === 'Escape' && cv.classList.contains('open')) closeCV();
+      document.getElementById('cvZoomIn').addEventListener('click', async () => {
+        if (!pdfDoc) return;
+        currentScale = Math.min(currentScale + 0.25, 3);
+        cvLoader.style.display = 'block';
+        await renderPages();
+        cvLoader.style.display = 'none';
       });
-
-      document.getElementById('cvDownload')?.addEventListener('click', () => {
+      document.getElementById('cvZoomOut').addEventListener('click', async () => {
+        if (!pdfDoc) return;
+        currentScale = Math.max(currentScale - 0.25, 0.7);
+        cvLoader.style.display = 'block';
+        await renderPages();
+        cvLoader.style.display = 'none';
+      });
+      document.getElementById('cvDownload').addEventListener('click', () => {
         const a = document.createElement('a');
-        a.href = PDF_URL;
-        a.download = PDF_URL;
+        a.href = cvFileName;
+        a.download = cvFileName;
         document.body.appendChild(a);
         a.click();
         a.remove();
       });
 
-      async function loadPDF() {
-        if (pdfLoading) return;
-        
-        if (!window.pdfjsLib) {
-          scroll.innerHTML = '<div dir="ltr" style="color:#8C5A3C;padding:40px;text-align:center">PDF.js library failed to load from CDN. Check your internet connection.</div>';
-          return;
-        }
+      /* ---------- Certificate modal ---------- */
+      const certModal  = document.getElementById('certModal');
+      const certImg    = document.getElementById('certModalImg');
+      const certLink   = document.getElementById('certModalLink');
+      const certCode   = document.getElementById('certModalCode');
 
-        pdfLoading = true;
-        loader.style.display = 'block';
-        scroll.querySelectorAll('.pdf-canvas, .pdf-error').forEach(n => n.remove());
-
-        try {
-          // Fetch the PDF document. Standard fonts + the built-in glyph
-          // renderer keep character spacing and edges from going soft.
-          pdfDoc = await pdfjsLib.getDocument({
-            url: PDF_URL,
-            cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',
-            cMapPacked: true,
-            standardFontDataUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/standard_fonts/',
-            disableFontFace: true,
-          }).promise;
-          
-          // Render all pages sequentially
-          for (let i = 1; i <= pdfDoc.numPages; i++) {
-            await renderPage(i);
-          }
-        } catch (err) {
-          console.error('[PDF] Error:', err);
-          let errorHtml = '';
-          
-          // Handle 404 / Missing File specifically
-          if (err.name === 'MissingPDFException' || (err.status && err.status === 404) || err.message.includes('404')) {
-            errorHtml = `
-              <div dir="ltr" style="color:#8C5A3C;padding:40px;text-align:center;font-family:var(--body);max-width:500px;margin:0 auto;line-height:1.6">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:48px;height:48px;margin:0 auto 20px;color:var(--accent)"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <h4 style="color:var(--text);margin-bottom:8px;font-size:1.2rem;font-family:var(--sans)">PDF File Not Found</h4>
-                <p>The file <code style="background:var(--bg-2);padding:2px 6px;border-radius:4px;color:var(--accent)">${PDF_URL}</code> could not be found.</p>
-                <p style="margin-top:12px;font-size:0.85rem;color:var(--text-3)">Please ensure the file exists in the same directory as this HTML file and is named exactly <code>${PDF_URL}</code> (case-sensitive).</p>
-              </div>`;
-          } else {
-            // Handle generic errors
-            errorHtml = `
-              <div dir="ltr" style="color:#8C5A3C;padding:40px;text-align:center;font-family:var(--body);max-width:500px;margin:0 auto;line-height:1.6">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:48px;height:48px;margin:0 auto 20px;color:var(--accent)"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <h4 style="color:var(--text);margin-bottom:8px;font-size:1.2rem;font-family:var(--sans)">Failed to Load PDF</h4>
-                <p>An error occurred while trying to read the PDF file.</p>
-                <p style="margin-top:12px;font-size:0.85rem;color:var(--text-3)">${err.message || 'Unknown error'}</p>
-              </div>`;
-          }
-          scroll.querySelectorAll('.pdf-canvas, .pdf-error').forEach(n => n.remove());
-          const errorEl = document.createElement('div');
-          errorEl.className = 'pdf-error';
-          errorEl.innerHTML = errorHtml;
-          scroll.appendChild(errorEl);
-        } finally {
-          pdfLoading = false;
-          loader.style.display = 'none';
-        }
-      }
-
-      async function renderPage(num) {
-        if (!pdfDoc || renderedPages.has(num)) return;
-        renderedPages.add(num);
-
-        const page = await pdfDoc.getPage(num);
-
-        // Measure container
-        const styles = getComputedStyle(scroll);
-        const padding = parseFloat(styles.paddingLeft) + parseFloat(styles.paddingRight);
-        const available = Math.max(240, scroll.clientWidth - padding);
-
-        // Base viewport at scale 1
-        const base = page.getViewport({ scale: 1 });
-        const displayScale = available / base.width;
-        // Paint at least 2x so the browser downscales a sharp bitmap.
-        const pixelRatio = Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
-        const viewport = page.getViewport({ scale: displayScale * pixelRatio });
-
-        const canvas = document.createElement('canvas');
-        canvas.className = 'pdf-canvas';
-        canvas.width = Math.floor(viewport.width);
-        canvas.height = Math.floor(viewport.height);
-
-        const cssW = Math.floor(viewport.width / pixelRatio);
-        canvas.style.maxWidth = cssW + 'px';
-        canvas.style.aspectRatio = canvas.width + ' / ' + canvas.height;
-        canvas.style.opacity = '0';
-        canvas.style.transition = 'opacity .25s ease';
-
-        scroll.appendChild(canvas);
-
-        const ctx = canvas.getContext('2d', { alpha: false });
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-        const renderTask = page.render({
-          canvasContext: ctx,
-          viewport: viewport,
-        });
-
-        try {
-          await renderTask.promise;
-          canvas.style.opacity = '1';
-        } catch (err) {
-          if (err && err.name === 'RenderingCancelledException') return;
-          console.error('[PDF render]', err);
-        }
-      }
-
-      // Re-render on resize
-      let resizeTimer;
-      addEventListener('resize', () => {
-        if (!pdfDoc || !cv.classList.contains('open')) return;
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(async () => {
-          const pagesToRedraw = Array.from(renderedPages);
-          renderedPages = new Set();
-          scroll.querySelectorAll('.pdf-canvas').forEach(c => c.remove());
-          for (const n of pagesToRedraw) await renderPage(n);
-        }, 250);
-      });
-    })();
-
-    /* ============================================================
-       CERT CARD MODAL
-       ============================================================ */
-    (function certModal() {
-      const modal = document.getElementById('certModal');
-      const img = document.getElementById('certModalImg');
-      const code = document.getElementById('certCodeBadge');
-      const link = document.getElementById('certVerifyLink');
-      if (!modal) return;
-
-      const open = (src, verifyUrl, codeText) => {
-        img.src = src;
-        img.alt = 'Certificate';
-        code.textContent = codeText || '—';
-        if (verifyUrl && verifyUrl !== '#') {
-          link.href = verifyUrl;
-          link.style.display = '';
+      function openCert(link, code, src, alt) {
+        certImg.src = src;
+        certImg.alt = alt || 'Certificate';
+        if (link && link !== '#') {
+          certLink.href = link;
+          certLink.style.display = '';
         } else {
-          link.style.display = 'none';
+          certLink.style.display = 'none';
         }
-        modal.classList.add('open');
+        if (code) {
+          certCode.textContent = code;
+          certCode.style.display = '';
+        } else {
+          certCode.style.display = 'none';
+        }
+        certModal.classList.add('open');
+        certModal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
-      };
-      const close = () => {
-        modal.classList.remove('open');
+      }
+      function closeCert() {
+        certModal.classList.remove('open');
+        certModal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
-      };
-
-      document.querySelectorAll('.cred-img').forEach(im => {
-        im.addEventListener('click', () => {
-          open(im.src, im.dataset.link, im.dataset.code);
+      }
+      document.querySelectorAll('.cred-img').forEach(img => {
+        img.addEventListener('click', () => {
+          openCert(img.dataset.link, img.dataset.code, img.src, img.alt);
         });
       });
-      modal.querySelectorAll('[data-cert-close]').forEach(b => b.addEventListener('click', close));
-      addEventListener('keydown', e => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) close();
-      });
-    })();
+      certModal.querySelectorAll('[data-cert-close]').forEach(el => el.addEventListener('click', closeCert));
 
-    /* ============================================================
-       CONTACT FORM
-       ============================================================ */
-    (function contactForm() {
-      const form = document.getElementById('contactForm');
-      if (!form) return;
-      form.addEventListener('submit', e => {
-        e.preventDefault();
-        const data = new FormData(form);
-        const subject = encodeURIComponent('Portfolio contact — ' + (data.get('name') || ''));
-        const body = encodeURIComponent(
-          'Name: ' + (data.get('name') || '') + '\n' +
-          'Email: ' + (data.get('email') || '') + '\n\n' +
-          (data.get('message') || '')
-        );
-        window.location.href = `mailto:ryan.almqati.1@gmail.com?subject=${subject}&body=${body}`;
+      /* ---------- ESC to close modals ---------- */
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (cvModal.classList.contains('open')) closeCV();
+          if (certModal.classList.contains('open')) closeCert();
+        }
       });
-    })();
+
+      /* ---------- Blog placeholder links ---------- */
+      document.querySelectorAll('.blog-card').forEach(a => {
+        a.addEventListener('click', e => e.preventDefault());
+      });
+
+      /* ---------- Contact form → mailto ---------- */
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const nameEl    = contactForm.elements['name'];
+          const emailEl   = contactForm.elements['email'];
+          const messageEl = contactForm.elements['message'];
+          const name    = (nameEl && nameEl.value || '').trim();
+          const email   = (emailEl && emailEl.value || '').trim();
+          const message = (messageEl && messageEl.value || '').trim();
+          if (!name || !email || !message) {
+            alert('Please fill in all fields.');
+            return;
+          }
+          const subject = encodeURIComponent('Portfolio contact from ' + name);
+          const body = encodeURIComponent(
+            'Name: ' + name + '\nEmail: ' + email + '\n\n' + message
+          );
+          window.location.href = 'mailto:ryan.almqati.1@gmail.com?subject=' + subject + '&body=' + body;
+        });
+      }
+
+    });
   </script>
 </body>
 </html>
