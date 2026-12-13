@@ -93,14 +93,17 @@
       height: 100vh;
       object-fit: cover;
       transform: translate(-50%, -50%) translateZ(0);
-      filter: grayscale(.6) brightness(.35) contrast(1.15) saturate(.8);
-      opacity: 0.7;
+      /* EDIT BRIGHTNESS HERE: Changed from .35 to .45 */
+      filter: grayscale(.6) brightness(.45) contrast(1.15) saturate(.8);
+      /* EDIT OPACITY HERE: Changed from 0.7 to 0.85 */
+      opacity: 0.85; 
       will-change: transform;
     }
     .global-video-bg::after {
       content: "";
       position: absolute;
       inset: 0;
+      /* EDIT OVERLAY DARKNESS HERE: Lower the .85 values to make it even brighter */
       background: radial-gradient(ellipse 90% 70% at 50% 20%, transparent 20%, rgba(0, 0, 0, .85) 100%),
                   linear-gradient(180deg, rgba(0, 0, 0, .85) 0%, rgba(0, 0, 0, .4) 36%, rgba(0, 0, 0, .6) 70%, rgba(0, 0, 0, .98) 100%);
       pointer-events: none;
