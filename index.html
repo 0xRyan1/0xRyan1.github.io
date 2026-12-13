@@ -135,9 +135,90 @@
     .lang-btn:hover { color: var(--text); }
     .lang-btn.active { border-color: var(--line-hi); background: var(--bg-2); color: var(--text); }
 
-    .hdr-cta{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;background:transparent;color:var(--text);border:1px solid var(--line-hi);font-family:var(--mono);font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;font-weight:500;transition:background .25s,transform .25s var(--ease),border-color .25s;will-change:transform}
-    .hdr-cta:hover{background:var(--bg-2);border-color:var(--line-bright);transform:translateY(-1px);color:var(--text)}
-    .hdr-cta .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(192,142,92,.2)}
+    /* =========================================
+       NEW UNIFIED BUTTON STYLES
+       ========================================= */
+    .btn, .hdr-cta, .btn-submit {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 32px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      border: 1px solid rgba(192, 142, 92, 0.7);
+      background: rgba(10, 10, 10, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text);
+      transition: all 0.3s var(--ease);
+      cursor: pointer;
+      text-decoration: none;
+      will-change: transform;
+    }
+
+    .btn:hover, .hdr-cta:hover, .btn-submit:hover {
+      background: rgba(192, 142, 92, 0.15);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(192, 142, 92, 0.15);
+      color: var(--text);
+    }
+
+    .btn svg, .hdr-cta svg, .btn-submit svg {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+      color: currentColor;
+    }
+
+    .btn-arrow { transition: transform .3s var(--ease); }
+    .btn:hover .btn-arrow { transform: translateX(4px); }
+
+    .hdr-cta {
+      padding: 10px 20px;
+      font-size: 0.85rem;
+    }
+    
+    .hdr-cta .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(192, 142, 92, 0.2);
+    }
+
+    .mnav .hdr-cta {
+      margin: 16px var(--pad) 0;
+      justify-content: center;
+      padding: 14px 16px;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 30px;
+      width: 100%;
+      max-width: 500px;
+    }
+    
+    .hero-actions .btn {
+      width: 100%;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 18px 40px;
+      margin-top: 20px;
+    }
+    /* ========================================= */
 
     .menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-hi);flex-direction:column;align-items:center;justify-content:center;gap:5px;background:rgba(0,0,0,.5)}
     .menu-btn i{display:block;width:16px;height:1.5px;background:var(--text);transition:transform .3s var(--ease),opacity .3s var(--ease)}
@@ -149,14 +230,6 @@
     .mnav.open{opacity:1;visibility:visible;transform:none}
     .mnav a{padding:16px var(--pad);font-family:var(--mono);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);border-bottom:1px solid var(--line)}
     .mnav a:hover{color:var(--text);background:var(--bg-2)}
-    .mnav .hdr-cta{margin:16px var(--pad) 0;justify-content:center;background:transparent;color:var(--text);border:1px solid var(--line-hi);padding:14px 16px}
-    .mnav .hdr-cta:hover{background:var(--bg-2);border-color:var(--line-bright)}
-
-    .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 24px;border-radius:999px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;border:1px solid var(--line-hi);background:transparent;color:var(--text);transition:background .3s var(--ease),border-color .3s,transform .3s var(--ease),color .3s;will-change:transform;overflow:hidden}
-    .btn:hover{background:var(--bg-2);border-color:var(--line-bright);transform:translateY(-2px)}
-    .btn svg{width:14px;height:14px;flex:0 0 auto}
-    .btn-arrow{transition:transform .3s var(--ease)}
-    .btn:hover .btn-arrow{transform:translateX(4px)}
 
     .hero{position:relative;overflow:hidden;isolation:isolate;padding:130px 0 clamp(60px,10vw,140px);min-height:100svh;display:flex;align-items:center;background:transparent}
     .hero .wrap{position:relative;z-index:2}
@@ -175,7 +248,7 @@
     .hero-sub{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,4vw,64px);margin-top:clamp(30px,5vw,64px);padding-top:clamp(24px,4vw,48px);border-top:1px solid var(--line-hi)}
     .hero-lede{font-family:var(--body);font-size:clamp(.95rem,1.4vw,1.15rem);line-height:1.65;color:var(--text-2);max-width:46ch;text-shadow:0 2px 24px rgba(0,0,0,.85)}
     .hero-lede strong{color:var(--text);font-weight:500}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+
     .hero-spec{display:grid;gap:0}
     .hero-spec > div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-hi)}
     .hero-spec > div:first-child{padding-top:0}
@@ -316,12 +389,6 @@
     }
     .form-group input:focus,.form-group textarea:focus{outline:none;border-bottom-color:var(--accent)}
     .form-group textarea{resize:none;min-height:100px}
-    .btn-submit{
-      align-self:flex-start;padding:16px 40px;border-radius:999px;
-      background:var(--text);color:var(--bg);font-family:var(--sans);font-weight:600;font-size:.95rem;
-      border:none;transition:transform .3s var(--ease),background .3s;margin-top:10px;
-    }
-    .btn-submit:hover{background:var(--accent);color:var(--bg);transform:translateY(-2px)}
 
     .contact-info-wrap{display:flex;flex-direction:column;gap:40px;padding-top:10px}
     .info-group h3{font-family:var(--sans);font-weight:600;font-size:1.6rem;color:var(--text);margin-bottom:12px;letter-spacing:-.02em}
@@ -357,12 +424,18 @@
     .cv-file{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);min-width:0;overflow:hidden}
     .cv-file .dot-live{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(192,142,92,.15);flex:0 0 auto}
     .cv-file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .cv-tools{display:flex;align-items:center;gap:6px;flex:0 0 auto}
-    .cv-tool{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;border:1px solid var(--line-hi);font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);transition:background .25s,border-color .25s,color .25s}
-    .cv-tool:hover{background:var(--bg-2);border-color:var(--line-bright);color:var(--text)}
+    .cv-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+    
+    .cv-tool{
+      display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;
+      border:1px solid rgba(192, 142, 92, 0.5);background:rgba(0,0,0,0.6);
+      font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--text-2);transition:all .25s var(--ease);text-decoration:none;
+    }
+    .cv-tool:hover{background:rgba(192, 142, 92, 0.15);border-color:var(--accent);color:var(--text)}
     .cv-tool svg{width:12px;height:12px}
     .cv-tool.x{padding:8px;color:var(--text-3)}
-    .cv-tool.x:hover{color:#ff6b6b;border-color:rgba(255,107,107,.35)}
+    .cv-tool.x:hover{color:#ff6b6b;border-color:rgba(255,107,107,.35);background:transparent}
 
     .cv-scroll{
       flex:1 1 auto;
@@ -467,8 +540,6 @@
     }
 
     @media (max-width:520px){
-      .hero-actions{flex-direction:column;align-items:stretch;gap:12px}
-      .hero-actions .btn{width:100%;padding:16px 20px;}
       .cv-tool span{display:none}
       .cv-tool{padding:10px}
       .cv-file{font-size:.58rem}
@@ -480,6 +551,7 @@
       .brand { gap: 8px; font-size: 0.85rem; }
       .brand-mark { width: 28px; height: 28px; }
       .hdr-actions .lang-btn { padding: 6px 10px; font-size: 0.65rem; }
+      .hero-actions .btn { padding: 16px 20px; }
     }
 
     @media (prefers-reduced-motion:reduce){
@@ -554,7 +626,8 @@
     html[dir="rtl"] .info-group h3,
     html[dir="rtl"] .info-group p,
     html[dir="rtl"] .info-group a,
-    html[dir="rtl"] .btn-submit {
+    html[dir="rtl"] .btn-submit,
+    html[dir="rtl"] .btn {
       font-family: 'SaudiWeb', 'IBM Plex Sans Arabic', sans-serif !important;
     }
 
@@ -599,7 +672,7 @@
     html[dir="rtl"] .exp-idx { text-align: left; }
     html[dir="rtl"] .exp-org .loc::before { margin-right: 0; margin-left: 8px; }
     html[dir="rtl"] .blog-card::before { transform-origin: top; }
-    html[dir="rtl"] .btn-submit { align-self: flex-start; }
+    html[dir="rtl"] .btn-submit { align-self: stretch; }
   </style>
 </head>
 <body>
@@ -687,8 +760,8 @@
             </p>
             <div class="hero-actions">
               <button class="btn" type="button" data-cv>
-                <span data-en="View CV" data-ar="عرض السيرة الذاتية">View CV</span>
                 <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <span data-en="View CV" data-ar="عرض السيرة الذاتية">View CV</span>
               </button>
               <a class="btn" href="mailto:ryan.almqati.1@gmail.com" data-en="Email me" data-ar="راسلني">Email me</a>
             </div>
