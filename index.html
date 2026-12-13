@@ -135,9 +135,6 @@
     .lang-btn:hover { color: var(--text); }
     .lang-btn.active { border-color: var(--line-hi); background: var(--bg-2); color: var(--text); }
 
-    /* =========================================
-       NEW UNIFIED BUTTON STYLES
-       ========================================= */
     .btn, .hdr-cta, .btn-submit {
       position: relative;
       display: inline-flex;
@@ -161,7 +158,6 @@
       text-decoration: none;
       will-change: transform;
     }
-
     .btn:hover, .hdr-cta:hover, .btn-submit:hover {
       background: rgba(192, 142, 92, 0.15);
       border-color: var(--accent);
@@ -169,56 +165,15 @@
       box-shadow: 0 4px 20px rgba(192, 142, 92, 0.15);
       color: var(--text);
     }
-
-    .btn svg, .hdr-cta svg, .btn-submit svg {
-      width: 16px;
-      height: 16px;
-      flex: 0 0 auto;
-      color: currentColor;
-    }
-
+    .btn svg, .hdr-cta svg, .btn-submit svg { width: 16px; height: 16px; flex: 0 0 auto; color: currentColor; }
     .btn-arrow { transition: transform .3s var(--ease); }
     .btn:hover .btn-arrow { transform: translateX(4px); }
-
-    .hdr-cta {
-      padding: 10px 20px;
-      font-size: 0.85rem;
-    }
-    
-    .hdr-cta .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 3px rgba(192, 142, 92, 0.2);
-    }
-
-    .mnav .hdr-cta {
-      margin: 16px var(--pad) 0;
-      justify-content: center;
-      padding: 14px 16px;
-      font-size: 1rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-top: 30px;
-      width: 100%;
-      max-width: 500px;
-    }
-    
-    .hero-actions .btn {
-      width: 100%;
-    }
-
-    .btn-submit {
-      width: 100%;
-      padding: 18px 40px;
-      margin-top: 20px;
-    }
-    /* ========================================= */
+    .hdr-cta { padding: 10px 20px; font-size: 0.85rem; }
+    .hdr-cta .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(192, 142, 92, 0.2); }
+    .mnav .hdr-cta { margin: 16px var(--pad) 0; justify-content: center; padding: 14px 16px; font-size: 1rem; }
+    .hero-actions { display: flex; flex-direction: column; gap: 16px; margin-top: 30px; width: 100%; max-width: 500px; }
+    .hero-actions .btn { width: 100%; }
+    .btn-submit { width: 100%; padding: 18px 40px; margin-top: 20px; }
 
     .menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-hi);flex-direction:column;align-items:center;justify-content:center;gap:5px;background:rgba(0,0,0,.5)}
     .menu-btn i{display:block;width:16px;height:1.5px;background:var(--text);transition:transform .3s var(--ease),opacity .3s var(--ease)}
@@ -440,19 +395,25 @@
     .cv-scroll{
       flex:1 1 auto;
       overflow:hidden;
-      background:#111;
+      background:#0a0a0a;
       position:relative;
       display:flex;
       flex-direction:column;
     }
 
+    /* FIX: iframe is hidden until the modal actually opens.
+       This prevents a white flash during close while the src is set to about:blank. */
     .cv-iframe {
       width: 100%;
       height: 100%;
       border: none;
       flex: 1 1 auto;
-      background: #111;
+      min-height: 0;
+      display: block;
+      background: #0a0a0a;
+      visibility: hidden;
     }
+    .cv.open .cv-iframe { visibility: visible; }
 
     .cert-modal {position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
     .cert-modal.open {opacity:1;visibility:visible;transition:opacity .3s var(--ease),visibility 0s linear 0s}
@@ -467,6 +428,9 @@
     .cert-modal-actions {flex:0 0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding-top:20px}
     .cert-code-badge {display:inline-flex;align-items:center;justify-content:center;padding:16px 24px;border-radius:999px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;font-weight:500;background:transparent;color:var(--text);border:1px solid var(--line-hi);user-select:all;cursor:text;transition:background .3s var(--ease),border-color .3s}
     .cert-code-badge:hover {background:var(--bg-2);border-color:var(--line-bright)}
+
+    /* FIX: body scroll lock while a modal is open */
+    body.modal-open { overflow: hidden; }
 
     @media (max-width:1024px){
       .hero-sub{grid-template-columns:1fr;gap:32px}
@@ -678,7 +642,7 @@
 <body>
 
   <div class="global-video-bg" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback>
+    <video id="bgVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback>
       <source src="flag.mp4" type="video/mp4">
     </video>
   </div>
@@ -1423,7 +1387,7 @@
     </div>
   </footer>
 
-  <!-- ============ CV MODAL (Google Drive) ============ -->
+  <!-- ============ CV MODAL ============ -->
   <div class="cv" id="cvModal" aria-hidden="true" role="dialog" aria-label="CV viewer">
     <div class="cv-bg" data-cv-close></div>
     <div class="cv-panel">
@@ -1442,12 +1406,12 @@
             <span>Open</span>
           </a>
           <button class="cv-tool x" type="button" data-cv-close aria-label="Close">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         </div>
       </div>
       <div class="cv-scroll">
-        <iframe class="cv-iframe" src="https://drive.google.com/file/d/1biVdYc1DCUZUCZgmJZ292mAY1upGSwt6/preview" allow="autoplay"></iframe>
+        <iframe id="cvIframe" class="cv-iframe" src="about:blank" title="Ryan Almqati CV" allow="autoplay"></iframe>
       </div>
     </div>
   </div>
@@ -1457,226 +1421,353 @@
     <div class="cert-modal-bg" data-cert-close></div>
     <div class="cert-modal-panel">
       <button class="cert-modal-close" type="button" data-cert-close aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
       <div class="cert-modal-img-container">
-        <img class="cert-modal-img" id="certModalImg" src="" alt="Certificate">
+        <img class="cert-modal-img" id="certModalImg" src="" alt="">
       </div>
       <div class="cert-modal-actions">
-        <a class="btn" id="certModalLink" href="#" target="_blank" rel="noopener">Verify credential ↗</a>
-        <span class="cert-code-badge" id="certModalCode">—</span>
+        <span class="cert-code-badge" id="certModalCode"></span>
+        <a class="btn" id="certModalLink" href="#" target="_blank" rel="noopener">
+          <span>Verify</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
       </div>
     </div>
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
+  (function () {
+    'use strict';
 
-      /* ---------- Language Switcher ---------- */
-      function setLang(lang) {
-        document.documentElement.setAttribute('lang', lang);
-        document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-        document.querySelectorAll('.lang-btn').forEach(b =>
-          b.classList.toggle('active', b.dataset.lang === lang)
-        );
-        document.querySelectorAll('[data-en]').forEach(el => {
-          const val = el.getAttribute('data-' + lang);
-          if (val !== null) el.innerHTML = val;
-        });
-        const titleEl = document.querySelector('title');
-        if (titleEl) {
-          const t = titleEl.getAttribute('data-' + lang);
-          if (t) document.title = t;
+    /* ---------- Helpers ---------- */
+    var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+    var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+    var isTouch = window.matchMedia('(hover: none)').matches;
+
+    /* ---------- CUSTOM CURSOR (desktop only) ---------- */
+    (function initCursor() {
+      if (isTouch) return;
+      var dot = document.getElementById('curDot');
+      var ring = document.getElementById('curRing');
+      if (!dot || !ring) return;
+
+      var mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+      var ringX = mouseX, ringY = mouseY;
+      var rafId = null;
+
+      function animateRing() {
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        ring.style.transform = 'translate3d(' + ringX + 'px,' + ringY + 'px,0)';
+        if (Math.abs(mouseX - ringX) > 0.4 || Math.abs(mouseY - ringY) > 0.4) {
+          rafId = requestAnimationFrame(animateRing);
+        } else {
+          rafId = null;
         }
-        const descEl = document.querySelector('meta[name="description"]');
-        if (descEl) {
-          const d = descEl.getAttribute('data-' + lang);
-          if (d) descEl.setAttribute('content', d);
-        }
-        try { localStorage.setItem('lang', lang); } catch (e) {}
       }
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.addEventListener('click', () => setLang(btn.dataset.lang));
-      });
-      let savedLang = 'ar';
-      try { savedLang = localStorage.getItem('lang') || 'ar'; } catch (e) {}
-      setLang(savedLang);
 
-      /* ---------- Header stuck ---------- */
-      const hdr = document.getElementById('hdr');
-      const onScrollHdr = () => hdr.classList.toggle('stuck', window.scrollY > 20);
-      window.addEventListener('scroll', onScrollHdr, { passive: true });
-      onScrollHdr();
-
-      /* ---------- Scroll progress ---------- */
-      const progressFill = document.getElementById('progressFill');
-      window.addEventListener('scroll', () => {
-        const top = window.scrollY;
-        const h = document.documentElement.scrollHeight - window.innerHeight;
-        progressFill.style.width = (h > 0 ? (top / h) * 100 : 0) + '%';
+      document.addEventListener('mousemove', function (e) {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.transform = 'translate3d(' + mouseX + 'px,' + mouseY + 'px,0)';
+        if (!rafId) rafId = requestAnimationFrame(animateRing);
       }, { passive: true });
 
-      /* ---------- Custom cursor ---------- */
-      const curDot = document.getElementById('curDot');
-      const curRing = document.getElementById('curRing');
-      if (curDot && curRing && window.matchMedia('(hover: hover)').matches) {
-        let mx = 0, my = 0, rx = 0, ry = 0;
-        document.addEventListener('mousemove', e => {
-          mx = e.clientX; my = e.clientY;
-          curDot.style.transform = `translate(${mx}px, ${my}px)`;
-        });
-        (function loopRing() {
-          rx += (mx - rx) * 0.15;
-          ry += (my - ry) * 0.15;
-          curRing.style.transform = `translate(${rx}px, ${ry}px)`;
-          requestAnimationFrame(loopRing);
-        })();
-        const hoverSel = 'a, button, .cred-img, .cred-card, .work, .fact-card, .blog-card, .lang-btn, .cv-tool';
-        document.querySelectorAll(hoverSel).forEach(el => {
-          el.addEventListener('mouseenter', () => document.body.classList.add('cur-hover'));
-          el.addEventListener('mouseleave', () => document.body.classList.remove('cur-hover'));
-        });
-        document.addEventListener('mousedown', () => document.body.classList.add('cur-down'));
-        document.addEventListener('mouseup', () => document.body.classList.remove('cur-down'));
+      document.addEventListener('mouseover', function (e) {
+        var interactive = e.target.closest('a, button, .cred-img, .cred-card, .work, .fact-card, .blog-card');
+        document.body.classList.toggle('cur-hover', !!interactive);
+      }, { passive: true });
+
+      document.addEventListener('mousedown', function () {
+        document.body.classList.add('cur-down');
+      }, { passive: true });
+      document.addEventListener('mouseup', function () {
+        document.body.classList.remove('cur-down');
+      }, { passive: true });
+    })();
+
+    /* ---------- HEADER + PROGRESS (rAF throttled) ---------- */
+    (function initScroll() {
+      var hdr = document.getElementById('hdr');
+      var progressFill = document.getElementById('progressFill');
+      var ticking = false;
+
+      function update() {
+        var y = window.pageYOffset || document.documentElement.scrollTop;
+        if (hdr) hdr.classList.toggle('stuck', y > 10);
+        if (progressFill) {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var pct = max > 0 ? (y / max) * 100 : 0;
+          progressFill.style.width = pct + '%';
+        }
+        ticking = false;
       }
 
-      /* ---------- Reveal on scroll ---------- */
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      update();
+    })();
+
+    /* ---------- MOBILE MENU ---------- */
+    (function initMenu() {
+      var btn = document.getElementById('menuBtn');
+      var nav = document.getElementById('mnav');
+      if (!btn || !nav) return;
+
+      function closeMenu() {
+        nav.classList.remove('open');
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        btn.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) closeMenu();
+      });
+
+      // expose so openCV can close it
+      window.__closeMobileMenu = closeMenu;
+    })();
+
+    /* ---------- LANGUAGE SWITCH ---------- */
+    var setLanguage = (function () {
+      function set(lang) {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+        $$('[data-en][data-ar]').forEach(function (el) {
+          var val = el.getAttribute('data-' + lang);
+          if (val != null) el.innerHTML = val;
+        });
+
+        $$('.lang-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+
+        try { localStorage.setItem('site-lang', lang); } catch (e) {}
+      }
+      return set;
+    })();
+
+    $$('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        setLanguage(b.getAttribute('data-lang'));
+      });
+    });
+
+    // restore saved language (silently)
+    try {
+      var savedLang = localStorage.getItem('site-lang');
+      if (savedLang === 'en' || savedLang === 'ar') setLanguage(savedLang);
+    } catch (e) {}
+
+    /* ---------- REVEAL ON SCROLL ---------- */
+    (function initReveal() {
+      var els = $$('.rv, .rv-line');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add('in');
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-      document.querySelectorAll('.rv, .rv-line').forEach(el => io.observe(el));
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-      /* ---------- Mobile nav ---------- */
-      const menuBtn = document.getElementById('menuBtn');
-      const mnav = document.getElementById('mnav');
-      if (menuBtn && mnav) {
-        menuBtn.addEventListener('click', () => {
-          const open = mnav.classList.toggle('open');
-          menuBtn.classList.toggle('open', open);
-          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-        mnav.querySelectorAll('a').forEach(a => {
-          a.addEventListener('click', () => {
-            mnav.classList.remove('open');
-            menuBtn.classList.remove('open');
-            menuBtn.setAttribute('aria-expanded', 'false');
+      els.forEach(function (el) { io.observe(el); });
+    })();
+
+    /* ---------- BACKGROUND VIDEO ---------- */
+    var bgVideo = document.getElementById('bgVideo');
+    function pauseVideo() { if (bgVideo && !bgVideo.paused) bgVideo.pause(); }
+    function playVideo()  { if (bgVideo) { var p = bgVideo.play(); if (p && p.catch) p.catch(function(){}); } }
+
+    /* ---------- CV MODAL (mobile-freeze fixed) ---------- */
+    (function initCVModal() {
+      var modal = document.getElementById('cvModal');
+      var iframe = document.getElementById('cvIframe');
+      if (!modal || !iframe) return;
+
+      var CV_URL = 'https://drive.google.com/file/d/1biVdYc1DCUZUCZgmJZ292mAY1upGSwt6/preview';
+      var isOpen = false;
+
+      function openCV() {
+        if (isOpen) return;
+        isOpen = true;
+
+        if (typeof window.__closeMobileMenu === 'function') window.__closeMobileMenu();
+
+        // pause background video to free mobile GPU
+        pauseVideo();
+
+        // Lock background scroll
+        document.body.classList.add('modal-open');
+
+        // Load the Drive viewer ONLY now
+        iframe.src = CV_URL;
+
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeCV() {
+        if (!isOpen) return;
+        isOpen = false;
+
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+
+        /* ===========================================================
+           KEY FIX: unload the Drive iframe immediately on close.
+           Without this, the Drive viewer keeps running in the
+           background on mobile and freezes the whole page.
+           =========================================================== */
+        iframe.src = 'about:blank';
+
+        // Resume video
+        playVideo();
+      }
+
+      document.addEventListener('click', function (e) {
+        var trigger = e.target.closest('[data-cv]');
+        if (trigger) { e.preventDefault(); openCV(); return; }
+        if (e.target.closest('[data-cv-close]')) { e.preventDefault(); closeCV(); }
+      });
+
+      // expose for Escape key
+      window.__openCV = openCV;
+      window.__closeCV = closeCV;
+      window.__cvIsOpen = function () { return isOpen; };
+    })();
+
+    /* ---------- CERTIFICATE MODAL ---------- */
+    var certIsOpen = false;
+    (function initCertModal() {
+      var modal = document.getElementById('certModal');
+      var img = document.getElementById('certModalImg');
+      var code = document.getElementById('certModalCode');
+      var link = document.getElementById('certModalLink');
+      if (!modal || !img) return;
+
+      function openCert(src) {
+        if (certIsOpen) return;
+        certIsOpen = true;
+
+        img.src = src.image;
+        img.alt = src.alt || 'Certificate';
+        code.textContent = src.code || '';
+        if (src.link && src.link !== '#' && src.link !== '') {
+          link.href = src.link;
+          link.style.display = '';
+        } else {
+          link.href = '#';
+          link.style.display = 'none';
+        }
+
+        document.body.classList.add('modal-open');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeCert() {
+        if (!certIsOpen) return;
+        certIsOpen = false;
+
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+
+        // Free the image memory after animation
+        setTimeout(function () {
+          if (!certIsOpen && img) img.src = '';
+        }, 340);
+      }
+
+      $$('.cred-img').forEach(function (el) {
+        el.addEventListener('click', function () {
+          openCert({
+            image: el.src,
+            alt: el.alt,
+            code: el.getAttribute('data-code'),
+            link: el.getAttribute('data-link')
           });
         });
-      }
-
-      /* ---------- Active nav on scroll ---------- */
-      const navLinks = document.querySelectorAll('.nav a, .mnav a');
-      const sectionIds = ['profile', 'credentials', 'experience', 'work', 'capabilities', 'blog', 'contact'];
-      function updateActiveNav() {
-        const pos = window.scrollY + 140;
-        let current = '';
-        sectionIds.forEach(id => {
-          const el = document.getElementById(id);
-          if (el && el.offsetTop <= pos) current = id;
-        });
-        navLinks.forEach(a => {
-          const href = a.getAttribute('href') || '';
-          a.classList.toggle('on', href === '#' + current);
-        });
-      }
-      window.addEventListener('scroll', updateActiveNav, { passive: true });
-      updateActiveNav();
-
-      /* ---------- CV modal (Google Drive) ---------- */
-      const cvModal  = document.getElementById('cvModal');
-      
-      function openCV() {
-        cvModal.classList.add('open');
-        cvModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-      }
-      function closeCV() {
-        cvModal.classList.remove('open');
-        cvModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      }
-      document.querySelectorAll('[data-cv]').forEach(btn => btn.addEventListener('click', openCV));
-      cvModal.querySelectorAll('[data-cv-close]').forEach(el => el.addEventListener('click', closeCV));
-
-      /* ---------- Certificate modal ---------- */
-      const certModal  = document.getElementById('certModal');
-      const certImg    = document.getElementById('certModalImg');
-      const certLink   = document.getElementById('certModalLink');
-      const certCode   = document.getElementById('certModalCode');
-
-      function openCert(link, code, src, alt) {
-        certImg.src = src;
-        certImg.alt = alt || 'Certificate';
-        if (link && link !== '#') {
-          certLink.href = link;
-          certLink.style.display = '';
-        } else {
-          certLink.style.display = 'none';
-        }
-        if (code) {
-          certCode.textContent = code;
-          certCode.style.display = '';
-        } else {
-          certCode.style.display = 'none';
-        }
-        certModal.classList.add('open');
-        certModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-      }
-      function closeCert() {
-        certModal.classList.remove('open');
-        certModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      }
-      document.querySelectorAll('.cred-img').forEach(img => {
-        img.addEventListener('click', () => {
-          openCert(img.dataset.link, img.dataset.code, img.src, img.alt);
-        });
-      });
-      certModal.querySelectorAll('[data-cert-close]').forEach(el => el.addEventListener('click', closeCert));
-
-      /* ---------- ESC to close modals ---------- */
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-          if (cvModal.classList.contains('open')) closeCV();
-          if (certModal.classList.contains('open')) closeCert();
-        }
       });
 
-      /* ---------- Blog placeholder links ---------- */
-      document.querySelectorAll('.blog-card').forEach(a => {
-        a.addEventListener('click', e => e.preventDefault());
-      });
-
-      /* ---------- Contact form → mailto ---------- */
-      const contactForm = document.getElementById('contactForm');
-      if (contactForm) {
-        contactForm.addEventListener('submit', e => {
+      modal.addEventListener('click', function (e) {
+        if (e.target.closest('[data-cert-close]')) {
           e.preventDefault();
-          const nameEl    = contactForm.elements['name'];
-          const emailEl   = contactForm.elements['email'];
-          const messageEl = contactForm.elements['message'];
-          const name    = (nameEl && nameEl.value || '').trim();
-          const email   = (emailEl && emailEl.value || '').trim();
-          const message = (messageEl && messageEl.value || '').trim();
-          if (!name || !email || !message) {
-            alert('Please fill in all fields.');
-            return;
-          }
-          const subject = encodeURIComponent('Portfolio contact from ' + name);
-          const body = encodeURIComponent(
-            'Name: ' + name + '\nEmail: ' + email + '\n\n' + message
-          );
-          window.location.href = 'mailto:ryan.almqati.1@gmail.com?subject=' + subject + '&body=' + body;
-        });
-      }
+          closeCert();
+        }
+      });
 
+      window.__closeCert = closeCert;
+      window.__certIsOpen = function () { return certIsOpen; };
+    })();
+
+    /* ---------- ESC KEY ---------- */
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (window.__cvIsOpen && window.__cvIsOpen()) { window.__closeCV(); return; }
+      if (window.__certIsOpen && window.__certIsOpen()) { window.__closeCert(); }
     });
+
+    /* ---------- CONTACT FORM ---------- */
+    (function initForm() {
+      var form = document.getElementById('contactForm');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = form.name.value.trim();
+        var email = form.email.value.trim();
+        var message = form.message.value.trim();
+        var isAr = document.documentElement.lang === 'ar';
+
+        if (!name || !email || !message) {
+          alert(isAr ? 'يرجى ملء جميع الحقول.' : 'Please fill in all fields.');
+          return;
+        }
+
+        var subject = encodeURIComponent('Portfolio contact from ' + name);
+        var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+        window.location.href = 'mailto:ryan.almqati.1@gmail.com?subject=' + subject + '&body=' + body;
+
+        form.reset();
+      });
+    })();
+
+    /* ---------- TAB VISIBILITY ---------- */
+    document.addEventListener('visibilitychange', function () {
+      if (!bgVideo) return;
+      if (document.hidden) {
+        bgVideo.pause();
+      } else {
+        var cvOpen = window.__cvIsOpen && window.__cvIsOpen();
+        var crtOpen = window.__certIsOpen && window.__certIsOpen();
+        if (!cvOpen && !crtOpen) playVideo();
+      }
+    });
+
+  })();
   </script>
+
 </body>
 </html>
