@@ -11,9 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- PDF.js Library -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
   <style>
     @font-face {
       font-family: 'SaudiWeb';
@@ -348,7 +345,7 @@
     .rv-line.in > *{transform:none}
 
     /* ============================================================
-       CV MODAL & CUSTOM PDF VIEWER
+       CV MODAL & CUSTOM VIEWER
        ============================================================ */
     .cv{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:0;opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility 0s linear .28s}
     .cv.open{opacity:1;visibility:visible;transition:opacity .28s var(--ease),visibility 0s linear 0s}
@@ -369,41 +366,19 @@
 
     .cv-scroll{
       flex:1 1 auto;
-      overflow-y:auto;
-      overflow-x:hidden;
-      padding:20px;
+      overflow:hidden;
       background:#111;
       position:relative;
       display:flex;
       flex-direction:column;
-      align-items:center;
-      gap:20px;
-      contain:paint;
     }
 
-    .cv-loader {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 40px; height: 40px;
-      border: 2px solid rgba(192,142,92,0.2);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      z-index: 10;
-      display: none;
-    }
-    @keyframes spin { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
-
-    .pdf-canvas{
-      display: block;
+    .cv-iframe {
       width: 100%;
-      max-width: 100%;
-      height: auto;
-      box-shadow: 0 4px 24px rgba(0,0,0,.6);
-      background: #fff;
-      border-radius: 4px;
-      image-rendering: auto;
+      height: 100%;
+      border: none;
+      flex: 1 1 auto;
+      background: #111;
     }
 
     .cert-modal {position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
@@ -484,7 +459,6 @@
       .cv-panel { max-width: 100%; height: 100%; height: 100dvh; border-radius: 0; border: none; transition: transform .22s var(--ease); }
       .cv-bar { padding: 10px 12px; }
       .cv-tools .cv-tool { padding: 6px 10px; }
-      .cv-scroll { height: calc(100dvh - 50px); padding: 10px; }
 
       .cert-modal-panel { padding: 12px; }
       .cert-modal-close { top: 8px; right: 8px; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); }
@@ -523,7 +497,6 @@
       .cv{position:static!important;display:block!important;opacity:1!important;visibility:visible!important;padding:0!important}
       .cv-panel{position:static;max-height:none;border:0;box-shadow:none;background:#fff;transform:none!important;height:auto}
       .cv-scroll{overflow:visible;padding:0;background:#fff;display:block;}
-      .pdf-canvas{box-shadow:none;border-radius:0;}
       @page{margin:15mm}
     }
 
@@ -1377,35 +1350,31 @@
     </div>
   </footer>
 
-  <!-- ============ CV MODAL ============ -->
+  <!-- ============ CV MODAL (Google Drive) ============ -->
   <div class="cv" id="cvModal" aria-hidden="true" role="dialog" aria-label="CV viewer">
     <div class="cv-bg" data-cv-close></div>
     <div class="cv-panel">
       <div class="cv-bar">
         <div class="cv-file">
           <span class="dot-live"></span>
-          <span>Ryan_Almqati_Resume.pdf</span>
+          <span>Ryan Almqati - CV</span>
         </div>
         <div class="cv-tools">
-          <button class="cv-tool" id="cvZoomOut" type="button" aria-label="Zoom out">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M8 11h6"/></svg>
-            <span>Zoom Out</span>
-          </button>
-          <button class="cv-tool" id="cvZoomIn" type="button" aria-label="Zoom in">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M8 11h6M11 8v6"/></svg>
-            <span>Zoom In</span>
-          </button>
-          <button class="cv-tool" id="cvDownload" type="button" aria-label="Download CV">
+          <a class="cv-tool" href="https://drive.google.com/uc?export=download&id=1biVdYc1DCUZUCZgmJZ292mAY1upGSwt6" target="_blank" aria-label="Download CV">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
             <span>Download</span>
-          </button>
+          </a>
+          <a class="cv-tool" href="https://drive.google.com/file/d/1biVdYc1DCUZUCZgmJZ292mAY1upGSwt6/view?usp=sharing" target="_blank" aria-label="Open in new tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+            <span>Open</span>
+          </a>
           <button class="cv-tool x" type="button" data-cv-close aria-label="Close">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
         </div>
       </div>
-      <div class="cv-scroll" id="cvScroll">
-        <div class="cv-loader" id="cvLoader"></div>
+      <div class="cv-scroll">
+        <iframe class="cv-iframe" src="https://drive.google.com/file/d/1biVdYc1DCUZUCZgmJZ292mAY1upGSwt6/preview" allow="autoplay"></iframe>
       </div>
     </div>
   </div>
@@ -1429,12 +1398,6 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-
-      /* ---------- PDF.js Worker ---------- */
-      if (window.pdfjsLib) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc =
-          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      }
 
       /* ---------- Language Switcher ---------- */
       function setLang(lang) {
@@ -1551,50 +1514,13 @@
       window.addEventListener('scroll', updateActiveNav, { passive: true });
       updateActiveNav();
 
-      /* ---------- CV modal (PDF.js) ---------- */
+      /* ---------- CV modal (Google Drive) ---------- */
       const cvModal  = document.getElementById('cvModal');
-      const cvScroll = document.getElementById('cvScroll');
-      const cvLoader = document.getElementById('cvLoader');
-      const cvFileName = 'Ryan_Almqati_Resume.pdf';
-      let pdfDoc = null;
-      let currentScale = 1.5;
-
-      async function renderPages() {
-        cvScroll.querySelectorAll('.pdf-canvas').forEach(c => c.remove());
-        if (!pdfDoc) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        for (let i = 1; i <= pdfDoc.numPages; i++) {
-          const page = await pdfDoc.getPage(i);
-          const viewport = page.getViewport({ scale: currentScale * dpr });
-          const canvas = document.createElement('canvas');
-          canvas.className = 'pdf-canvas';
-          canvas.width = viewport.width;
-          canvas.height = viewport.height;
-          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-          cvScroll.appendChild(canvas);
-        }
-      }
-
-      async function openCV() {
+      
+      function openCV() {
         cvModal.classList.add('open');
         cvModal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
-        if (pdfDoc) return;
-        if (!window.pdfjsLib) {
-          cvScroll.innerHTML = '<p style="color:#C08E5C;padding:40px;text-align:center;font-family:monospace">PDF engine failed to load.</p>';
-          return;
-        }
-        cvLoader.style.display = 'block';
-        try {
-          const task = pdfjsLib.getDocument(cvFileName);
-          pdfDoc = await task.promise;
-          await renderPages();
-        } catch (err) {
-          console.error('CV load error:', err);
-          cvScroll.innerHTML = '<p style="color:#C08E5C;padding:40px;text-align:center;font-family:monospace;line-height:1.7">CV file not available yet.<br>Please try downloading directly.</p>';
-        } finally {
-          cvLoader.style.display = 'none';
-        }
       }
       function closeCV() {
         cvModal.classList.remove('open');
@@ -1603,29 +1529,6 @@
       }
       document.querySelectorAll('[data-cv]').forEach(btn => btn.addEventListener('click', openCV));
       cvModal.querySelectorAll('[data-cv-close]').forEach(el => el.addEventListener('click', closeCV));
-
-      document.getElementById('cvZoomIn').addEventListener('click', async () => {
-        if (!pdfDoc) return;
-        currentScale = Math.min(currentScale + 0.25, 3);
-        cvLoader.style.display = 'block';
-        await renderPages();
-        cvLoader.style.display = 'none';
-      });
-      document.getElementById('cvZoomOut').addEventListener('click', async () => {
-        if (!pdfDoc) return;
-        currentScale = Math.max(currentScale - 0.25, 0.7);
-        cvLoader.style.display = 'block';
-        await renderPages();
-        cvLoader.style.display = 'none';
-      });
-      document.getElementById('cvDownload').addEventListener('click', () => {
-        const a = document.createElement('a');
-        a.href = cvFileName;
-        a.download = cvFileName;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      });
 
       /* ---------- Certificate modal ---------- */
       const certModal  = document.getElementById('certModal');
